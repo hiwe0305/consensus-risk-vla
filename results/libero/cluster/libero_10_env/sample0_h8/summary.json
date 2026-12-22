@@ -1,0 +1,50 @@
+{
+  "arm": "sample0_h8",
+  "suite": "libero_10_env",
+  "total_episodes": 500,
+  "total_successes": 354,
+  "success_rate": 0.708,
+  "mean_h": 8.0,
+  "tasks": {
+    "0": {
+      "episodes": 50,
+      "success_rate": 1.0
+    },
+    "1": {
+      "episodes": 50,
+      "success_rate": 1.0
+    },
+    "2": {
+      "episodes": 50,
+      "success_rate": 0.44
+    },
+    "3": {
+      "episodes": 50,
+      "success_rate": 0.26
+    },
+    "4": {
+      "episodes": 50,
+      "success_rate": 0.94
+    },
+    "5": {
+      "episodes": 50,
+      "success_rate": 0.8
+    },
+    "6": {
+      "episodes": 50,
+      "success_rate": 0.96
+    },
+    "7": {
+      "episodes": 50,
+      "success_rate": 0.96
+    },
+    "8": {
+      "episodes": 50,
+      "success_rate": 0.18
+    },
+    "9": {
+      "episodes": 50,
+      "success_rate": 0.54
+    }
+  }
+}

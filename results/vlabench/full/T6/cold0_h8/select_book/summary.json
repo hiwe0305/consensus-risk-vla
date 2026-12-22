@@ -1,0 +1,14 @@
+{
+  "arm": "cold0_h8",
+  "track": "track_6_unseen_texture",
+  "episodes": 50,
+  "errors": 3,
+  "success_rate": 0.58,
+  "success_rate_excl_errors": 0.617,
+  "progress_score": 0.65,
+  "mean_h": 8.0,
+  "tasks": {
+    "select_book": 0.58
+  },
+  "synthetic_dry_run": false
+}

@@ -1,0 +1,51 @@
+track,task,episode,seed,arm,success,progress_score,intention_score,end_step,max_steps,n_decisions,mean_h,std_h,min_h,max_h,infer_ms_total,server_ms_total,roundtrip_ms_total,render_ms_total,select_ms_total,env_ms_total,wall_s,peak_gpu_mb,error,instruction
+track_2_cross_category,select_book,0,0,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3919.6,4117.8,8574.2,278.5,1765.3,6283.6,28.4,6694.8,,Please take the book mobile_computing_principles
+track_2_cross_category,select_book,1,1,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4005.2,4200.4,6410.5,298.3,1881.0,6694.7,23.3,6694.8,,Please take the book the_adventures_of_huckleberry_finn
+track_2_cross_category,select_book,2,2,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3992.1,4188.0,7047.2,285.3,1780.3,6242.4,22.9,6694.8,,Please take the book government_and_information_rights
+track_2_cross_category,select_book,3,3,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4038.7,4234.5,6589.8,259.1,1760.4,6526.8,22.6,6694.8,,Please take the book the_adventures_of_huckleberry_finn
+track_2_cross_category,select_book,4,4,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4021.4,4220.8,5703.1,317.8,1845.8,6939.4,22.0,6694.8,,Please take the book scholars_of_contract_law
+track_2_cross_category,select_book,5,5,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4048.5,4250.2,7546.5,307.6,1747.2,5824.8,22.5,6694.8,,Please take the book the_great_divergence_china_europe_and_the_making_of_the_modern_world_economy
+track_2_cross_category,select_book,6,6,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4029.1,4231.8,5084.6,262.3,1959.4,6842.4,21.3,6694.8,,Please take the book wi-foo
+track_2_cross_category,select_book,7,7,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4021.5,4233.6,6471.7,303.6,1876.9,6703.1,22.0,6694.8,,Please take the book government_and_information_rights
+track_2_cross_category,select_book,8,8,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4069.1,4272.6,6995.4,314.5,1807.4,6945.5,23.3,6694.8,,Please take the book scholars_of_contract_law
+track_2_cross_category,select_book,9,9,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4048.0,4248.7,6215.0,280.9,1804.7,7056.3,22.4,6694.8,,Please take the book introduction_to_electronics
+track_2_cross_category,select_book,10,10,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4057.4,4265.5,8270.9,294.0,1835.6,6559.1,24.2,6694.8,,Please take the book the_autobiography_of_benjamin_franklin
+track_2_cross_category,select_book,11,11,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4020.9,4225.2,7912.6,294.6,1820.6,5784.9,22.7,6694.8,,Please take the book introduction_to_electronics
+track_2_cross_category,select_book,12,12,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4004.1,4201.6,6405.0,309.8,1800.2,5905.9,21.5,6694.8,,Please take the book python
+track_2_cross_category,select_book,13,13,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4003.8,4207.0,6378.6,265.8,1841.9,5879.3,21.3,6694.8,,Please take the book introduction_to_electronics
+track_2_cross_category,select_book,14,14,cold75_h8,1,1.0,1.0,113,200,15,8.0,0.0,8,8,2407.9,2537.1,2901.6,150.3,1124.6,3700.3,15.1,6694.8,,Please take the book government_and_information_rights
+track_2_cross_category,select_book,15,15,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4053.7,4253.0,4910.6,296.9,1828.8,7372.6,21.9,6694.8,,Please take the book mobile_computing_principles
+track_2_cross_category,select_book,16,16,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4004.2,4212.7,7106.7,282.8,1766.3,6679.7,22.9,6694.8,,Please take the book the_adventures_of_huckleberry_finn
+track_2_cross_category,select_book,17,17,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3993.3,4192.0,5367.3,286.5,1825.0,6091.0,20.6,6694.8,,Please take the book introduction_to_electronics
+track_2_cross_category,select_book,18,18,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4102.1,4311.0,6506.7,305.9,1776.0,7762.6,23.6,6694.8,,Please take the book the_autobiography_of_benjamin_franklin
+track_2_cross_category,select_book,19,19,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4061.6,4271.6,6925.8,274.3,1800.6,6742.5,23.1,6694.8,,Please take the book the_adventures_of_huckleberry_finn
+track_2_cross_category,select_book,20,20,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4166.1,4366.5,7044.6,275.1,1841.1,8170.1,24.8,6694.8,,Please take the book scholars_of_contract_law
+track_2_cross_category,select_book,21,21,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4112.5,4313.7,7058.1,326.8,1782.1,6413.9,22.8,6694.8,,Please take the book introduction_to_electronics
+track_2_cross_category,select_book,22,22,cold75_h8,0,0.0,0.0,61,200,7,8.0,0.0,8,8,1183.1,1239.7,1776.8,80.7,478.5,1768.7,12.4,6694.8,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Please take the book the_autobiography_of_benjamin_franklin
+track_2_cross_category,select_book,23,23,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4094.0,4303.1,7030.3,310.6,1841.4,5633.3,22.2,6694.8,,Please take the book government_and_information_rights
+track_2_cross_category,select_book,24,24,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4102.6,4315.3,5313.1,283.8,1847.6,6786.5,21.6,6694.8,,Please take the book the_autobiography_of_benjamin_franklin
+track_2_cross_category,select_book,25,25,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4028.9,4223.7,9121.3,287.6,1761.8,6260.4,24.5,6694.8,,Please take the book opengl
+track_2_cross_category,select_book,26,26,cold75_h8,1,0.5,0.0,129,200,17,8.0,0.0,8,8,2738.4,2879.2,3797.0,187.1,1220.1,4489.0,16.7,6694.8,,Please take the book government_and_information_rights
+track_2_cross_category,select_book,27,27,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4012.4,4208.8,7145.9,291.6,1764.8,6698.3,22.9,6694.8,,Please take the book the_autobiography_of_benjamin_franklin
+track_2_cross_category,select_book,28,28,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,3998.5,4204.0,4617.7,309.7,1871.5,7664.3,22.1,6694.8,,Please take the book the_great_divergence_china_europe_and_the_making_of_the_modern_world_economy
+track_2_cross_category,select_book,29,29,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3991.2,4190.3,5354.9,278.1,1796.0,5858.0,20.0,6694.8,,Please take the book mobile_computing_principles
+track_2_cross_category,select_book,30,30,cold75_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,4027.1,4217.0,6200.6,299.9,1894.8,5926.6,21.5,6694.8,,Please take the book mobile_computing_principles
+track_2_cross_category,select_book,31,31,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4117.6,4319.9,6644.9,302.8,1742.8,6030.9,22.1,6694.8,,Please take the book scholars_of_contract_law
+track_2_cross_category,select_book,32,32,cold75_h8,1,0.5,0.0,98,200,13,8.0,0.0,8,8,2082.1,2181.6,3980.1,139.7,932.3,3089.2,15.3,6694.8,,Please take the book government_and_information_rights
+track_2_cross_category,select_book,33,33,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4102.4,4318.9,5897.6,273.5,1882.4,6700.8,21.8,6694.8,,Please take the book the_great_divergence_china_europe_and_the_making_of_the_modern_world_economy
+track_2_cross_category,select_book,34,34,cold75_h8,0,0.0,0.0,50,200,6,8.0,0.0,8,8,958.5,1005.2,1218.1,65.0,446.4,1675.0,10.9,6694.8,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Please take the book the_great_divergence_china_europe_and_the_making_of_the_modern_world_economy
+track_2_cross_category,select_book,35,35,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4021.2,4218.0,7711.5,274.5,1757.5,6033.4,22.8,6694.8,,Please take the book the_autobiography_of_benjamin_franklin
+track_2_cross_category,select_book,36,36,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4069.1,4263.7,8664.3,304.1,1805.9,5752.5,23.9,6694.8,,Please take the book the_great_divergence_china_europe_and_the_making_of_the_modern_world_economy
+track_2_cross_category,select_book,37,37,cold75_h8,1,1.0,1.0,121,200,16,8.0,0.0,8,8,2582.8,2704.3,5517.1,174.5,1180.4,3493.5,17.6,6694.8,,Please take the book scholars_of_contract_law
+track_2_cross_category,select_book,38,38,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4016.7,4213.5,6577.4,277.0,1883.1,6067.2,22.3,6694.8,,Please take the book introduction_to_electronics
+track_2_cross_category,select_book,39,39,cold75_h8,1,1.0,1.0,52,200,7,8.0,0.0,8,8,1117.1,1172.7,2181.8,80.4,520.2,1494.1,11.7,6694.8,,Please take the book introduction_to_electronics
+track_2_cross_category,select_book,40,40,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,3992.6,4186.8,8606.1,281.1,1818.4,5990.6,24.1,6694.8,,Please take the book the_adventures_of_huckleberry_finn
+track_2_cross_category,select_book,41,41,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4051.8,4250.1,6898.0,267.1,1802.4,5757.3,22.0,6694.8,,Please take the book scholars_of_contract_law
+track_2_cross_category,select_book,42,42,cold75_h8,0,0.0,0.0,70,200,8,8.0,0.0,8,8,1289.7,1358.2,1463.3,91.6,614.8,1885.1,11.9,6694.8,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Please take the book scholars_of_contract_law
+track_2_cross_category,select_book,43,43,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4026.8,4234.4,5554.6,267.6,1908.8,7353.6,22.6,6694.8,,Please take the book wi-foo
+track_2_cross_category,select_book,44,44,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4045.1,4239.6,5515.7,306.8,1789.4,8664.8,23.7,6694.8,,Please take the book the_autobiography_of_benjamin_franklin
+track_2_cross_category,select_book,45,45,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4065.2,4270.2,7187.2,288.3,1796.5,6684.9,23.1,6694.8,,Please take the book government_and_information_rights
+track_2_cross_category,select_book,46,46,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4014.8,4218.7,6330.8,290.0,1819.5,6439.7,22.2,6694.8,,Please take the book the_great_divergence_china_europe_and_the_making_of_the_modern_world_economy
+track_2_cross_category,select_book,47,47,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4028.0,4241.4,6683.0,265.0,1821.9,7577.1,23.2,6694.8,,Please take the book government_and_information_rights
+track_2_cross_category,select_book,48,48,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4049.7,4258.9,6484.0,284.1,1768.6,5987.1,21.6,6694.8,,Please take the book government_and_information_rights
+track_2_cross_category,select_book,49,49,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,3994.4,4198.7,6829.7,292.4,1715.9,6409.5,22.5,6694.8,,Please take the book the_great_divergence_china_europe_and_the_making_of_the_modern_world_economy

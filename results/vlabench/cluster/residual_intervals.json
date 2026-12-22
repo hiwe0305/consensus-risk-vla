@@ -1,0 +1,36 @@
+{
+ "K1_keystone": {
+  "pred": -2.82,
+  "residual": -3.11,
+  "P_residual_ge_0": 0.0018,
+  "parametric": [
+   -5.21,
+   -1.01
+  ],
+  "structural_0.6": [
+   -5.52,
+   -0.71
+  ],
+  "conservative_1.18": [
+   -6.23,
+   0.01
+  ]
+ },
+ "K3_nmedoid": {
+  "pred": -2.86,
+  "residual": -2.48,
+  "P_residual_ge_0": 0.0107,
+  "parametric": [
+   -4.59,
+   -0.37
+  ],
+  "structural_0.6": [
+   -4.9,
+   -0.06
+  ],
+  "conservative_1.18": [
+   -5.61,
+   0.65
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "probe_episodes": 450,
+ "pairs": 2210,
+ "R_rel_K1_probe": {
+  "medoid": 0.7363,
+  "sample0": 0.9915,
+  "rank17": 1.292,
+  "rank18": 1.5208,
+  "keystone": 0.8012,
+  "medoidn5": 0.8058
+ },
+ "success": {
+  "medoid": 36.38,
+  "sample0": 25.29,
+  "rank17": 17.78,
+  "rank18": 13.57,
+  "keystone": 30.45,
+  "medoidn5": 33.44
+ },
+ "secants": {
+  "medoid->sample0": {
+   "dR": 0.2552,
+   "slope": -43.44,
+   "ci95": [
+    -52.89,
+    -34.6
+   ]
+  },
+  "sample0->rank17": {
+   "dR": 0.3006,
+   "slope": -24.99,
+   "ci95": [
+    -32.7,
+    -17.84
+   ]
+  },
+  "rank17->rank18": {
+   "dR": 0.2288,
+   "slope": -18.39,
+   "ci95": [
+    -27.21,
+    -9.57
+   ]
+  }
+ },
+ "last_minus_first_slope": {
+  "point": 25.05,
+  "ci95": [
+   12.84,
+   37.59
+  ]
+ },
+ "keystone_vs_medoidn5": {
+  "dR": -0.0046,
+  "dR_ci95": [
+   -0.012,
+   0.0024
+  ],
+  "dS": -2.99,
+  "dS_ci95": [
+   -5.2,
+   -0.77
+  ],
+  "monotone_error_bound": 1.49
+ }
+}

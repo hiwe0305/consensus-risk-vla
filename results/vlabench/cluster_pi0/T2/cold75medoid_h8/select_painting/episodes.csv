@@ -1,0 +1,51 @@
+track,task,episode,seed,arm,success,progress_score,intention_score,end_step,max_steps,n_decisions,mean_h,std_h,min_h,max_h,infer_ms_total,server_ms_total,roundtrip_ms_total,render_ms_total,select_ms_total,env_ms_total,wall_s,peak_gpu_mb,error,instruction
+track_2_cross_category,select_painting,0,0,cold75medoid_h8,1,1.0,1.0,65,100,9,8.0,0.0,8,8,1537.9,1608.0,3064.4,93.9,671.3,1382.7,14.7,6698.3,,Please select the painting of style academicism.
+track_2_cross_category,select_painting,1,1,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2090.9,2188.2,4791.6,158.8,1003.4,2184.4,14.3,6698.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,2,2,cold75medoid_h8,1,1.0,1.0,56,100,7,8.0,0.0,8,8,1173.1,1229.5,2081.2,81.6,570.7,1238.3,10.0,6698.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,3,3,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2087.3,2186.0,4030.3,152.5,1046.3,2268.9,13.4,6698.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,4,4,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2079.0,2175.1,4655.9,142.3,1050.4,2179.4,14.5,6698.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,5,5,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2082.9,2183.9,2717.8,127.2,1032.6,2180.8,12.4,6698.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,6,6,cold75medoid_h8,1,1.0,1.0,81,100,11,8.0,0.0,8,8,1778.8,1862.6,2442.2,116.1,869.0,1895.3,11.8,6698.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,7,7,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2078.7,2175.9,4582.3,143.8,984.3,2221.2,15.0,6698.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,8,8,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2093.4,2194.0,3182.1,148.4,1094.4,2338.7,14.2,6698.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,9,9,cold75medoid_h8,1,1.0,1.0,89,100,12,8.0,0.0,8,8,1959.7,2049.2,2727.6,140.0,981.3,2041.7,12.6,6698.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,10,10,cold75medoid_h8,1,1.0,1.0,85,100,11,8.0,0.0,8,8,1751.4,1834.1,2804.2,115.1,912.9,1915.7,13.1,6698.3,,Please select the painting of style art nouveau.
+track_2_cross_category,select_painting,11,11,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2074.0,2166.9,3368.6,155.1,985.1,2287.6,14.2,6698.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,12,12,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2123.4,2243.2,2478.8,133.9,1160.4,2339.5,13.2,6698.3,,Please select the painting of style art nouveau.
+track_2_cross_category,select_painting,13,13,cold75medoid_h8,1,1.0,1.0,81,100,11,8.0,0.0,8,8,1762.0,1853.1,2509.0,108.0,941.8,1732.5,12.2,6698.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,14,14,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2089.0,2196.0,2697.3,140.1,1065.9,2348.2,12.4,6698.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,15,15,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2137.3,2244.7,3245.2,141.1,1110.4,2250.3,14.6,6698.3,,Please select the painting of style academicism.
+track_2_cross_category,select_painting,16,16,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2139.5,2249.3,3146.5,153.0,1099.0,2286.4,13.3,6698.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,17,17,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2107.6,2222.5,2739.9,140.0,1207.4,2523.3,12.8,6698.3,,Please select the painting of style art nouveau.
+track_2_cross_category,select_painting,18,18,cold75medoid_h8,1,1.0,1.0,97,100,13,8.0,0.0,8,8,2095.9,2198.1,3819.2,156.6,1025.3,2263.3,14.0,6698.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,19,19,cold75medoid_h8,1,1.0,1.0,97,100,13,8.0,0.0,8,8,2104.6,2231.1,3241.7,152.1,1179.0,2365.5,14.1,6698.3,,Please select the painting of style academicism.
+track_2_cross_category,select_painting,20,20,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2078.5,2188.3,2596.5,153.1,1044.5,2510.0,14.4,6698.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,21,21,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2095.3,2200.6,3889.4,155.9,1077.0,2362.0,14.7,6698.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,22,22,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2081.1,2180.9,2857.3,132.9,1011.6,2242.1,12.7,6698.3,,Please select the painting of style impressionism.
+track_2_cross_category,select_painting,23,23,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2083.0,2184.7,3812.5,163.4,993.9,2284.8,14.5,6698.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,24,24,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2126.2,2227.0,3971.3,163.0,1137.7,2308.2,14.0,6698.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,25,25,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2143.3,2246.8,3333.3,172.5,1011.6,2371.8,13.7,6698.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,26,26,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2110.5,2222.3,2660.5,140.6,1029.8,2338.2,12.5,6698.3,,Please select the painting of style impressionism.
+track_2_cross_category,select_painting,27,27,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2091.4,2191.5,3978.2,172.9,968.5,2183.3,14.0,6698.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,28,28,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2096.8,2200.4,4016.6,165.9,1067.9,2410.7,13.8,6698.3,,Please select the painting of style impressionism.
+track_2_cross_category,select_painting,29,29,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2133.7,2236.0,3094.2,126.5,981.1,2266.5,13.8,6698.3,,Please select the painting of style art nouveau.
+track_2_cross_category,select_painting,30,30,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2094.7,2192.7,3799.7,159.5,1003.3,2440.5,13.5,6698.3,,Please select the painting of style art nouveau.
+track_2_cross_category,select_painting,31,31,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2082.4,2183.5,3408.5,145.4,1090.1,2240.7,14.2,6698.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,32,32,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2162.0,2260.9,3474.2,164.3,1008.2,2304.0,13.6,6698.3,,Please select the painting of style art nouveau.
+track_2_cross_category,select_painting,33,33,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2165.0,2263.0,4491.9,143.7,995.5,2318.4,15.5,6698.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,34,34,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2058.5,2161.6,2263.3,123.3,1220.5,2453.2,12.8,6698.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,35,35,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2113.8,2221.0,3559.5,143.0,979.7,2168.3,14.7,6698.3,,Please select the painting of style art nouveau.
+track_2_cross_category,select_painting,36,36,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2161.2,2264.6,2488.0,140.2,1115.8,2358.2,13.2,6698.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,37,37,cold75medoid_h8,1,1.0,1.0,81,100,11,8.0,0.0,8,8,1854.6,1946.8,3348.4,140.2,849.6,1924.6,12.6,6698.3,,Please select the painting of style impressionism.
+track_2_cross_category,select_painting,38,38,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2076.0,2171.5,2424.9,136.7,1055.9,2389.9,13.3,6698.3,,Please select the painting of style impressionism.
+track_2_cross_category,select_painting,39,39,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2078.2,2180.3,3273.3,142.2,1124.1,2310.9,13.2,6698.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,40,40,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2088.4,2198.4,2972.1,133.3,1063.8,2379.9,12.9,6698.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,41,41,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2088.9,2193.1,3815.6,137.9,981.8,2306.1,14.4,6698.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,42,42,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2077.7,2180.2,4421.8,136.7,1036.9,2201.6,14.0,6698.3,,Please select the painting of style impressionism.
+track_2_cross_category,select_painting,43,43,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2131.0,2237.5,4527.9,147.0,1014.7,2327.0,14.3,6698.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,44,44,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2133.6,2238.1,2830.7,134.9,1116.3,2360.2,13.2,6698.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,45,45,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2093.6,2193.5,3368.1,149.8,1127.4,2341.8,13.9,6698.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,46,46,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2195.6,2296.1,3036.7,164.5,1049.2,2308.6,13.3,6698.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,47,47,cold75medoid_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,2135.1,2233.5,3946.9,160.3,983.6,2210.8,14.2,6698.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,48,48,cold75medoid_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,2114.6,2217.9,2552.2,138.6,1032.2,2350.1,12.8,6698.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,49,49,cold75medoid_h8,1,1.0,1.0,73,100,10,8.0,0.0,8,8,1601.8,1676.6,4196.4,112.7,768.1,1572.1,13.6,6698.3,,Please select the painting of style expressionism.

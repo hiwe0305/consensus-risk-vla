@@ -1,0 +1,24 @@
+{
+  "server": {
+    "n_samples": 20,
+    "seed": 0,
+    "seed_per_step": false,
+    "noise_scale": 0.25,
+    "benchmark": "vlabench",
+    "mode": "aac",
+    "checkpoint": "/path/to/storage/checkpoints/vlabench/pi05-primitive-10task",
+    "action_horizon": 10,
+    "action_dim": 7
+  },
+  "software": {
+    "python": "3.10.12",
+    "host": "storage-host",
+    "numpy": "1.25.0",
+    "mujoco": "3.2.2",
+    "scipy": "1.14.0",
+    "vlabench_commit": "cf588fe60c0c7282174fe979f5913170cfe69017",
+    "repo_commit": "6eb5cdaf6da11f227f95dc68050a2a3cd9762f8f",
+    "aac_libero_commit": "ff8c8e421f7805b5845a72d07fbd8f1171df74bf"
+  },
+  "started": "2026-12-01 11:01:47"
+}

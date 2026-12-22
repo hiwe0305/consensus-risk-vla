@@ -1,0 +1,51 @@
+track,task,episode,seed,arm,success,progress_score,intention_score,end_step,max_steps,n_decisions,mean_h,std_h,min_h,max_h,infer_ms_total,server_ms_total,roundtrip_ms_total,render_ms_total,select_ms_total,env_ms_total,wall_s,peak_gpu_mb,error,instruction
+track_2_cross_category,select_painting,0,0,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1277.0,1371.0,2163.4,143.0,38.9,2131.2,12.3,6893.3,,Please select the painting of style academicism.
+track_2_cross_category,select_painting,1,1,keystone_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,1277.4,1358.9,5696.6,157.2,40.9,1847.5,13.3,6893.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,2,2,keystone_h8,1,1.0,1.0,68,100,9,8.0,0.0,8,8,867.7,937.9,1061.0,85.5,32.0,1615.9,8.6,6893.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,3,3,keystone_h8,1,1.0,1.0,81,100,11,8.0,0.0,8,8,1039.9,1103.9,4603.2,119.8,33.9,1455.6,11.6,6893.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,4,4,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1347.8,1426.5,4871.7,149.3,44.6,1882.2,12.7,6893.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,5,5,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1302.3,1413.2,2160.6,136.8,48.2,2242.4,10.4,6893.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,6,6,keystone_h8,1,1.0,1.0,69,100,9,8.0,0.0,8,8,869.8,931.2,3477.4,115.5,28.4,1240.7,10.8,6893.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,7,7,keystone_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,1263.7,1347.1,3565.0,143.2,37.1,1690.2,11.9,6893.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,8,8,keystone_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,1310.4,1405.1,2925.6,151.9,49.4,2088.5,11.6,6893.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,9,9,keystone_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,1246.2,1326.4,4484.5,161.2,39.0,1773.0,13.0,6893.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,10,10,keystone_h8,1,1.0,1.0,96,100,12,8.0,0.0,8,8,1208.8,1293.5,3868.1,130.7,39.4,1811.7,12.4,6893.3,,Please select the painting of style art nouveau.
+track_2_cross_category,select_painting,11,11,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1282.2,1368.7,3382.2,175.4,43.8,2020.8,12.4,6893.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,12,12,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1317.0,1409.6,2906.8,154.2,48.8,1980.0,11.5,6893.3,,Please select the painting of style art nouveau.
+track_2_cross_category,select_painting,13,13,keystone_h8,1,1.0,1.0,73,100,10,8.0,0.0,8,8,1006.0,1067.6,4451.2,111.0,31.3,1234.4,12.1,6893.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,14,14,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1378.6,1468.5,3073.9,185.7,51.5,2125.8,10.8,6893.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,15,15,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1253.2,1349.8,4303.3,162.2,42.5,1844.4,13.4,6893.3,,Please select the painting of style academicism.
+track_2_cross_category,select_painting,16,16,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1297.7,1383.5,3416.6,178.3,46.9,2269.4,12.0,6893.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,17,17,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1318.7,1408.5,3929.9,166.3,42.3,1961.5,11.0,6893.3,,Please select the painting of style art nouveau.
+track_2_cross_category,select_painting,18,18,keystone_h8,1,1.0,1.0,98,100,13,8.0,0.0,8,8,1326.4,1414.3,4499.4,164.1,42.9,1755.9,12.3,6893.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,19,19,keystone_h8,1,1.0,1.0,65,100,9,8.0,0.0,8,8,931.2,995.5,1753.4,174.8,29.4,1188.1,9.8,6893.3,,Please select the painting of style academicism.
+track_2_cross_category,select_painting,20,20,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1276.4,1358.5,4051.8,153.2,40.5,1963.0,13.6,6893.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,21,21,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1274.8,1365.5,4243.5,152.4,43.9,1890.0,12.8,6893.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,22,22,keystone_h8,1,1.0,1.0,82,100,11,8.0,0.0,8,8,1139.7,1214.9,2120.2,145.5,37.0,1709.5,10.3,6893.3,,Please select the painting of style impressionism.
+track_2_cross_category,select_painting,23,23,keystone_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,1270.5,1352.3,5537.4,136.3,42.1,1771.4,14.0,6893.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,24,24,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1330.1,1408.5,3371.9,194.2,45.6,1992.6,11.4,6893.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,25,25,keystone_h8,1,1.0,1.0,66,100,9,8.0,0.0,8,8,905.8,975.1,1599.4,116.6,32.5,1385.4,9.0,6893.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,26,26,keystone_h8,1,1.0,1.0,77,100,10,8.0,0.0,8,8,965.0,1035.1,5017.5,110.6,29.7,1239.4,12.3,6893.3,,Please select the painting of style impressionism.
+track_2_cross_category,select_painting,27,27,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1325.8,1415.7,2366.0,175.5,44.6,2179.7,10.7,6893.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,28,28,keystone_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,1235.3,1318.7,4819.6,150.4,47.8,1822.2,12.3,6893.3,,Please select the painting of style impressionism.
+track_2_cross_category,select_painting,29,29,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1313.7,1399.6,5565.9,129.0,39.2,1693.5,14.5,6893.3,,Please select the painting of style art nouveau.
+track_2_cross_category,select_painting,30,30,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1244.5,1328.1,2618.6,151.8,46.7,2170.6,10.7,6893.3,,Please select the painting of style art nouveau.
+track_2_cross_category,select_painting,31,31,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1299.4,1391.4,2686.6,161.8,46.0,2040.6,11.2,6893.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,32,32,keystone_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,1322.6,1415.4,3913.6,164.6,45.3,1998.6,12.3,6893.3,,Please select the painting of style art nouveau.
+track_2_cross_category,select_painting,33,33,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1242.1,1322.7,4852.9,138.2,44.3,1960.3,13.8,6893.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,34,34,keystone_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,1353.8,1449.3,2620.0,205.7,44.0,2207.1,11.3,6893.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,35,35,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1292.8,1373.5,5149.1,144.2,42.5,1638.6,14.1,6893.3,,Please select the painting of style art nouveau.
+track_2_cross_category,select_painting,36,36,keystone_h8,1,1.0,1.0,83,100,11,8.0,0.0,8,8,1105.8,1181.6,3520.7,131.2,38.1,1712.8,12.0,6893.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,37,37,keystone_h8,1,1.0,1.0,76,100,10,8.0,0.0,8,8,953.8,1016.9,3737.1,135.7,38.1,1663.0,11.1,6893.3,,Please select the painting of style impressionism.
+track_2_cross_category,select_painting,38,38,keystone_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,1276.2,1354.2,5237.6,146.8,37.0,1688.5,14.0,6893.3,,Please select the painting of style impressionism.
+track_2_cross_category,select_painting,39,39,keystone_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,1285.8,1392.2,2487.6,170.5,48.4,2066.8,10.6,6893.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,40,40,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1286.4,1383.1,3829.1,163.2,42.2,2141.4,11.6,6893.3,,Please select the painting of style cubism.
+track_2_cross_category,select_painting,41,41,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1294.7,1382.8,5897.0,140.6,40.4,1618.1,14.6,6893.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,42,42,keystone_h8,1,1.0,1.0,97,100,13,8.0,0.0,8,8,1353.9,1454.1,1989.5,180.6,39.7,1914.9,9.3,6893.3,,Please select the painting of style impressionism.
+track_2_cross_category,select_painting,43,43,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1243.7,1325.9,5764.4,143.3,39.4,1867.7,13.6,6893.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,44,44,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1310.6,1412.8,3037.4,139.3,39.5,2020.6,11.5,6893.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,45,45,keystone_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,1271.4,1357.1,4191.2,142.7,41.9,1955.4,11.9,6893.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,46,46,keystone_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,1279.5,1366.6,4683.1,159.3,42.1,1802.5,12.9,6893.3,,Please select the painting of style expressionism.
+track_2_cross_category,select_painting,47,47,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1359.8,1447.7,3854.5,154.9,41.1,1789.3,11.8,6893.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,48,48,keystone_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,1285.6,1374.4,2921.1,168.0,49.8,2093.8,11.1,6893.3,,Please select the painting of style neoclassicism.
+track_2_cross_category,select_painting,49,49,keystone_h8,1,1.0,1.0,80,100,10,8.0,0.0,8,8,957.0,1026.0,3150.9,128.2,35.1,1619.5,11.4,6893.3,,Please select the painting of style expressionism.

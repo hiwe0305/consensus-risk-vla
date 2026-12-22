@@ -1,0 +1,20 @@
+{
+  "device": "NVIDIA L40S",
+  "task": "add_condiment",
+  "n": 20,
+  "reps": 200,
+  "model_ms": {
+    "median": 91.15,
+    "p95": 91.55
+  },
+  "call_ms": {
+    "median": 94.8,
+    "p95": 95.24
+  },
+  "select_medoid_ms": {
+    "median": 4.81,
+    "p95": 4.96
+  },
+  "peak_gpu_mb_after_load": 6510.5,
+  "peak_gpu_mb": 6873.4
+}

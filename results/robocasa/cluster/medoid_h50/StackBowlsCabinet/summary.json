@@ -1,0 +1,10 @@
+{
+  "arm": "medoid_h50",
+  "episodes": 100,
+  "success_rate": 0.43,
+  "mean_h": 50.0,
+  "tasks": {
+    "StackBowlsCabinet": 0.43
+  },
+  "synthetic_dry_run": false
+}

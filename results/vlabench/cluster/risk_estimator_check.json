@@ -1,0 +1,121 @@
+{
+ "note": "post hoc, offline, nine tasks; bootstrap over episodes",
+ "episodes": 450,
+ "twin": {
+  "cold25": {
+   "clean": [
+    0.711,
+    0.7058,
+    0.7159
+   ],
+   "original_minus_clean": [
+    -0.0146,
+    -0.0156,
+    -0.0137
+   ],
+   "twin_dropped_minus_clean": [
+    0.0151,
+    0.0135,
+    0.0166
+   ],
+   "twin_dropped_both_minus_clean": [
+    0.0032,
+    0.0021,
+    0.0044
+   ]
+  },
+  "cold50": {
+   "clean": [
+    0.7152,
+    0.7101,
+    0.7204
+   ],
+   "original_minus_clean": [
+    -0.0308,
+    -0.0325,
+    -0.0291
+   ],
+   "twin_dropped_minus_clean": [
+    0.0093,
+    0.0071,
+    0.0113
+   ],
+   "twin_dropped_both_minus_clean": [
+    -0.0046,
+    -0.0063,
+    -0.0029
+   ]
+  },
+  "cold75": {
+   "clean": [
+    0.7285,
+    0.7235,
+    0.7331
+   ],
+   "original_minus_clean": [
+    -0.0516,
+    -0.0539,
+    -0.0492
+   ],
+   "twin_dropped_minus_clean": [
+    0.0017,
+    -0.001,
+    0.0043
+   ],
+   "twin_dropped_both_minus_clean": [
+    -0.0143,
+    -0.0168,
+    -0.0121
+   ]
+  }
+ },
+ "origin": {
+  "spread_stored_over_warm": [
+   1.0719,
+   1.0564,
+   1.0885
+  ],
+  "sample0:paper": [
+   1.0171,
+   0.9926,
+   1.0446
+  ],
+  "sample0:same": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "cold50:paper": [
+   0.7794,
+   0.7698,
+   0.7906
+  ],
+  "cold50:same": [
+   0.7949,
+   0.7834,
+   0.8073
+  ],
+  "medoid_5:paper": [
+   0.8012,
+   0.7944,
+   0.8082
+  ],
+  "medoid_10:paper": [
+   0.7548,
+   0.7492,
+   0.7608
+  ],
+  "medoid_5:same": [
+   0.8138,
+   0.8073,
+   0.8203
+  ],
+  "medoid_10:same": [
+   0.7696,
+   0.7636,
+   0.7753
+  ],
+  "slope_4arms:paper": -41.2,
+  "slope_4arms:same": -47.3
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "note": "post hoc (S16, 19/12/2026); points; headroom and slope on the same state sets",
+ "slope_inflation": 1.164945194877299,
+ "nine_tasks_519": {
+  "n": 519,
+  "H": [
+   4.34,
+   2.16,
+   6.5
+  ],
+  "G": [
+   1.34,
+   -0.27,
+   2.93
+  ],
+  "H_dispersed": 6.7,
+  "H_concentrated": 2.02,
+  "H_difference": [
+   4.68,
+   0.4,
+   9.03
+  ],
+  "slope": {
+   "n": 519,
+   "slope_per_decision": [
+    -3.28,
+    -4.82,
+    -1.81
+   ]
+  }
+ },
+ "ten_tasks_579": {
+  "n": 579,
+  "H": [
+   4.03,
+   2.01,
+   6.15
+  ],
+  "G": [
+   1.32,
+   -0.23,
+   2.9
+  ],
+  "H_dispersed": 6.27,
+  "H_concentrated": 1.83,
+  "H_difference": [
+   4.44,
+   0.17,
+   8.58
+  ],
+  "slope": {
+   "n": 579,
+   "slope_per_decision": [
+    -3.54,
+    -5.0,
+    -2.14
+   ]
+  }
+ }
+}

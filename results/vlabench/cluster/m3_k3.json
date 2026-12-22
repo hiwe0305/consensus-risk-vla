@@ -1,0 +1,110 @@
+{
+ "M3A_forms_at_rank18": {
+  "linear": {
+   "coef": [
+    0.69245,
+    0.43367
+   ],
+   "pred": 2.75,
+   "pi95": [
+    -2.47,
+    7.76
+   ],
+   "rmse_in": 1.0
+  },
+  "exponential": {
+   "coef": [
+    0.03327,
+    1.37928
+   ],
+   "pred": 12.47,
+   "pi95": [
+    10.37,
+    14.96
+   ],
+   "rmse_in": 0.95
+  },
+  "logistic": {
+   "coef": [
+    0.9735,
+    2.02251
+   ],
+   "pred": 10.64,
+   "pi95": [
+    8.28,
+    13.26
+   ],
+   "rmse_in": 0.97
+  },
+  "power": {
+   "coef": [
+    0.26233,
+    1.16954
+   ],
+   "pred": 15.91,
+   "pi95": [
+    13.75,
+    18.26
+   ],
+   "rmse_in": 0.94
+  }
+ },
+ "K3": {
+  "probe_decisions": 2250,
+  "R_rel": {
+   "medoid": 0.7363,
+   "nmedoid": 0.8023,
+   "keystone": 0.8012,
+   "rank17": 1.292,
+   "rank18": 1.5208
+  },
+  "dR_nmedoid": [
+   0.066,
+   0.0584,
+   0.0743
+  ],
+  "predicted_diff": -2.86,
+  "D_metric": [
+   -5.34,
+   -7.42,
+   -3.35
+  ],
+  "D_cluster": [
+   -0.59,
+   -2.62,
+   1.49
+  ],
+  "e_K3": -2.48,
+  "verdict": "BELOW",
+  "hypothesis": "H1 metric"
+ },
+ "M3A": {
+  "observed": [
+   13.57,
+   12.15,
+   15.0
+  ],
+  "forms": {
+   "linear": {
+    "error": 10.82,
+    "within_band": false,
+    "pi_overlaps": false
+   },
+   "exponential": {
+    "error": 1.1,
+    "within_band": true,
+    "pi_overlaps": true
+   },
+   "logistic": {
+    "error": 2.93,
+    "within_band": true,
+    "pi_overlaps": true
+   },
+   "power": {
+    "error": -2.34,
+    "within_band": true,
+    "pi_overlaps": true
+   }
+  }
+ }
+}

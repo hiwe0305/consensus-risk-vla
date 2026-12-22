@@ -1,0 +1,51 @@
+track,task,episode,seed,arm,success,progress_score,intention_score,end_step,max_steps,n_decisions,mean_h,std_h,min_h,max_h,infer_ms_total,server_ms_total,roundtrip_ms_total,render_ms_total,select_ms_total,env_ms_total,wall_s,peak_gpu_mb,error,instruction
+track_2_cross_category,select_chemistry_tube,0,0,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2891.0,3099.1,5541.7,273.1,374.4,8674.8,25.8,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,1,1,medoidw10_h8,0,0.0,0.0,155,200,19,8.0,0.0,8,8,2226.2,2393.0,3438.3,215.4,307.7,7469.4,19.5,6991.1,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,2,2,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2937.4,3136.2,5724.0,275.0,375.1,8471.2,21.9,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,3,3,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2909.1,3113.1,6370.9,308.9,404.0,7136.6,21.2,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,4,4,medoidw10_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,2960.1,3173.7,4604.3,315.4,366.3,10994.6,24.1,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,5,5,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2924.0,3132.0,5648.8,321.9,371.8,7893.4,21.2,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,6,6,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2966.9,3172.3,4534.2,299.3,394.2,7835.3,20.0,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,7,7,medoidw10_h8,0,0.0,0.0,147,200,18,8.0,0.0,8,8,2126.2,2270.3,4295.1,229.7,236.3,5177.1,16.8,6991.1,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,8,8,medoidw10_h8,0,0.0,0.0,101,200,12,8.0,0.0,8,8,1433.2,1534.6,2144.7,147.0,206.2,5465.9,16.3,6991.1,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,9,9,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2980.5,3186.4,5109.1,335.5,376.6,10206.6,23.3,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,10,10,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2931.0,3152.0,4208.4,288.0,398.8,7985.3,19.6,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,11,11,medoidw10_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,2975.7,3188.0,4931.1,342.6,406.6,14797.3,27.9,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,12,12,medoidw10_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,2967.2,3173.9,4681.6,338.4,415.4,9975.2,22.8,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,13,13,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2982.7,3202.2,4086.0,325.2,404.3,7984.7,20.0,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,14,14,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2946.1,3162.1,4546.5,300.3,401.1,10226.8,22.7,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,15,15,medoidw10_h8,1,1.0,0.0,81,200,11,8.0,0.0,8,8,1270.6,1359.4,2411.5,132.3,151.8,3063.3,12.8,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,16,16,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2969.0,3169.7,5215.2,303.1,348.7,7759.8,21.3,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,17,17,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2923.0,3141.5,3706.0,275.7,382.1,10095.6,22.3,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,18,18,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3071.5,3280.2,4514.5,324.6,386.3,10490.4,23.3,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,19,19,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3095.2,3303.3,4642.1,341.2,397.6,7836.6,20.2,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,20,20,medoidw10_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,3013.7,3234.2,4452.0,345.7,393.1,9246.0,22.1,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,21,21,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3049.2,3276.1,4787.9,337.7,377.6,10412.2,23.9,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,22,22,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3008.5,3225.9,4836.7,310.6,378.6,10328.3,24.0,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,23,23,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2949.5,3163.9,4224.5,334.2,379.1,10392.9,22.5,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,24,24,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3023.4,3253.4,5570.1,340.2,425.9,10018.8,23.8,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,25,25,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3047.2,3269.9,4009.1,340.1,452.5,9451.5,21.6,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,26,26,medoidw10_h8,1,1.0,0.0,89,200,12,8.0,0.0,8,8,1398.7,1500.4,2382.7,172.9,176.6,3749.9,13.6,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,27,27,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2982.4,3190.8,4526.2,307.1,347.5,7703.3,20.3,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,28,28,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3050.2,3261.5,5349.4,352.9,406.4,10068.5,24.0,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,29,29,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3035.3,3253.3,4258.2,340.4,395.2,10235.8,23.1,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,30,30,medoidw10_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,2945.8,3145.5,5583.5,309.5,351.5,7444.6,21.5,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,31,31,medoidw10_h8,1,1.0,0.0,71,200,9,8.0,0.0,8,8,1070.5,1150.4,1494.5,127.1,156.4,3899.3,13.6,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,32,32,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2942.4,3145.0,5063.7,304.1,371.1,9135.7,22.7,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,33,33,medoidw10_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,2987.5,3198.5,4363.6,299.5,383.0,10153.0,23.2,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,34,34,medoidw10_h8,1,1.0,0.0,88,200,11,8.0,0.0,8,8,1277.5,1365.4,1913.3,134.4,174.2,3595.3,13.2,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,35,35,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2944.7,3171.9,5345.1,334.3,400.9,9951.2,23.2,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,36,36,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2951.8,3154.1,4967.3,306.0,380.3,8193.6,20.9,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,37,37,medoidw10_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,2965.5,3174.8,4913.2,300.9,403.5,8159.9,20.7,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,38,38,medoidw10_h8,1,1.0,0.0,73,200,10,8.0,0.0,8,8,1263.6,1353.3,1717.7,136.4,156.2,2777.6,12.7,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,39,39,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2962.4,3174.1,4605.6,329.5,363.5,7570.1,19.7,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,40,40,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2991.5,3206.4,4027.9,301.7,391.8,10181.4,22.4,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,41,41,medoidw10_h8,1,1.0,0.0,192,200,24,8.0,0.0,8,8,2903.2,3120.1,5012.6,289.5,379.6,7194.8,19.5,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,42,42,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2943.7,3147.7,3912.0,293.8,394.5,8490.8,20.2,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,43,43,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2898.8,3100.3,5299.4,302.6,374.6,8476.4,21.2,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,44,44,medoidw10_h8,1,1.0,0.0,73,200,10,8.0,0.0,8,8,1203.0,1293.7,1384.3,144.3,165.8,4259.4,13.4,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,45,45,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2984.4,3196.1,3923.3,300.3,384.2,9717.1,22.2,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,46,46,medoidw10_h8,1,1.0,0.0,81,200,11,8.0,0.0,8,8,1329.9,1423.1,2225.5,141.2,148.6,3179.2,12.6,6991.1,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,47,47,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2911.0,3118.8,5328.7,355.4,373.5,10657.9,24.6,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,48,48,medoidw10_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3149.5,3354.3,5304.6,313.7,355.9,7981.0,21.4,6991.1,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,49,49,medoidw10_h8,0,0.0,0.0,156,200,19,8.0,0.0,8,8,2231.5,2391.7,3423.5,266.3,246.6,5814.7,17.2,6991.1,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Take out the K2CrO4 solution

@@ -1,0 +1,10 @@
+{
+  "arm": "fixed_50",
+  "episodes": 100,
+  "success_rate": 0.16,
+  "mean_h": 50.0,
+  "tasks": {
+    "KettleBoiling": 0.16
+  },
+  "synthetic_dry_run": false
+}

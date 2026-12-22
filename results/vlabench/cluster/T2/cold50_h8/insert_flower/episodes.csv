@@ -1,0 +1,11 @@
+track,task,episode,seed,arm,success,progress_score,intention_score,end_step,max_steps,n_decisions,mean_h,std_h,min_h,max_h,infer_ms_total,server_ms_total,roundtrip_ms_total,render_ms_total,select_ms_total,env_ms_total,wall_s,peak_gpu_mb,error,instruction
+track_2_cross_category,insert_flower,0,0,cold50_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2422.6,2605.0,4005.8,559.8,71.8,7482.4,21.0,7132.6,,Insert the daisy_flower into the vase_unseen.
+track_2_cross_category,insert_flower,1,1,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2540.6,2719.7,5260.2,500.1,66.7,5659.3,17.9,7132.6,,Insert the daisy_flower into the vase_unseen.
+track_2_cross_category,insert_flower,2,2,cold50_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2451.2,2629.6,5248.7,536.3,73.2,6145.1,18.4,7132.6,,Insert the daisy_flower into the vase_unseen.
+track_2_cross_category,insert_flower,3,3,cold50_h8,1,1.0,1.0,156,200,20,8.0,0.0,8,8,1974.9,2099.0,5748.3,394.7,49.8,4434.4,17.3,7132.6,,Insert the daisy_flower into the vase_unseen.
+track_2_cross_category,insert_flower,4,4,cold50_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2449.9,2614.7,5857.9,393.7,76.0,5935.1,18.8,7132.6,,Insert the daisy_flower into the vase_unseen.
+track_2_cross_category,insert_flower,5,5,cold50_h8,1,1.0,1.0,174,200,22,8.0,0.0,8,8,2180.3,2313.6,5571.1,421.8,57.3,4371.4,16.6,7132.6,,Insert the daisy_flower into the vase_unseen.
+track_2_cross_category,insert_flower,6,6,cold50_h8,1,1.0,1.0,177,200,23,8.0,0.0,8,8,2242.1,2394.0,5325.8,402.2,67.2,4884.5,17.0,7132.6,,Insert the daisy_flower into the vase_unseen.
+track_2_cross_category,insert_flower,7,7,cold50_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2472.2,2635.0,5774.9,735.1,71.5,6332.4,20.0,7132.6,,Insert the daisy_flower into the vase_unseen.
+track_2_cross_category,insert_flower,8,8,cold50_h8,1,1.0,1.0,170,200,22,8.0,0.0,8,8,2161.3,2305.5,4510.5,473.1,60.0,5019.5,16.5,7132.6,,Insert the daisy_flower into the vase_unseen.
+track_2_cross_category,insert_flower,9,9,cold50_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2456.3,2626.6,4636.4,758.8,73.1,7473.7,24.1,7132.6,,Insert the peony into the vase_unseen.

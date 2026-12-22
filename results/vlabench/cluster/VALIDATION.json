@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "steps": {
+    "smoke_check": "ok",
+    "latency": "ok",
+    "smoke_run": "ok",
+    "gate": "ok"
+  },
+  "conc": 7,
+  "n20_call_ms": 93.42,
+  "node": "node-a",
+  "gpu": "NVIDIA L40S",
+  "job": "407665",
+  "egl_device": "0"
+}

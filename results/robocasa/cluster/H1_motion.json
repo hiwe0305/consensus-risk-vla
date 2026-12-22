@@ -1,0 +1,344 @@
+{
+ "note": "descriptive, post hoc (H1-1)",
+ "path_ratio": {
+  "robocasa:medoid_h50": {
+   "KettleBoiling": [
+    0.7708,
+    0.7473,
+    0.7928
+   ],
+   "LoadDishwasher": [
+    0.8812,
+    0.8699,
+    0.8915
+   ],
+   "PreSoakPan": [
+    0.8346,
+    0.8202,
+    0.8481
+   ],
+   "ScrubCuttingBoard": [
+    0.6849,
+    0.6492,
+    0.7201
+   ],
+   "StackBowlsCabinet": [
+    0.8213,
+    0.8046,
+    0.8368
+   ],
+   "all": [
+    0.7986,
+    0.7875,
+    0.8097
+   ]
+  },
+  "robocasa:ampmedoid_h50": {
+   "KettleBoiling": [
+    0.9674,
+    0.9514,
+    0.9836
+   ],
+   "LoadDishwasher": [
+    1.0239,
+    1.0193,
+    1.0285
+   ],
+   "PreSoakPan": [
+    1.0179,
+    1.0104,
+    1.0251
+   ],
+   "ScrubCuttingBoard": [
+    1.0017,
+    0.9864,
+    1.0157
+   ],
+   "StackBowlsCabinet": [
+    1.0208,
+    1.0135,
+    1.0277
+   ],
+   "all": [
+    1.0063,
+    1.001,
+    1.0116
+   ]
+  },
+  "robocasa:medoid_h25": {
+   "KettleBoiling": [
+    0.6644,
+    0.6411,
+    0.686
+   ],
+   "LoadDishwasher": [
+    0.8025,
+    0.767,
+    0.8335
+   ],
+   "PreSoakPan": [
+    0.8336,
+    0.8115,
+    0.852
+   ],
+   "ScrubCuttingBoard": [
+    0.5318,
+    0.4879,
+    0.576
+   ],
+   "StackBowlsCabinet": [
+    0.7726,
+    0.751,
+    0.7946
+   ],
+   "all": [
+    0.721,
+    0.7017,
+    0.7396
+   ]
+  },
+  "robocasa:ampmedoid_h25": {
+   "KettleBoiling": [
+    0.9245,
+    0.8936,
+    0.9496
+   ],
+   "LoadDishwasher": [
+    1.0113,
+    1.0022,
+    1.0201
+   ],
+   "PreSoakPan": [
+    1.0204,
+    1.0085,
+    1.0301
+   ],
+   "ScrubCuttingBoard": [
+    0.8858,
+    0.832,
+    0.9316
+   ],
+   "StackBowlsCabinet": [
+    1.0261,
+    1.0147,
+    1.0378
+   ],
+   "all": [
+    0.9736,
+    0.9589,
+    0.9864
+   ]
+  },
+  "vlabench:sample0_h8": {
+   "other9": [
+    1.0016,
+    0.9986,
+    1.0048
+   ],
+   "select_toy": [
+    1.0055,
+    0.9965,
+    1.0148
+   ]
+  },
+  "vlabench:medoid_h8": {
+   "other9": [
+    0.9282,
+    0.923,
+    0.9333
+   ],
+   "select_toy": [
+    0.8781,
+    0.8626,
+    0.892
+   ]
+  },
+  "vlabench:cold25medoid_h8": {
+   "other9": [
+    0.9877,
+    0.9852,
+    0.99
+   ],
+   "select_toy": [
+    0.991,
+    0.9878,
+    0.9939
+   ]
+  },
+  "vlabench:cold50medoid_h8": {
+   "other9": [
+    0.9695,
+    0.9656,
+    0.9732
+   ],
+   "select_toy": [
+    0.9606,
+    0.9525,
+    0.968
+   ]
+  },
+  "vlabench:cold75medoid_h8": {
+   "other9": [
+    0.9471,
+    0.9423,
+    0.9518
+   ],
+   "select_toy": [
+    0.9197,
+    0.908,
+    0.9309
+   ]
+  }
+ },
+ "robocasa_executed_path_m": {
+  "fixed_50": {
+   "KettleBoiling": [
+    0.5826,
+    0.5552,
+    0.6102
+   ],
+   "LoadDishwasher": [
+    1.026,
+    0.9791,
+    1.0738
+   ],
+   "PreSoakPan": [
+    0.6802,
+    0.663,
+    0.6977
+   ],
+   "ScrubCuttingBoard": [
+    0.6276,
+    0.5816,
+    0.6719
+   ],
+   "StackBowlsCabinet": [
+    0.5568,
+    0.5342,
+    0.5784
+   ]
+  },
+  "medoid_h50": {
+   "KettleBoiling": [
+    0.4463,
+    0.4151,
+    0.4782
+   ],
+   "LoadDishwasher": [
+    0.8984,
+    0.8595,
+    0.938
+   ],
+   "PreSoakPan": [
+    0.5943,
+    0.5734,
+    0.6143
+   ],
+   "ScrubCuttingBoard": [
+    0.4061,
+    0.3544,
+    0.4579
+   ],
+   "StackBowlsCabinet": [
+    0.4397,
+    0.418,
+    0.4621
+   ]
+  },
+  "ampmedoid_h50": {
+   "KettleBoiling": [
+    0.5335,
+    0.5006,
+    0.5671
+   ],
+   "LoadDishwasher": [
+    1.101,
+    1.0509,
+    1.1544
+   ],
+   "PreSoakPan": [
+    0.7085,
+    0.6901,
+    0.7272
+   ],
+   "ScrubCuttingBoard": [
+    0.6723,
+    0.6189,
+    0.7253
+   ],
+   "StackBowlsCabinet": [
+    0.5533,
+    0.5236,
+    0.5804
+   ]
+  }
+ },
+ "robocasa_time": {
+  "fixed_50": {
+   "episodes": 500,
+   "successes": 144,
+   "success_end_step_median": 1086.5,
+   "success_end_step_mean": [
+    1187.5486,
+    1115.4701,
+    1259.7392
+   ],
+   "failures_at_max_steps": "356/356"
+  },
+  "medoid_h50": {
+   "episodes": 500,
+   "successes": 125,
+   "success_end_step_median": 1169.0,
+   "success_end_step_mean": [
+    1241.392,
+    1163.892,
+    1321.841
+   ],
+   "failures_at_max_steps": "375/375"
+  },
+  "ampmedoid_h50": {
+   "episodes": 500,
+   "successes": 157,
+   "success_end_step_median": 1022.0,
+   "success_end_step_mean": [
+    1094.8981,
+    1035.1118,
+    1154.9634
+   ],
+   "failures_at_max_steps": "343/343"
+  },
+  "fixed_25": {
+   "episodes": 250,
+   "successes": 65,
+   "success_end_step_median": 1349.0,
+   "success_end_step_mean": [
+    1393.0769,
+    1286.9765,
+    1496.2219
+   ],
+   "failures_at_max_steps": "185/185"
+  },
+  "medoid_h25": {
+   "episodes": 250,
+   "successes": 46,
+   "success_end_step_median": 1522.5,
+   "success_end_step_mean": [
+    1541.1739,
+    1427.7332,
+    1658.8821
+   ],
+   "failures_at_max_steps": "204/204"
+  },
+  "ampmedoid_h25": {
+   "episodes": 250,
+   "successes": 69,
+   "success_end_step_median": 1152.0,
+   "success_end_step_mean": [
+    1259.8406,
+    1171.4978,
+    1352.0884
+   ],
+   "failures_at_max_steps": "181/181"
+  }
+ }
+}

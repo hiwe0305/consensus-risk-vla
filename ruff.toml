@@ -1,0 +1,57 @@
+# Lint and format settings: `ruff check .` and `ruff format .` from the repository root.
+line-length = 120
+target-version = "py310"
+
+extend-exclude = [
+    # Registered byte-for-byte: their SHA-1 is recorded in results/experiments.json (or the scripts say they must stay
+    # identical to the registered version), and the analyses that depend on them check the hash. Never reformat.
+    "analysis/ampmedoid_offline.py",
+    "analysis/d3_basin.py",
+    "analysis/m3_k3.py",
+    "analysis/medoid_risk.py",
+    "analysis/metric_sensitivity.py",
+    "analysis/multimodality.py",
+    "analysis/pi0_law.py",
+    "analysis/pi0_risk.py",
+    "analysis/q_branch.py",
+    "analysis/robocasa_risk.py",
+    "analysis/safe_decoder.py",
+    "flowbased_aac/flowbased_aac/ccs.py",
+    "flowbased_aac/flowbased_aac/groot/__init__.py",
+    "flowbased_aac/flowbased_aac/robocasa/__init__.py",
+    "flowbased_aac/flowbased_aac/robocasa/eval_robocasa.py",
+    "flowbased_aac/flowbased_aac/vlabench/__init__.py",
+    # S14's resume fingerprint includes this script's SHA-1 (results/directionality_index.json).
+    "analysis/directionality_index.py",
+    # A separate, ongoing project (not part of the article); formatted by its own work, not here.
+    "analysis/fecs_*.py",
+    "analysis/g3_*.py",
+    "analysis/g4*.py",
+    "analysis/j1*.py",
+    "analysis/libero_failure_modes.py",
+    "analysis/reco_bank_audit.py",
+    "flowbased_aac/flowbased_aac/fecs.py",
+    "flowbased_aac/flowbased_aac/g4_*.py",
+    "flowbased_aac/serve_pi05_fecs.py",
+    "tests/test_fecs.py",
+    "tests/test_g3_*.py",
+    "tests/test_g4*.py",
+    "tests/test_j1*.py",
+    "tests/test_libero_branch.py",
+    "tests/test_libero_failure_modes.py",
+    "tools/colab",
+    # Generated or external material.
+    "results",
+    "dist",
+    "data",
+    "docs",
+    "feedback",
+    "paper/tmlr",
+]
+
+[lint]
+# pyflakes (F) and syntax/statement errors (E4, E7, E9).
+select = ["E4", "E7", "E9", "F"]
+# Project conventions: imports after sys.path.insert in scripts (E402), short math names such as l and I (E741),
+# named lambdas for small transforms (E731).
+ignore = ["E402", "E731", "E741"]

@@ -1,0 +1,8 @@
+# Recomputing the article's numbers from the per-episode results (analysis/, tests/): CPU only.
+# Running new episodes needs separate environments: bash tools/setup/setup.sh (see README.md).
+numpy>=1.25
+scipy>=1.11
+matplotlib>=3.7
+pandas>=2.0
+statsmodels>=0.14
+pytest>=7.4

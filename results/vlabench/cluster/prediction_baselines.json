@@ -1,0 +1,260 @@
+{
+ "note": "post hoc (S17, 19/12/2026); predictors built from the seven fitted arms only; nine tasks; errors = observed - predicted (pts); corrected held-out R_rel",
+ "B": 2000,
+ "episodes_per_arm": 2210,
+ "observed": {
+  "cold25medoid": 38.19,
+  "cold75medoid": 39.46,
+  "cold75": 30.95,
+  "w1_lambda0": 32.26,
+  "w1_lambda0.01": 37.06,
+  "w1_lambda0.20": 37.65
+ },
+ "R_rel": {
+  "sample0": 1.0171,
+  "rejrand": 0.8947,
+  "medoid_5": 0.8012,
+  "cold50": 0.7794,
+  "medoid_10": 0.7548,
+  "medoid_20": 0.7317,
+  "cold50medoid": 0.7152,
+  "cold25medoid": 0.7184,
+  "cold75medoid": 0.7162,
+  "cold75": 0.8538,
+  "w1_lambda0": 0.8252,
+  "w1_lambda0.01": 0.7376,
+  "w1_lambda0.20": 0.7383
+ },
+ "point": {
+  "eq4_7arm": {
+   "predictions": {
+    "cold25medoid": 38.09,
+    "cold75medoid": 38.18,
+    "cold75": 32.22,
+    "w1_lambda0": 33.46,
+    "w1_lambda0.01": 37.26,
+    "w1_lambda0.20": 37.23
+   },
+   "errors": {
+    "cold25medoid": 0.1,
+    "cold75medoid": 1.27,
+    "cold75": -1.27,
+    "w1_lambda0": -1.2,
+    "w1_lambda0.01": -0.2,
+    "w1_lambda0.20": 0.42
+   },
+   "mae": 0.74,
+   "rmse": 0.9,
+   "max_abs": 1.27,
+   "within_3": 6
+  },
+  "two_point": {
+   "predictions": {
+    "cold25medoid": 36.9,
+    "cold75medoid": 36.98,
+    "cold75": 31.64,
+    "w1_lambda0": 32.75,
+    "w1_lambda0.01": 36.15,
+    "w1_lambda0.20": 36.12
+   },
+   "errors": {
+    "cold25medoid": 1.29,
+    "cold75medoid": 2.48,
+    "cold75": -0.69,
+    "w1_lambda0": -0.49,
+    "w1_lambda0.01": 0.91,
+    "w1_lambda0.20": 1.52
+   },
+   "mae": 1.23,
+   "rmse": 1.39,
+   "max_abs": 2.48,
+   "within_3": 6
+  },
+  "three_point": {
+   "predictions": {
+    "cold25medoid": 36.78,
+    "cold75medoid": 36.87,
+    "cold75": 31.56,
+    "w1_lambda0": 32.66,
+    "w1_lambda0.01": 36.04,
+    "w1_lambda0.20": 36.01
+   },
+   "errors": {
+    "cold25medoid": 1.41,
+    "cold75medoid": 2.59,
+    "cold75": -0.61,
+    "w1_lambda0": -0.4,
+    "w1_lambda0.01": 1.02,
+    "w1_lambda0.20": 1.63
+   },
+   "mae": 1.28,
+   "rmse": 1.47,
+   "max_abs": 2.59,
+   "within_3": 6
+  },
+  "flat_medoid": {
+   "predictions": {
+    "cold25medoid": 36.38,
+    "cold75medoid": 36.38,
+    "cold75": 36.38,
+    "w1_lambda0": 36.38,
+    "w1_lambda0.01": 36.38,
+    "w1_lambda0.20": 36.38
+   },
+   "errors": {
+    "cold25medoid": 1.81,
+    "cold75medoid": 3.08,
+    "cold75": -5.43,
+    "w1_lambda0": -4.12,
+    "w1_lambda0.01": 0.68,
+    "w1_lambda0.20": 1.27
+   },
+   "mae": 2.73,
+   "rmse": 3.19,
+   "max_abs": 5.43,
+   "within_3": 3
+  },
+  "lookup_no_risk": {
+   "predictions": {
+    "cold25medoid": 40.14,
+    "cold75medoid": 38.26,
+    "cold75": 30.63,
+    "w1_lambda0": 36.38,
+    "w1_lambda0.01": 36.38,
+    "w1_lambda0.20": 36.38
+   },
+   "errors": {
+    "cold25medoid": -1.95,
+    "cold75medoid": 1.2,
+    "cold75": 0.32,
+    "w1_lambda0": -4.12,
+    "w1_lambda0.01": 0.68,
+    "w1_lambda0.20": 1.27
+   },
+   "mae": 1.59,
+   "rmse": 2.01,
+   "max_abs": 4.12,
+   "within_3": 5
+  }
+ },
+ "locked_eq4": {
+  "error_ci": {
+   "cold25medoid": [
+    -1.7,
+    1.9
+   ],
+   "cold75medoid": [
+    -0.55,
+    3.11
+   ],
+   "cold75": [
+    -3.2,
+    0.56
+   ],
+   "w1_lambda0": [
+    -2.96,
+    0.62
+   ],
+   "w1_lambda0.01": [
+    -2.12,
+    1.72
+   ],
+   "w1_lambda0.20": [
+    -1.42,
+    2.28
+   ]
+  },
+  "mae_ci": [
+   0.55,
+   1.65
+  ],
+  "p_all_within_3": 0.9
+ },
+ "refit": {
+  "eq4_7arm": {
+   "mae_ci": [
+    0.51,
+    1.57
+   ],
+   "max_abs_ci": [
+    0.96,
+    3.43
+   ],
+   "p_all_within_3": 0.92
+  },
+  "two_point": {
+   "mae_ci": [
+    0.7,
+    2.4
+   ],
+   "max_abs_ci": [
+    1.4,
+    4.57
+   ],
+   "p_all_within_3": 0.64
+  },
+  "three_point": {
+   "mae_ci": [
+    0.68,
+    2.37
+   ],
+   "max_abs_ci": [
+    1.42,
+    4.59
+   ],
+   "p_all_within_3": 0.61
+  },
+  "flat_medoid": {
+   "mae_ci": [
+    2.2,
+    3.52
+   ],
+   "max_abs_ci": [
+    3.89,
+    7.6
+   ],
+   "p_all_within_3": 0.0
+  },
+  "lookup_no_risk": {
+   "mae_ci": [
+    1.21,
+    2.36
+   ],
+   "max_abs_ci": [
+    2.49,
+    6.29
+   ],
+   "p_all_within_3": 0.11
+  }
+ },
+ "mae_difference_eq4_minus": {
+  "two_point": {
+   "est": -0.49,
+   "ci": [
+    -1.36,
+    0.22
+   ]
+  },
+  "three_point": {
+   "est": -0.53,
+   "ci": [
+    -1.27,
+    0.24
+   ]
+  },
+  "flat_medoid": {
+   "est": -1.99,
+   "ci": [
+    -2.34,
+    -1.26
+   ]
+  },
+  "lookup_no_risk": {
+   "est": -0.84,
+   "ci": [
+    -1.38,
+    -0.14
+   ]
+  }
+ }
+}

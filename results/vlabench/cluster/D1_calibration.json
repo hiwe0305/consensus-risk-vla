@@ -1,0 +1,53 @@
+{
+ "source": "vclu:medoid_h8 (C0), 5 tracks pooled",
+ "files": 2460,
+ "code_sha1_matches_registration": true,
+ "tasks": {
+  "add_condiment": {
+   "D1": 0.1308,
+   "episodes": 250
+  },
+  "insert_flower": {
+   "D1": 0.0982,
+   "episodes": 210
+  },
+  "select_book": {
+   "D1": 0.1442,
+   "episodes": 250
+  },
+  "select_chemistry_tube": {
+   "D1": 0.1125,
+   "episodes": 250
+  },
+  "select_drink": {
+   "D1": 0.138,
+   "episodes": 250
+  },
+  "select_fruit": {
+   "D1": 0.1024,
+   "episodes": 250
+  },
+  "select_mahjong": {
+   "D1": 0.1074,
+   "episodes": 250
+  },
+  "select_painting": {
+   "D1": 0.0859,
+   "episodes": 250
+  },
+  "select_poker": {
+   "D1": 0.0781,
+   "episodes": 250
+  },
+  "select_toy": {
+   "D1": 0.099,
+   "episodes": 250
+  }
+ },
+ "D1_select_toy": 0.099,
+ "median_D1_other9": 0.1074,
+ "V": false,
+ "tau": 0.1032,
+ "partial": false,
+ "missing": []
+}

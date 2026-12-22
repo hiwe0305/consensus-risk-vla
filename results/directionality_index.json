@@ -1,0 +1,47 @@
+{
+ "note": "S14, post hoc (registered before running): directionality index rho and medoid path ratio",
+ "vlabench_pi05_h8": {
+  "decisions": 44514,
+  "bank_files": 2210,
+  "median_rho": 0.874,
+  "contracted_share": 0.637,
+  "spearman": 0.467,
+  "spearman_ci95": [
+   0.453,
+   0.48
+  ]
+ },
+ "libero_pi05_h8": {
+  "decisions": 17184,
+  "bank_files": 500,
+  "median_rho": 0.999,
+  "contracted_share": 0.5452,
+  "spearman": 0.182,
+  "spearman_ci95": [
+   0.159,
+   0.205
+  ]
+ },
+ "robocasa_pi05_h25": {
+  "decisions": 16978,
+  "bank_files": 250,
+  "median_rho": 0.851,
+  "contracted_share": 0.8639,
+  "spearman": 0.687,
+  "spearman_ci95": [
+   0.666,
+   0.704
+  ]
+ },
+ "robocasa_pi05_h50": {
+  "decisions": 16413,
+  "bank_files": 500,
+  "median_rho": 0.884,
+  "contracted_share": 0.8245,
+  "spearman": 0.663,
+  "spearman_ci95": [
+   0.648,
+   0.678
+  ]
+ }
+}

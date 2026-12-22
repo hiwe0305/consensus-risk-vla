@@ -1,0 +1,11 @@
+# T1, cold50 server, generated 2026-11-30 01:38:05
+--track T1 --tasks add_condiment --episodes 50 --port 8725 --select sample0 --noise-scale 0.5 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T1/cold50_h8/add_condiment
+--track T1 --tasks insert_flower --episodes 50 --port 8725 --select sample0 --noise-scale 0.5 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T1/cold50_h8/insert_flower
+--track T1 --tasks select_book --episodes 50 --port 8725 --select sample0 --noise-scale 0.5 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T1/cold50_h8/select_book
+--track T1 --tasks select_chemistry_tube --episodes 50 --port 8725 --select sample0 --noise-scale 0.5 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T1/cold50_h8/select_chemistry_tube
+--track T1 --tasks select_drink --episodes 50 --port 8725 --select sample0 --noise-scale 0.5 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T1/cold50_h8/select_drink
+--track T1 --tasks select_fruit --episodes 50 --port 8725 --select sample0 --noise-scale 0.5 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T1/cold50_h8/select_fruit
+--track T1 --tasks select_mahjong --episodes 50 --port 8725 --select sample0 --noise-scale 0.5 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T1/cold50_h8/select_mahjong
+--track T1 --tasks select_painting --episodes 50 --port 8725 --select sample0 --noise-scale 0.5 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T1/cold50_h8/select_painting
+--track T1 --tasks select_poker --episodes 50 --port 8725 --select sample0 --noise-scale 0.5 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T1/cold50_h8/select_poker
+--track T1 --tasks select_toy --episodes 50 --port 8725 --select sample0 --noise-scale 0.5 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T1/cold50_h8/select_toy

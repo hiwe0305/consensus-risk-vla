@@ -1,0 +1,243 @@
+{
+ "note": "post hoc (S1); unit of the regression = arm (7 points), not episode",
+ "points_9tasks": {
+  "sample0": [
+   1.0171,
+   25.29
+  ],
+  "rejrand": [
+   0.8947,
+   30.77
+  ],
+  "medoid_5": [
+   0.8012,
+   33.44
+  ],
+  "cold50": [
+   0.7794,
+   35.97
+  ],
+  "medoid_10": [
+   0.7548,
+   35.79
+  ],
+  "medoid_20": [
+   0.7317,
+   36.38
+  ],
+  "cold50medoid": [
+   0.7152,
+   40.14
+  ]
+ },
+ "fit_9tasks": {
+  "slope": -43.36,
+  "intercept": 69.24,
+  "r": -0.974
+ },
+ "episode_bootstrap": {
+  "slope_ci": [
+   -50.29,
+   -36.71
+  ],
+  "intercept_ci": [
+   63.55,
+   74.88
+  ],
+  "r_ci": [
+   -0.99,
+   -0.93
+  ],
+  "B": 2000
+ },
+ "task_bootstrap": {
+  "slope_ci": [
+   -52.24,
+   -33.73
+  ],
+  "r_ci": [
+   -0.99,
+   -0.91
+  ],
+  "B": 2000,
+  "tasks": 9
+ },
+ "leave_one_arm_out": {
+  "sample0": {
+   "slope": -45.126,
+   "intercept": 70.591,
+   "r": -0.927,
+   "predicted": 24.694,
+   "error": 0.6
+  },
+  "rejrand": {
+   "slope": -43.856,
+   "intercept": 69.583,
+   "r": -0.972,
+   "predicted": 30.347,
+   "error": 0.422
+  },
+  "medoid_5": {
+   "slope": -43.578,
+   "intercept": 69.595,
+   "r": -0.979,
+   "predicted": 34.678,
+   "error": -1.239
+  },
+  "cold50": {
+   "slope": -43.05,
+   "intercept": 68.898,
+   "r": -0.975,
+   "predicted": 35.343,
+   "error": 0.63
+  },
+  "medoid_10": {
+   "slope": -44.114,
+   "intercept": 69.98,
+   "r": -0.976,
+   "predicted": 36.681,
+   "error": -0.89
+  },
+  "medoid_20": {
+   "slope": -45.123,
+   "intercept": 70.887,
+   "r": -0.98,
+   "predicted": 37.871,
+   "error": -1.491
+  },
+  "cold50medoid": {
+   "slope": -39.584,
+   "intercept": 65.789,
+   "r": -0.99,
+   "predicted": 37.479,
+   "error": 2.657
+  }
+ },
+ "leave_one_arm_out_summary": {
+  "max_abs_error": 2.66,
+  "slope_range": [
+   -45.1,
+   -39.6
+  ],
+  "r_range": [
+   -0.99,
+   -0.927
+  ]
+ },
+ "points_10tasks": {
+  "sample0": [
+   1.0118,
+   24.27
+  ],
+  "rejrand": [
+   0.8932,
+   29.96
+  ],
+  "medoid_5": [
+   0.8002,
+   33.46
+  ],
+  "cold50": [
+   0.7788,
+   34.72
+  ],
+  "medoid_10": [
+   0.7541,
+   35.85
+  ],
+  "medoid_20": [
+   0.7305,
+   36.59
+  ],
+  "cold50medoid": [
+   0.7144,
+   39.88
+  ]
+ },
+ "fit_10tasks": {
+  "slope": -47.306,
+  "intercept": 71.937,
+  "r": -0.985
+ },
+ "fit_select_toy_only": {
+  "slope": -88.411,
+  "intercept": 100.181,
+  "r": -0.906
+ },
+ "fit_select_toy_warm_only": {
+  "slope": -98.202,
+  "intercept": 109.868,
+  "r": -0.996
+ },
+ "theil_sen_9tasks": {
+  "slope": -44.73,
+  "intercept": 70.65,
+  "slope_ci": [
+   -77.83,
+   -28.58
+  ]
+ },
+ "huber_9tasks": {
+  "slope": -42.26,
+  "intercept": 68.23
+ },
+ "theil_sen_10tasks": {
+  "slope": -44.96,
+  "slope_ci": [
+   -74.88,
+   -40.74
+  ]
+ },
+ "within_task_fixed_effects": {
+  "slope": -42.41,
+  "slope_ci_task_bootstrap": [
+   -52.04,
+   -33.98
+  ],
+  "tasks_with_negative_slope": 9,
+  "tasks": 9
+ },
+ "mixed_model": {
+  "slope": -41.36,
+  "slope_ci": [
+   -52.16,
+   -30.56
+  ],
+  "converged": true
+ },
+ "points_absolute_mm": {
+  "sample0": [
+   28.73,
+   25.29
+  ],
+  "rejrand": [
+   25.97,
+   30.77
+  ],
+  "medoid_5": [
+   23.2,
+   33.44
+  ],
+  "cold50": [
+   22.65,
+   35.97
+  ],
+  "medoid_10": [
+   21.62,
+   35.79
+  ],
+  "medoid_20": [
+   20.96,
+   36.38
+  ],
+  "cold50medoid": [
+   20.48,
+   40.14
+  ]
+ },
+ "fit_absolute_mm": {
+  "slope": -1.558,
+  "intercept": 70.398,
+  "r": -0.972
+ }
+}

@@ -1,0 +1,51 @@
+track,task,episode,seed,arm,success,progress_score,intention_score,end_step,max_steps,n_decisions,mean_h,std_h,min_h,max_h,infer_ms_total,server_ms_total,roundtrip_ms_total,render_ms_total,select_ms_total,env_ms_total,wall_s,peak_gpu_mb,error,instruction
+track_3_common_sense,select_nth_largest_poker,0,0,keystone_h8,1,1.0,1.0,97,100,13,8.0,0.0,8,8,1281.1,1362.3,5713.7,129.9,41.8,2196.2,17.3,6935.9,,Please pick the the 3rd largest poker
+track_3_common_sense,select_nth_largest_poker,1,1,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1293.8,1387.0,1724.8,145.0,45.5,2670.3,10.8,6935.9,,Please pick the the largest poker
+track_3_common_sense,select_nth_largest_poker,2,2,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1386.3,1469.4,5171.1,143.4,42.4,2320.9,14.1,6935.9,,Please pick the the largest poker
+track_3_common_sense,select_nth_largest_poker,3,3,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1342.0,1451.9,1859.8,154.7,48.0,3232.3,11.7,6935.9,,Please pick the the 3rd largest poker
+track_3_common_sense,select_nth_largest_poker,4,4,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1285.5,1367.0,3160.6,147.2,45.7,2869.8,12.7,6935.9,,Please pick the the smallest poker
+track_3_common_sense,select_nth_largest_poker,5,5,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1263.6,1350.5,3367.7,149.0,51.3,2838.0,12.7,6935.9,,Please pick the the 3rd largest poker
+track_3_common_sense,select_nth_largest_poker,6,6,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1318.9,1412.2,2942.0,125.9,42.0,2865.5,12.3,6935.9,,Please pick the the 3rd largest poker
+track_3_common_sense,select_nth_largest_poker,7,7,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1283.9,1365.6,4995.1,133.2,40.2,2422.3,13.8,6935.9,,Please pick the the 2nd largest poker
+track_3_common_sense,select_nth_largest_poker,8,8,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1314.1,1396.5,3334.4,148.7,43.7,2788.3,12.9,6935.9,,Please pick the the 3rd largest poker
+track_3_common_sense,select_nth_largest_poker,9,9,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1358.9,1453.4,2739.0,154.3,38.7,2475.3,12.0,6935.9,,Please pick the the 3rd largest poker
+track_3_common_sense,select_nth_largest_poker,10,10,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1260.8,1361.2,2837.5,141.4,47.6,3233.8,12.5,6935.9,,Please pick the the largest poker
+track_3_common_sense,select_nth_largest_poker,11,11,keystone_h8,1,1.0,1.0,82,100,11,8.0,0.0,8,8,1056.1,1127.9,2140.7,126.7,37.1,2558.3,10.9,6935.9,,Please pick the the 3rd largest poker
+track_3_common_sense,select_nth_largest_poker,12,12,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1305.4,1400.7,2024.4,161.6,45.9,3197.7,11.1,6935.9,,Please pick the the 3rd largest poker
+track_3_common_sense,select_nth_largest_poker,13,13,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1258.1,1342.1,3269.8,196.8,46.8,2970.7,12.4,6935.9,,Please pick the the 3rd largest poker
+track_3_common_sense,select_nth_largest_poker,14,14,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1381.7,1485.2,2244.7,164.0,44.5,2887.0,11.8,6935.9,,Please pick the the 3rd largest poker
+track_3_common_sense,select_nth_largest_poker,15,15,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1284.8,1382.8,2892.4,141.3,44.1,2911.0,12.4,6935.9,,Please pick the the 2nd largest poker
+track_3_common_sense,select_nth_largest_poker,16,16,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1316.5,1406.1,2902.2,126.4,40.0,2466.4,11.8,6935.9,,Please pick the the 2nd largest poker
+track_3_common_sense,select_nth_largest_poker,17,17,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1257.8,1343.7,2114.4,146.7,50.8,3459.4,12.0,6935.9,,Please pick the the 3rd largest poker
+track_3_common_sense,select_nth_largest_poker,18,18,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1278.4,1381.5,3294.1,162.5,50.7,3163.0,12.8,6935.9,,Please pick the the largest poker
+track_3_common_sense,select_nth_largest_poker,19,19,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1348.1,1447.7,1802.2,150.4,46.2,2899.7,10.7,6935.9,,Please pick the the largest poker
+track_3_common_sense,select_nth_largest_poker,20,20,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1237.9,1314.7,4346.3,142.3,50.2,2829.6,13.5,6935.9,,Please pick the the 2nd largest poker
+track_3_common_sense,select_nth_largest_poker,21,21,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1246.2,1322.9,3570.2,126.8,45.9,2490.0,12.9,6935.9,,Please pick the the smallest poker
+track_3_common_sense,select_nth_largest_poker,22,22,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1281.0,1371.5,2069.7,127.0,46.6,2785.9,10.9,6935.9,,Please pick the the 2nd largest poker
+track_3_common_sense,select_nth_largest_poker,23,23,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1248.8,1329.2,2460.8,130.9,41.7,2391.6,10.8,6935.9,,Please pick the the 2nd largest poker
+track_3_common_sense,select_nth_largest_poker,24,24,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1243.9,1323.7,1580.1,120.0,38.2,2514.7,10.3,6935.9,,Please pick the the 3rd largest poker
+track_3_common_sense,select_nth_largest_poker,25,25,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1243.3,1329.0,2651.7,129.6,34.7,2469.6,11.3,6935.9,,Please pick the the 3rd largest poker
+track_3_common_sense,select_nth_largest_poker,26,26,keystone_h8,1,1.0,1.0,81,100,11,8.0,0.0,8,8,1050.4,1118.0,1467.6,83.0,31.4,2335.3,9.4,6935.9,,Please pick the the 2nd largest poker
+track_3_common_sense,select_nth_largest_poker,27,27,keystone_h8,0,0.3333,1.0,100,100,13,8.0,0.0,8,8,1236.5,1314.0,2175.6,123.3,35.9,2548.1,10.6,6935.9,,Please pick the the smallest poker
+track_3_common_sense,select_nth_largest_poker,28,28,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1271.4,1365.4,2065.4,131.2,35.3,2417.7,10.6,6935.9,,Please pick the the smallest poker
+track_3_common_sense,select_nth_largest_poker,29,29,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1276.3,1370.9,1830.9,112.3,40.0,2348.1,9.8,6935.9,,Please pick the the largest poker
+track_3_common_sense,select_nth_largest_poker,30,30,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1246.9,1337.5,1558.9,111.3,38.5,2750.4,9.8,6935.9,,Please pick the the 2nd largest poker
+track_3_common_sense,select_nth_largest_poker,31,31,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1240.4,1322.4,1780.7,121.6,38.8,2437.3,10.2,6935.9,,Please pick the the smallest poker
+track_3_common_sense,select_nth_largest_poker,32,32,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1289.0,1380.2,1645.1,103.1,39.5,2316.9,9.5,6935.9,,Please pick the the 2nd largest poker
+track_3_common_sense,select_nth_largest_poker,33,33,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1256.1,1342.2,1380.7,108.8,40.4,2413.2,9.2,6935.9,,Please pick the the 3rd largest poker
+track_3_common_sense,select_nth_largest_poker,34,34,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1247.1,1326.7,1611.3,120.6,40.0,2608.0,10.1,6935.9,,Please pick the the 2nd largest poker
+track_3_common_sense,select_nth_largest_poker,35,35,keystone_h8,0,0.3333,1.0,100,100,13,8.0,0.0,8,8,1256.7,1333.6,1671.7,115.4,34.1,2516.7,9.9,6935.9,,Please pick the the smallest poker
+track_3_common_sense,select_nth_largest_poker,36,36,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1245.1,1333.0,1461.4,98.0,39.3,2588.5,9.6,6935.9,,Please pick the the 2nd largest poker
+track_3_common_sense,select_nth_largest_poker,37,37,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1255.7,1335.7,1497.4,104.7,40.3,2503.3,9.6,6935.9,,Please pick the the 2nd largest poker
+track_3_common_sense,select_nth_largest_poker,38,38,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1262.0,1343.6,1803.5,113.1,38.2,2357.5,10.0,6935.9,,Please pick the the 2nd largest poker
+track_3_common_sense,select_nth_largest_poker,39,39,keystone_h8,1,1.0,1.0,89,100,12,8.0,0.0,8,8,1185.6,1266.8,1350.1,99.9,42.0,2077.9,9.0,6935.9,,Please pick the the 3rd largest poker
+track_3_common_sense,select_nth_largest_poker,40,40,keystone_h8,0,0.0,1.0,100,100,13,8.0,0.0,8,8,1268.3,1349.8,1444.1,100.4,38.3,2366.9,9.4,6935.9,,Please pick the the 2nd largest poker
+track_3_common_sense,select_nth_largest_poker,41,41,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1316.8,1396.1,1770.7,113.3,37.7,2249.2,9.5,6935.9,,Please pick the the 2nd largest poker
+track_3_common_sense,select_nth_largest_poker,42,42,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1261.0,1337.6,1786.0,123.2,35.9,2297.6,9.9,6935.9,,Please pick the the 2nd largest poker
+track_3_common_sense,select_nth_largest_poker,43,43,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1247.0,1331.5,1505.3,109.6,35.1,2447.7,9.4,6935.9,,Please pick the the 3rd largest poker
+track_3_common_sense,select_nth_largest_poker,44,44,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1237.4,1316.4,2194.3,106.2,33.9,2099.2,9.6,6935.9,,Please pick the the 3rd largest poker
+track_3_common_sense,select_nth_largest_poker,45,45,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1238.3,1313.7,1508.8,110.0,33.3,2167.1,9.3,6935.9,,Please pick the the smallest poker
+track_3_common_sense,select_nth_largest_poker,46,46,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1265.2,1343.5,1510.0,107.4,37.2,2368.8,9.3,6935.9,,Please pick the the smallest poker
+track_3_common_sense,select_nth_largest_poker,47,47,keystone_h8,1,1.0,1.0,81,100,11,8.0,0.0,8,8,1034.8,1101.2,1138.8,80.4,29.4,1915.8,8.4,6935.9,,Please pick the the largest poker
+track_3_common_sense,select_nth_largest_poker,48,48,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1233.2,1315.9,1664.2,109.1,36.8,2390.0,9.7,6935.9,,Please pick the the 2nd largest poker
+track_3_common_sense,select_nth_largest_poker,49,49,keystone_h8,0,0.0,0.0,100,100,13,8.0,0.0,8,8,1226.8,1308.4,1662.0,100.4,33.6,2337.3,9.4,6935.9,,Please pick the the 3rd largest poker

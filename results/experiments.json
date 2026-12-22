@@ -1,0 +1,3778 @@
+{
+ "_doc": "Registry of experiments shown in README.md. analysis/build_readme.py reads it, loads the per-episode CSVs of every run, computes the comparisons and rewrites the AUTO sections of README.md. Arm ids are '<run>:<arm>'. Verdict specs: superior (CI > 0), min_gain {min} (diff >= min and CI > 0), noninferior {margin} (point estimate >= margin), equivalent {margin} (|diff| <= margin), range {lo, hi} (prediction), three_way {pass_if_ge, fail_if_le, pass_label, fail_label}, describe (no verdict). Filters: tracks, suites, tasks, exclude_tasks.",
+ "runs": {
+  "v5090": {
+   "benchmark": "vlabench",
+   "root": "results/vlabench/full",
+   "hardware": "RTX 5090, storage-host"
+  },
+  "vclu": {
+   "benchmark": "vlabench",
+   "root": "results/vlabench/cluster",
+   "hardware": "L40S/L40, cluster CLUSTER"
+  },
+  "lib": {
+   "benchmark": "libero",
+   "root": "results/track_a",
+   "hardware": "RTX 5090"
+  },
+  "rc5090": {
+   "benchmark": "robocasa",
+   "root": "results/robocasa/main",
+   "hardware": "RTX 5090"
+  },
+  "rcclu": {
+   "benchmark": "robocasa",
+   "root": "results/robocasa/cluster",
+   "hardware": "L40S/L40, cluster CLUSTER"
+  },
+  "libclu": {
+   "benchmark": "libero",
+   "root": "results/libero/cluster",
+   "hardware": "L40S/L40, cluster CLUSTER"
+  },
+  "vpi0": {
+   "benchmark": "vlabench",
+   "root": "results/vlabench/cluster_pi0",
+   "hardware": "L40S/L40, cluster CLUSTER; checkpoint VLABench/pi0-primitive-10task"
+  },
+  "libpi0": {
+   "benchmark": "libero",
+   "root": "results/libero/cluster_pi0",
+   "hardware": "L40S/L40, cluster CLUSTER; checkpoint openpi pi0_libero"
+  },
+  "libgroot": {
+   "benchmark": "libero",
+   "root": "results/libero/cluster_groot",
+   "hardware": "L40S/L40, cluster CLUSTER; checkpoint nvidia/gr00t17-lerobot-libero_10-640 (GR00T N1.7, LeRobot 0.6.1)"
+  }
+ },
+ "expected_per_arm": {
+  "vlabench": {
+   "T1": 500,
+   "T2": 460,
+   "T3": 500,
+   "T4": 500,
+   "T6": 500
+  },
+  "robocasa_5x50": 250
+ },
+ "experiments": [
+  {
+   "id": "V1",
+   "status": "done",
+   "title": "VLABench: AAC/DUAC so với horizon cố định",
+   "question": "Chọn h theo độ bất định (AAC, DUAC) có hơn h cố định tốt nhất không?",
+   "arms": [
+    "v5090:vanilla",
+    "v5090:fixed_8",
+    "v5090:fixed_10",
+    "v5090:aac",
+    "v5090:duac",
+    "v5090:random_h"
+   ],
+   "comparisons": [
+    {
+     "a": "v5090:aac",
+     "b": "v5090:fixed_10",
+     "spec": {
+      "type": "superior"
+     }
+    },
+    {
+     "a": "v5090:duac",
+     "b": "v5090:fixed_10",
+     "spec": {
+      "type": "superior"
+     }
+    },
+    {
+     "a": "v5090:aac",
+     "b": "v5090:vanilla",
+     "spec": {
+      "type": "describe"
+     },
+     "note": "so với h mặc định (h = 5), kiểu so sánh của paper"
+    }
+   ]
+  },
+  {
+   "id": "V2",
+   "status": "done",
+   "title": "VLABench: chọn chunk trong 20 sample (medoid, CCS, KeyStone)",
+   "question": "Chạy chunk nào trong 20 sample (thay vì sample 0) có lợi không?",
+   "arms": [
+    "v5090:sample0_h8",
+    "v5090:medoid_h8",
+    "v5090:ccs_h8",
+    "v5090:keystone_h8",
+    "v5090:egc_h8",
+    "v5090:xdc_h8",
+    "v5090:medoid_h5",
+    "v5090:medoid_h10",
+    "v5090:mcons_h10",
+    "v5090:sample0_h8_rl",
+    "v5090:medoid_h8_rl"
+   ],
+   "comparisons": [
+    {
+     "a": "v5090:medoid_h8",
+     "b": "v5090:sample0_h8",
+     "spec": {
+      "type": "superior"
+     }
+    },
+    {
+     "a": "v5090:medoid_h8",
+     "b": "v5090:fixed_8",
+     "spec": {
+      "type": "superior"
+     }
+    },
+    {
+     "a": "v5090:ccs_h8",
+     "b": "v5090:medoid_h8",
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "v5090:keystone_h8",
+     "b": "v5090:medoid_h8",
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "v5090:sample0_h8_rl",
+     "b": "v5090:sample0_h8",
+     "spec": {
+      "type": "describe"
+     },
+     "note": "chạy lại gần như cùng cấu hình: mức nhiễu giữa hai lượt chạy"
+    }
+   ]
+  },
+  {
+   "id": "V3",
+   "status": "done",
+   "title": "VLABench: lấy mẫu lạnh và medoid với N nhỏ",
+   "question": "Lợi ích của medoid có lấy được bằng 1 sample (noise × s) hoặc 5 sample không?",
+   "arms": [
+    "v5090:cold75_h8",
+    "v5090:cold50_h8",
+    "v5090:cold25_h8",
+    "v5090:cold0_h8",
+    "v5090:cold50n1_h8",
+    "v5090:medoidn5_h8"
+   ],
+   "comparisons": [
+    {
+     "a": "v5090:cold50_h8",
+     "b": "v5090:sample0_h8",
+     "spec": {
+      "type": "min_gain",
+      "min": 6
+     }
+    },
+    {
+     "a": "v5090:cold50_h8",
+     "b": "v5090:medoid_h8",
+     "spec": {
+      "type": "noninferior",
+      "margin": -3
+     }
+    },
+    {
+     "a": "v5090:cold0_h8",
+     "b": "v5090:medoid_h8",
+     "spec": {
+      "type": "noninferior",
+      "margin": -3
+     }
+    },
+    {
+     "a": "v5090:cold50n1_h8",
+     "b": "v5090:cold50_h8",
+     "spec": {
+      "type": "noninferior",
+      "margin": -2
+     },
+     "note": "M1: server 1 sample thật"
+    },
+    {
+     "a": "v5090:medoidn5_h8",
+     "b": "v5090:medoid_h8",
+     "spec": {
+      "type": "noninferior",
+      "margin": -2
+     },
+     "note": "M3"
+    },
+    {
+     "a": "v5090:cold25_h8",
+     "b": "v5090:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T4"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     },
+     "note": "chỉ T1 + T4; s = 0,25 được chọn sau khi xem dữ liệu"
+    },
+    {
+     "a": "v5090:cold50_h8",
+     "b": "v5090:medoid_h8",
+     "filter": {
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     },
+     "note": "hậu kiểm: bỏ select_toy"
+    },
+    {
+     "a": "v5090:cold50_h8",
+     "b": "v5090:medoid_h8",
+     "filter": {
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     },
+     "note": "hậu kiểm: chỉ select_toy"
+    }
+   ]
+  },
+  {
+   "id": "L1",
+   "status": "done",
+   "title": "LIBERO-10 (Track A): AAC/DUAC và medoid",
+   "question": "Trên LIBERO-10 có nhiễu, AAC/DUAC/medoid có hơn Fixed-10 không?",
+   "arms": [
+    "lib:fixed_5",
+    "lib:fixed_8",
+    "lib:fixed_10",
+    "lib:duac",
+    "lib:aac",
+    "lib:random_h",
+    "lib:sample0_h8",
+    "lib:medoid_h8",
+    "lib:medoid_h10"
+   ],
+   "comparisons": [
+    {
+     "a": "lib:aac",
+     "b": "lib:fixed_10",
+     "filter": {
+      "suites": [
+       "libero_10_object",
+       "libero_10_env"
+      ]
+     },
+     "spec": {
+      "type": "superior"
+     }
+    },
+    {
+     "a": "lib:duac",
+     "b": "lib:fixed_10",
+     "filter": {
+      "suites": [
+       "libero_10_object",
+       "libero_10_env"
+      ]
+     },
+     "spec": {
+      "type": "superior"
+     }
+    },
+    {
+     "a": "lib:medoid_h8",
+     "b": "lib:fixed_10",
+     "filter": {
+      "suites": [
+       "libero_10_object",
+       "libero_10_env"
+      ]
+     },
+     "spec": {
+      "type": "superior"
+     }
+    },
+    {
+     "a": "lib:medoid_h8",
+     "b": "lib:sample0_h8",
+     "filter": {
+      "suites": [
+       "libero_10_object",
+       "libero_10_env"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    }
+   ]
+  },
+  {
+   "id": "R1",
+   "status": "done",
+   "title": "RoboCasa365 composite: AAC/DUAC so với horizon cố định",
+   "question": "Trên task composite dài (chunk 50), AAC/DUAC có hơn Fixed-50 không?",
+   "arms": [
+    "rc5090:fixed_10",
+    "rc5090:fixed_25",
+    "rc5090:fixed_50",
+    "rc5090:duac",
+    "rc5090:aac"
+   ],
+   "comparisons": [
+    {
+     "a": "rc5090:duac",
+     "b": "rc5090:fixed_50",
+     "spec": {
+      "type": "superior"
+     }
+    },
+    {
+     "a": "rc5090:aac",
+     "b": "rc5090:fixed_50",
+     "spec": {
+      "type": "superior"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C0",
+   "status": "planned",
+   "title": "Cluster: arm mốc medoid_h8 trên L40S/L40",
+   "question": "Đổi phần cứng (RTX 5090 → L40S/L40) có làm lệch success không? Nếu không, các arm mới so được với số cũ.",
+   "jobs": [
+    "aacduac-c0-medoid"
+   ],
+   "expected_arms": {
+    "vclu:medoid_h8": "vlabench"
+   },
+   "arms": [
+    "vclu:medoid_h8"
+   ],
+   "criterion": "Tương đương nếu |vclu:medoid_h8 − v5090:medoid_h8| ≤ 2 điểm %. Nếu không đạt: chạy thêm C4 (sample0_h8 trên cluster) và chỉ so các arm mới với arm cùng phần cứng.",
+   "comparisons": [
+    {
+     "a": "vclu:medoid_h8",
+     "b": "v5090:medoid_h8",
+     "spec": {
+      "type": "equivalent",
+      "margin": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "status": "planned",
+   "title": "Cluster: loại outlier rồi chọn inlier ngẫu nhiên (rejrand_h8)",
+   "question": "Lợi ích của medoid đến từ việc cắt đuôi outlier hay từ việc kéo về tâm (mode)?",
+   "jobs": [
+    "aacduac-c1-rejrand"
+   ],
+   "expected_arms": {
+    "vclu:rejrand_h8": "vlabench"
+   },
+   "arms": [
+    "vclu:rejrand_h8"
+   ],
+   "criterion": "Ghi trước: rejrand − medoid (cùng phần cứng) ≥ −2 điểm % → cắt đuôi đủ giải thích; ≤ −3 với CI < 0 → kéo về mode có vai trò riêng; ở giữa → chưa kết luận. Dự đoán phụ: trên select_toy rejrand kém medoid (≤ −5).",
+   "comparisons": [
+    {
+     "a": "vclu:rejrand_h8",
+     "b": "vclu:medoid_h8",
+     "spec": {
+      "type": "three_way",
+      "pass_if_ge": -2,
+      "fail_if_le": -3,
+      "pass_label": "cắt đuôi đủ",
+      "fail_label": "mode có vai trò"
+     }
+    },
+    {
+     "a": "vclu:rejrand_h8",
+     "b": "v5090:sample0_h8",
+     "spec": {
+      "type": "min_gain",
+      "min": 6
+     },
+     "note": "khác phần cứng, chỉ tham khảo nếu C0 đạt"
+    },
+    {
+     "a": "vclu:rejrand_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": -100,
+      "hi": -5
+     },
+     "note": "dự đoán ghi trước cho select_toy"
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "status": "planned",
+   "title": "Cluster: xác nhận cold25_h8 trên T2, T3, T6",
+   "question": "s = 0,25 (chọn hậu kiểm trên T1 + T4) có giữ được ngang medoid trên các track chưa chạy không?",
+   "jobs": [
+    "aacduac-c2-cold25"
+   ],
+   "expected_arms": {
+    "vclu:cold25_h8": {
+     "T2": 460,
+     "T3": 500,
+     "T6": 500
+    }
+   },
+   "arms": [
+    "vclu:cold25_h8"
+   ],
+   "criterion": "Ghi trước: cold25 − medoid (cùng phần cứng, T2+T3+T6) ≥ −2 điểm %. Dự đoán phụ: kém ở select_toy (≤ −5), ngang ở 9 task còn lại (−3 … +3).",
+   "comparisons": [
+    {
+     "a": "vclu:cold25_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T2",
+       "T3",
+       "T6"
+      ]
+     },
+     "spec": {
+      "type": "noninferior",
+      "margin": -2
+     }
+    },
+    {
+     "a": "vclu:cold25_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T2",
+       "T3",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": -100,
+      "hi": -5
+     }
+    },
+    {
+     "a": "vclu:cold25_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T2",
+       "T3",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": -3,
+      "hi": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "status": "planned",
+   "title": "Cluster: cơ chế ở select_toy (sample0_h8 và cold50_h8, chỉ select_toy, 5 track, có state bank)",
+   "question": "Hiệu ứng ở select_toy (medoid hơn sample0 khoảng +18, cold50 kém medoid khoảng −17 trên 5090) có lặp lại trên phần cứng khác không? State bank (20 sample mỗi quyết định) cho biết medoid thắng nhờ chọn mode hay nhờ cắt đuôi. Thay cho state bank cũ trên storage-host, không còn truy cập được.",
+   "jobs": [
+    "aacduac-c5-toy"
+   ],
+   "expected_arms": {
+    "vclu:sample0_h8": {
+     "T1": 50,
+     "T2": 50,
+     "T3": 50,
+     "T4": 50,
+     "T6": 50
+    },
+    "vclu:cold50_h8": {
+     "T1": 50,
+     "T2": 50,
+     "T3": 50,
+     "T4": 50,
+     "T6": 50
+    }
+   },
+   "arms": [
+    "vclu:sample0_h8",
+    "vclu:cold50_h8"
+   ],
+   "criterion": "Ghi trước (cùng phần cứng, select_toy, 250 cặp): medoid − sample0 ≥ +5 điểm % và cold50 − medoid ≤ −5 điểm %. Phân tích cơ chế trên state bank là mô tả, không có ngưỡng.",
+   "comparisons": [
+    {
+     "a": "vclu:medoid_h8",
+     "b": "vclu:sample0_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": 5,
+      "hi": 100
+     }
+    },
+    {
+     "a": "vclu:cold50_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": -100,
+      "hi": -5
+     }
+    }
+   ],
+   "task_scope": {
+    "tasks": [
+     "select_toy"
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "status": "done",
+   "title": "Cluster: đo độ trễ sạch N = 1 / 5 / 20",
+   "question": "Gọi 20 sample có chậm hơn 1 sample đáng kể không, khi đo với 1 client trên GPU không bị chia sẻ?",
+   "jobs": [
+    "aacduac-c3-latency"
+   ],
+   "latency_file": "results/vlabench/cluster/latency/latency.json",
+   "criterion": "Mô tả, không có ngưỡng. Nếu N = 20 chậm hơn N = 1 dưới 30% thì lợi thế chi phí của lấy mẫu lạnh chủ yếu là FLOPs, không phải độ trễ.",
+   "comparisons": [],
+   "results": {
+    "device": "NVIDIA L40S",
+    "reps": 200,
+    "call_ms_median": {
+     "N=1": 71.35,
+     "N=20": 93.42
+    },
+    "model_ms_median": {
+     "N=1": 67.96,
+     "N=20": 89.71
+    },
+    "select_ms_median_vlabench": {
+     "medoid_h8": 6.33,
+     "sample0_h8": 1.73,
+     "note": "from decisions.csv of the vclu arms, CPU of shared evaluation nodes, not isolated"
+    },
+    "summary": "20 chunks per call: +31% wall time per call (93.4 vs 71.4 ms); with selection about 100 vs 73 ms per decision (+36%). Used in the paper's limitations (08/12)."
+   }
+  },
+  {
+   "id": "C4",
+   "status": "planned",
+   "title": "Cluster: arm mốc sample0_h8 (full, cùng phần cứng)",
+   "question": "Đối chứng sample 0 cùng phần cứng cho P2 (lợi ích của medoid lặp lại được) và cho C1, E1, E2.",
+   "jobs": [
+    "aacduac-c4-sample0"
+   ],
+   "expected_arms": {
+    "vclu:sample0_h8": "vlabench"
+   },
+   "arms": [
+    "vclu:sample0_h8"
+   ],
+   "criterion": "Ghi trước: medoid − sample0 (vclu, full) ≥ +6 điểm % (5090: +11,3). Phần select_toy dùng lại từ C5.",
+   "comparisons": [
+    {
+     "a": "vclu:medoid_h8",
+     "b": "vclu:sample0_h8",
+     "spec": {
+      "type": "min_gain",
+      "min": 6
+     }
+    },
+    {
+     "a": "vclu:rejrand_h8",
+     "b": "vclu:sample0_h8",
+     "spec": {
+      "type": "min_gain",
+      "min": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "status": "planned",
+   "title": "Cơ chế: mean_h8 (trung bình 20 chunk), full",
+   "question": "Trung bình các sample giữ được phần cắt đuôi nhưng phá phần chọn mode? (docs/RESEARCH_PROGRAM.md 3.2)",
+   "jobs": [
+    "aacduac-e1-mean"
+   ],
+   "expected_arms": {
+    "vclu:mean_h8": "vlabench"
+   },
+   "arms": [
+    "vclu:mean_h8"
+   ],
+   "criterion": "Ghi trước: select_toy mean − medoid ≤ −5; 9 task còn lại |mean − medoid| ≤ 3 (cùng phần cứng).",
+   "comparisons": [
+    {
+     "a": "vclu:mean_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": -100,
+      "hi": -5
+     }
+    },
+    {
+     "a": "vclu:mean_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "equivalent",
+      "margin": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "status": "planned",
+   "title": "Cơ chế: cold50medoid_h8 (medoid của 20 sample lạnh s = 0,5), full",
+   "question": "Khi thu nhỏ noise, các sample còn trải trên nhiều mode không? Nếu có thì medoid của chúng cứu được select_toy.",
+   "jobs": [
+    "aacduac-e2-coldmed"
+   ],
+   "expected_arms": {
+    "vclu:cold50medoid_h8": "vlabench"
+   },
+   "arms": [
+    "vclu:cold50medoid_h8"
+   ],
+   "criterion": "Mô tả, hai phía: select_toy ≈ medoid nghĩa là còn đa mode; ≈ cold50 nghĩa là bị khoá vào một lưu vực.",
+   "comparisons": [
+    {
+     "a": "vclu:cold50medoid_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "vclu:cold50medoid_h8",
+     "b": "vclu:cold50_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "vclu:cold50medoid_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "equivalent",
+      "margin": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "status": "done",
+   "title": "Đường cong theo N: medoid N = 5 / 10 / 40, và cold50 ở 9 task còn lại",
+   "question": "Cắt đuôi bão hoà sớm, còn chọn mode cần N lớn? (dose-response cho P4)",
+   "jobs": [
+    "aacduac-e3-n5",
+    "aacduac-e3-n10",
+    "aacduac-e3-n40",
+    "aacduac-e3-cold50"
+   ],
+   "expected_arms": {
+    "vclu:medoidn5_h8": "vlabench",
+    "vclu:medoidn10_h8": "vlabench",
+    "vclu:medoidn40_h8": "vlabench",
+    "vclu:cold50_h8": "vlabench"
+   },
+   "arms": [
+    "vclu:medoidn5_h8",
+    "vclu:medoidn10_h8",
+    "vclu:medoidn40_h8",
+    "vclu:cold50_h8"
+   ],
+   "criterion": "Ghi trước: |N=40 − N=20| ≤ 2 (bão hoà); cold50 ngoài select_toy: |cold50 − medoid| ≤ 3.",
+   "comparisons": [
+    {
+     "a": "vclu:medoidn40_h8",
+     "b": "vclu:medoid_h8",
+     "spec": {
+      "type": "equivalent",
+      "margin": 2
+     }
+    },
+    {
+     "a": "vclu:medoidn10_h8",
+     "b": "vclu:medoid_h8",
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "vclu:medoidn5_h8",
+     "b": "vclu:medoid_h8",
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "vclu:medoidn5_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "vclu:cold50_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "equivalent",
+      "margin": 3
+     }
+    }
+   ],
+   "job_arms": {
+    "aacduac-e3-n5": [
+     "vclu:medoidn5_h8"
+    ],
+    "aacduac-e3-n10": [
+     "vclu:medoidn10_h8"
+    ],
+    "aacduac-e3-n40": [
+     "vclu:medoidn40_h8"
+    ],
+    "aacduac-e3-cold50": [
+     "vclu:cold50_h8"
+    ]
+   },
+   "finished_at": "2026-12-06",
+   "result": "Cả hai tiêu chí ghi trước ĐẠT. |N=40 − N=20| = +0,5 [−1,3; +2,4] ≤ 2 (bão hoà); cold50 − medoid ngoài select_toy = −0,4 [−2,4; +1,6], |hiệu| ≤ 3. Mô tả: N=10 − N=20 = −0,7 [−2,6; +1,2]; N=5 − N=20 = −3,1 [−5,2; −1,0] (toy −4,8 [−12,0; +2,4]). Hậu kiểm (không thuộc tiêu chí): trên select_toy, N=5/10/40 − N=20 = −4,8 / −2,0 / +3,6 (CI rộng, n=250); trên 9 task khác −2,9 / −0,6 / +0,1, trong khi sample0 − medoid = −11,1 [−13,2; −9,0]. Lợi ích của medoid bão hoà ở N ≈ 10–20."
+  },
+  {
+   "id": "L2",
+   "status": "planned",
+   "title": "LIBERO-10 chuẩn trên cluster: sample0 / medoid / cold50 / rejrand / mean (h = 8)",
+   "question": "Hai cơ chế có xuất hiện ở benchmark khác không? Chỉ số đa mode D1 có dự đoán đúng không (ngoài mẫu)?",
+   "jobs": [
+    "aacduac-l2-libero"
+   ],
+   "expected_arms": {
+    "libclu:sample0_h8": {
+     "libero_10": 500
+    },
+    "libclu:medoid_h8": {
+     "libero_10": 500
+    },
+    "libclu:cold50_h8": {
+     "libero_10": 500
+    },
+    "libclu:rejrand_h8": {
+     "libero_10": 500
+    },
+    "libclu:mean_h8": {
+     "libero_10": 500
+    }
+   },
+   "arms": [
+    "libclu:sample0_h8",
+    "libclu:medoid_h8",
+    "libclu:cold50_h8",
+    "libclu:rejrand_h8",
+    "libclu:mean_h8"
+   ],
+   "criterion": "Xem d1_rule (ghi trước). Ngoài ra mô tả: medoid − sample0, rejrand − medoid, cold50 − medoid trên LIBERO-10 chuẩn.",
+   "comparisons": [
+    {
+     "a": "libclu:medoid_h8",
+     "b": "libclu:sample0_h8",
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "libclu:cold50_h8",
+     "b": "libclu:medoid_h8",
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "libclu:rejrand_h8",
+     "b": "libclu:medoid_h8",
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "libclu:mean_h8",
+     "b": "libclu:medoid_h8",
+     "spec": {
+      "type": "describe"
+     }
+    }
+   ],
+   "d1_rule": {
+    "registered_at": "2026-12-03 22:46 (commit ccbd776), trước khi L2 có bất kỳ episode nào (job 404958 còn chờ GPU)",
+    "code": "analysis/multimodality.py",
+    "code_sha1": "a3ba409e2d19f765a704337e2c5b695364321949",
+    "decision_level": "20 sample, 8 bước đầu, metric của medoid. 2-medoids; R = khoảng cách hai medoid / khoảng cách trung bình tới medoid của cụm; m = tỷ lệ cụm nhỏ. Đa mode nếu R > phân vị 95% của R dưới null Gaussian cùng trung bình và hiệp phương sai (B = 32) VÀ m ≥ 0,2.",
+    "task_level": "D1(task) = trung bình theo episode của tỷ lệ quyết định đa mode, tính trên state bank của arm medoid_h8 (tối đa 20 quyết định mỗi episode, chọn đều).",
+    "calibration": "Trong mẫu, chỉ dùng VLABench vclu:medoid_h8 (C0), gộp 5 track. Kiểm tra hợp lệ V: D1(select_toy) ≥ 2 × trung vị D1 của 9 task còn lại. Nếu V không đạt: phép thử L2 được tuyên bố KHÔNG có thông tin (và đó là bằng chứng chống P5). Ngưỡng task: τ = (D1(select_toy) + trung vị D1 của 9 task còn lại) / 2.",
+    "classification": "Mỗi task LIBERO-10 là 'đa mode' nếu D1_LIBERO(task) ≥ τ (D1 từ libclu:medoid_h8).",
+    "predictions": {
+     "H1_primary": "Nếu có ≥ 1 task đa mode: (medoid − cold50) trên nhóm đa mode − (medoid − cold50) trên nhóm đơn mode ≥ +5 điểm % (bootstrap phân tầng theo task, CI 95% không chứa 0). Nếu không có task nào đa mode: medoid − cold50 gộp 10 task nằm trong [−3, +3].",
+     "H2_secondary": "Spearman ρ giữa D1 theo task và (medoid − cold50) theo task > 0 trên 10 task (mô tả, kèm CI bootstrap).",
+     "H3_secondary": "mean_h8 − medoid_h8: ≤ −5 trên nhóm đa mode; |…| ≤ 3 trên nhóm đơn mode (chỉ khi có ≥ 1 task mỗi nhóm)."
+    },
+    "also_applies_to": "Quy tắc và τ này dùng nguyên cho B1 (RoboCasa) và X1 (π0 trên VLABench), không hiệu chỉnh lại."
+   }
+  },
+  {
+   "id": "X1",
+   "status": "done",
+   "title": "Checkpoint thứ hai: VLABench/pi0-primitive-10task (π0)",
+   "question": "Lợi ích của medoid và hai cơ chế là của benchmark hay của checkpoint π0.5?",
+   "jobs": [
+    "aacduac-x1-sample0",
+    "aacduac-x1-medoid",
+    "aacduac-x1-cold50",
+    "aacduac-x1-coldmed"
+   ],
+   "expected_arms": {
+    "vpi0:sample0_h8": "vlabench",
+    "vpi0:medoid_h8": "vlabench",
+    "vpi0:cold50_h8": "vlabench",
+    "vpi0:cold50medoid_h8": "vlabench"
+   },
+   "arms": [
+    "vpi0:sample0_h8",
+    "vpi0:medoid_h8",
+    "vpi0:cold50_h8",
+    "vpi0:cold50medoid_h8"
+   ],
+   "criterion": "Ghi trước (06/12, trước khi tải checkpoint π0): (V) hợp lệ nếu tỉ lệ thành công của sample0 trên 5 track cách tỉ lệ công bố của checkpoint (29,5%, trung bình có trọng số theo số episode của bảng trong README model) không quá ±10 điểm %; nếu không, X1 không có thông tin (nghi tích hợp sai). (P1) medoid − sample0 ≥ +3 điểm %, cận dưới CI 95% > 0 (hiệu ứng chính sang π0). (P2) select_toy: cold50 − medoid ≤ −5; 9 task còn lại: |cold50 − medoid| ≤ 3 (ngoại lệ select_toy là của benchmark, không của π0.5). (P3) cold50medoid − medoid: chỉ mô tả.",
+   "comparisons": [
+    {
+     "a": "vpi0:medoid_h8",
+     "b": "vpi0:sample0_h8",
+     "spec": {
+      "type": "min_gain",
+      "min": 3
+     }
+    },
+    {
+     "a": "vpi0:cold50_h8",
+     "b": "vpi0:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": -100,
+      "hi": -5
+     }
+    },
+    {
+     "a": "vpi0:cold50_h8",
+     "b": "vpi0:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "equivalent",
+      "margin": 3
+     }
+    },
+    {
+     "a": "vpi0:cold50medoid_h8",
+     "b": "vpi0:medoid_h8",
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "vpi0:medoid_h8",
+     "b": "vpi0:sample0_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    }
+   ],
+   "design": "Checkpoint VLABench/pi0-primitive-10task (pi0: action_horizon 50, z-score norm, cấu hình pi0_ft_vlabench_primitive của fork, nhánh main; transform giống hệt bản pi05). Cùng 5 track × 10 task × 50 episode, cùng seed, h = 8, N = 20 như π0.5 trên cluster; 4 arm khớp các arm π0.5 đã chạy (sample0, medoid, cold50, cold50medoid). Gate của node kiểm thêm checkpoint π0 (check_policy --model pi0: shape, z-score un-normalize, sample 0 = vanilla cùng noise). State bank giữ 10 bước đầu của mỗi chunk.",
+   "validity_reference": {
+    "source": "huggingface.co/VLABench/pi0-primitive-10task README, Reference Results (Avg_SR)",
+    "per_track": {
+     "T1": 0.47,
+     "T2": 0.212,
+     "T3": 0.291,
+     "T4": 0.173,
+     "T6": 0.322
+    },
+    "weighted": 0.295,
+    "margin_pp": 10
+   },
+   "registered_at": "2026-12-06, trước khi tải checkpoint π0 (chưa có dữ liệu X1 nào)",
+   "finished_at": "2026-12-06 17:08 (cluster), job cuối x1-cold50 419026",
+   "result": "V ĐẠT: sample0 của π0 = 32,4% trên 5 track (2 460 episode), trong dải 29,5 ± 10, nên tích hợp π0 hợp lệ. P1 ĐẠT, sát ngưỡng: medoid − sample0 = +3,6 [+1,6; +5,4] (≥ +3 và CI > 0), nhỏ hơn nhiều so với π0.5 (+12,3). P2 ĐẠT cả hai vế: select_toy cold50 − medoid = −6,4 [−13,2; +0,4] (≤ −5 theo ước lượng điểm, CI chạm 0); 9 task còn lại −1,4 [−3,3; +0,5] (|hiệu| ≤ 3 theo ước lượng điểm, quy ước ghi trước; CI dưới chạm −3,3). P3 (mô tả): cold50medoid − medoid = −0,2 [−1,8; +1,4] (trên π0.5 ở 9 task: +3,8). Mô tả: medoid − sample0 ở select_toy = +12,8 [+6,0; +19,6]. Kết luận: hiệu ứng chính và ngoại lệ select_toy chuyển sang checkpoint thứ hai, nhưng hiệu ứng gộp nhỏ hơn khoảng 3 lần. Hậu kiểm (docs/MEDOID_THEORY.md): mẫu của π0 tụm chặt hơn theo mm (rủi ro điển hình 10,0 so với 16,3 mm), giải thích khoảng một nửa mức chênh. State bank: 9 840 file đã kéo về data/cluster/vlabench_pi0 (kiểm CRC), nén trên cluster thành 20 tar (job 419638, 419753)."
+  },
+  {
+   "id": "B1",
+   "status": "done",
+   "title": "Cluster, giai đoạn 2: medoid_h50 trên RoboCasa365 (5 task × 50)",
+   "question": "Medoid (chọn một sample thật, không co chuyển động) có lợi trên RoboCasa, nơi lấy mẫu lạnh hại −7,2 điểm %?",
+   "jobs": [
+    "aacduac-rc-fetch",
+    "aacduac-rc-build",
+    "aacduac-rc-smoke",
+    "aacduac-b1-medoid",
+    "aacduac-b1-fixed50"
+   ],
+   "expected_arms": {
+    "rcclu:medoid_h50": "robocasa_5x50",
+    "rcclu:fixed_50": "robocasa_5x50"
+   },
+   "arms": [
+    "rcclu:fixed_50",
+    "rcclu:medoid_h50"
+   ],
+   "criterion": "Ghi trước (theo dự đoán offline cũ của M5): medoid_h50 − fixed_50 trong khoảng +2 … +12 điểm %.",
+   "comparisons": [
+    {
+     "a": "rcclu:medoid_h50",
+     "b": "rcclu:fixed_50",
+     "spec": {
+      "type": "range",
+      "lo": 2,
+      "hi": 12
+     },
+     "filter": {
+      "trial_lt": 50
+     },
+     "note": "trial 0–49 như đã đăng ký; trial 50–99 thuộc đợt H1"
+    }
+   ],
+   "design": "5 task composite (KettleBoiling, LoadDishwasher, PreSoakPan, ScrubCuttingBoard, StackBowlsCabinet) × 50 trial, seed = trial (giống mọi arm), registry objaverse+lightwheel+aigen, h = 50 (cả chunk). fixed_50: một chunk từ server DUAC 2 probe (= policy thường). medoid_h50: N = 20 (server aac), medoid trên phần tay [pos, rot, gripper] cắt về [−1, 1] và tích phân như delta OSC của LIBERO (ccs action_space libero_delta), 50 bước đầu; base, torso, mode không vào khoảng cách.",
+   "code": {
+    "select": "flowbased_aac/flowbased_aac/robocasa/eval_robocasa.py (--select), selftest_select.py",
+    "jobs": "tools/cluster/fetch_robocasa.sbatch (R1), build_robocasa.sbatch (R2), run_robocasa.sbatch (R3 SMOKE=1, R4)"
+   },
+   "finished_at": "2026-12-06 22:12, job cuối b1-medoid 419252 (b1-fixed50 419253 xong 20:36)",
+   "result": "SAI DỰ ĐOÁN. medoid_h50 − fixed_50 = −0,8 [−7,2; +6,4] điểm % (26,4 so với 27,2%, McNemar p = 0,91, 250 cặp), ngoài dải ghi trước +2 … +12. Trên RoboCasa365 với h = 50, chọn medoid của 20 mẫu không giúp gì so với một mẫu; dự đoán offline cũ của M5 không đứng. Theo task (mô tả, hậu kiểm, mỗi task 50 cặp nên sai số chuẩn ≈ 9 điểm): KettleBoiling +6, LoadDishwasher +4, PreSoakPan +6, ScrubCuttingBoard −18, StackBowlsCabinet −2; chênh lệch giữa task không đủ để kết luận. State bank: 500 file (1 file/episode), bản trên laptop kiểm số lượng + CRC; không đóng gói vì chỉ khoảng 570 inode."
+  },
+  {
+   "id": "D2",
+   "status": "done",
+   "title": "Thước đo đa mode thay thế D2 (sau khi D1 không đạt V trên C0)",
+   "question": "Có thước đo đa mode offline nào tách được select_toy khỏi 9 task còn lại không (điều kiện để kiểm P5 ngoài mẫu)?",
+   "criterion": "Luật chốt trước khi chạy (2026-12-04, analysis/d2_candidates.py): 4 ứng viên A (D1 chỉ ở giai đoạn tiếp cận), B (đa mode điểm đích xyz), C (bất đồng đóng gripper), D (episode có ≥ 1 quyết định đa mode), chỉ trên state bank C0; chọn ứng viên có tỷ lệ toy / trung vị 9 task lớn nhất; hợp lệ nếu tỷ lệ ≥ 2. Không ứng viên nào hợp lệ → không đăng ký D2.",
+   "result": "KHÔNG ứng viên nào hợp lệ: A 0.50 (toy hạng 10), B 1.17 (toy hạng 2), C 1.84 (toy hạng 4), D 1.01 (toy hạng 5). D1 đối chiếu 0.86. Không đăng ký D2; P5 thất bại lần hai. Ghi chú: ở giai đoạn tiếp cận select_toy là task ÍT đa mode nhất.",
+   "files": [
+    "analysis/d2_candidates.py",
+    "results/vlabench/cluster/D2_candidates.json"
+   ]
+  },
+  {
+   "id": "D3",
+   "status": "done",
+   "title": "Probe basin nhiễu 0: đầu ra nhiễu = 0 có lệch khỏi tâm phân phối mẫu, nhiều hơn ở select_toy?",
+   "question": "Luận điểm 'làm lạnh nhiễu chọn basin của nhiễu = 0, không phải mode đa số' có đúng không, và có giải thích được ngoại lệ select_toy (cold0/cold50 hỏng) mà D1/D2 không giải thích được?",
+   "jobs": [
+    "aacduac-d3-probe"
+   ],
+   "registered_at": "2026-12-04 18:41, trước khi probe chạy (chưa có dữ liệu probe nào); sau khi D1 và D2 không đạt V",
+   "code": {
+    "render": "tools/cluster/d3_render.py",
+    "query": "tools/cluster/d3_query.py",
+    "analysis": "analysis/d3_basin.py",
+    "analysis_sha1": "f0b1301cb039d3aab497d8093e18b0d75f5f79d4"
+   },
+   "design": "Trạng thái: state bank C0 (vclu:medoid_h8), mỗi ô (track, task) 10 episode cách đều, mỗi episode 5 quyết định cách đều trong 1..n−1 (~2500 quyết định); khôi phục mujoco_state[j−1] → quan sát của quyết định j. Tại mỗi quyết định: warm = 20 mẫu nhiễu chuẩn, cold0 = 1 mẫu nhiễu × 0, cold50 = 20 mẫu nhiễu × 0,5 (đúng sampler của các arm). Metric của medoid, 8 bước đầu.",
+   "criterion": "O0 = 1[d(cold0, medoid warm) > phân vị 90% của khoảng cách 19 mẫu warm còn lại tới medoid]; D3(task) = trung bình O0, gộp 5 track (mức nếu cold0 chỉ là một mẫu warm nữa: ~0,10). P1: D3(select_toy) ≥ 2 × trung vị D3 của 9 task còn lại. P2: D3(select_toy) > 0,10 và CI 95% (bootstrap episode) > 0,10. Luận điểm ĐÚNG nếu P1 và P2 cùng đạt; ngược lại SAI. P3 (mô tả): Spearman trên 50 ô giữa D3 và medoid − cold50medoid của E2 (E2 chưa chạy). Hợp lệ: trung vị lệch vị trí của trạng thái khôi phục ≤ 2 mm, nếu không probe không có thông tin.",
+   "predictions_note": "Không hiệu chỉnh hay đổi định nghĩa sau khi có dữ liệu; mọi thống kê thêm phải mang tên mới và ghi là hậu kiểm.",
+   "result": "SAI dự đoán (P1 và P2 đều không đạt); probe hợp lệ (trung vị lệch vị trí 0,00 mm; phân tán 20 mẫu warm mới / trong bank = 0,99). D3(select_toy) = 0,000 [0,000; 0,000], trung vị 9 task còn lại 0,004; mọi task ≤ 0,024, xa dưới mức 0,10 của 'một mẫu warm nữa'. rho0 trung bình 0,49–0,67 ở mọi task: đầu ra nhiễu = 0 nằm GẦN medoid hơn một mẫu warm điển hình, tức ở tâm phân phối, không phải một lưu vực riêng. O50 (mẫu cold50 đầu tiên) ≤ 0,024. P3 (mô tả): Spearman trên 50 ô giữa D3 và medoid − cold50medoid = −0,10 (p 0,50); 12/50 ô có D3 > 0 nên gần như không có thông tin. Kết luận: câu 'làm lạnh nhiễu chọn lưu vực của nhiễu = 0, không phải mode đa số' bị bác; ngoại lệ select_toy của cold0/cold50 KHÔNG do đầu ra lạnh lệch khỏi tâm.",
+   "finished_at": "2026-12-06"
+  },
+  {
+   "id": "M1",
+   "status": "done",
+   "title": "Quy luật rủi ro MBR, kiểm tiền cứu theo nhiệt độ: cold25medoid_h8 và cold75medoid_h8 (π0.5, full)",
+   "question": "Success closed-loop có đúng là hàm tuyến tính của rủi ro MBR held-out của chunk được chạy (docs/MEDOID_THEORY.md, tìm ra hậu kiểm trên 7 arm) khi đổi sang một trục chưa dùng để khớp: nhiệt độ của mẫu được medoid chọn?",
+   "jobs": [
+    "aacduac-m1-probe",
+    "aacduac-m1-cold25med",
+    "aacduac-m1-cold75med",
+    "aacduac-m1-cold75"
+   ],
+   "arms": [
+    "vclu:cold25medoid_h8",
+    "vclu:cold75medoid_h8",
+    "vclu:cold75_h8"
+   ],
+   "registered_at": "2026-12-06 17:18, trước khi probe M1 chạy (chưa có mẫu s = 0,25 / 0,75 nào) và trước mọi dữ liệu closed-loop của hai arm; sha1 cập nhật 17:2x sau khi sửa dòng in đường dẫn (không đổi phép tính), vẫn trước probe",
+   "code": {
+    "probe_render": "tools/cluster/d3_render.py",
+    "probe_query": "tools/cluster/mprobe_query.py",
+    "probe_job": "tools/cluster/run_mprobe.sbatch",
+    "analysis": "analysis/medoid_risk.py",
+    "analysis_sha1": "11e432ad8a073ec6e431b6d9351295f48517848f"
+   },
+   "law": {
+    "intercept": 68.33,
+    "slope": -42.38,
+    "fitted_on": "9 task không phải select_toy, 7 arm trả mẫu thật: sample0 (R 1.017, success 25.3), rejrand (R 0.895, success 30.8), medoid_5 (R 0.801, success 33.5), medoid_10 (R 0.755, success 35.8), medoid_20 (R 0.732, success 36.4), cold50 (R 0.779, success 36.0), cold50medoid (R 0.694, success 40.1)",
+    "risk_definition": "analysis/medoid_risk.py: pool = 20 mẫu bank + warm[0:10] của probe D3, tham chiếu = warm[10:20]; R_rel = rủi ro held-out / rủi ro trung bình của mẫu pool"
+   },
+   "validity": {
+    "d3_cold50medoid_R": 0.6938,
+    "tol": 0.015,
+    "rule": "(V1) R_rel(cold50medoid) của probe M1 (lặp lại sampler s = 0,5) cách giá trị D3 ≤ 0,015; (V2) trung vị pos_dev ≤ 2 mm. Không đạt: probe không có thông tin, không tính dự đoán."
+   },
+   "design": "Bước 1 (probe, GPU ~30 phút): tại đúng ~2 500 trạng thái C0 của probe D3, sinh 20 mẫu với noise × 0,25 / 0,5 / 0,75. Bước 2: analysis/medoid_risk.py --mprobe tính R_rel(cold{25,75}medoid) trên 9 task và dự đoán success = intercept + slope × R_rel; ghi dự đoán và các comparison (range) vào bản ghi này và commit TRƯỚC khi nộp hai arm. Bước 3: closed-loop cold25medoid_h8 và cold75medoid_h8, 5 track × 10 task, cùng seed với các arm đã có (2 460 episode mỗi arm).",
+   "criterion": "Trên 9 task không phải select_toy, với mỗi arm s ∈ {0,25; 0,75}: |success đo − success dự đoán| ≤ 3,0 điểm % (sai số chuẩn nhị thức ≈ 1,0 với 2 210 episode, sai số khớp trong mẫu lớn nhất 1,2). Quy luật ĐỨNG VỮNG nếu cả hai arm đạt; nếu một arm lệch > 3 thì quy luật chỉ là mô tả hậu kiểm. Thực hiện bằng comparison range trên hiệu ghép cặp với vclu:medoid_h8 (success 36,4 trên cùng 2 210 cặp, dữ liệu đã chốt): [dự đoán − 36,4 − 3; dự đoán − 36,4 + 3]. select_toy: chỉ mô tả (phần phạt của mẫu lạnh ở toy chưa có mô hình).",
+   "predictions": {
+    "written_at": "2026-12-06 18:00, sau probe M1 (job 419763), TRƯỚC khi nộp bất kỳ arm closed-loop nào của M1",
+    "validity": {
+     "V1_cold50medoid_R": 0.6941,
+     "d3": 0.6938,
+     "V2_median_pos_dev_mm": 0.0,
+     "verdict": "hợp lệ"
+    },
+    "R_rel_other9": {
+     "cold25medoid": 0.7024,
+     "cold25": 0.7344,
+     "cold50medoid": 0.6941,
+     "cold50": 0.7778,
+     "cold75medoid": 0.6882,
+     "cold75": 0.8538
+    },
+    "R_rel_select_toy": {
+     "cold25medoid": 0.6942,
+     "cold25": 0.7241,
+     "cold50medoid": 0.6864,
+     "cold50": 0.7703,
+     "cold75medoid": 0.679,
+     "cold75": 0.8494
+    },
+    "success_other9_pred": {
+     "cold25medoid_h8": 38.56,
+     "cold75medoid_h8": 39.17,
+     "cold25_h8": 37.21,
+     "cold75_h8": 32.15
+    },
+    "medoid_h8_other9_success": 36.38,
+    "observation": "Rủi ro không đơn điệu theo s: medoid của mẫu s = 0,25 (0,702) kém trung tâm hơn s = 0,5 (0,694) và s = 0,75 (0,688); 20 mẫu quá lạnh tụm quanh đầu ra noise 0 nên medoid không còn chỗ để tìm."
+   },
+   "predictions_note": "Không hiệu chỉnh hệ số, định nghĩa rủi ro hay dải ±3 sau khi có dữ liệu; mọi thống kê thêm phải mang tên mới và ghi là hậu kiểm.",
+   "amendment": {
+    "written_at": "2026-12-06 18:00, cùng lúc với dự đoán, trước mọi dữ liệu closed-loop của M1",
+    "why": "Hai dự đoán ban đầu (38,6 và 39,2) quá sát medoid_h8 (36,4): giả thuyết rỗng 'nhiệt độ không có tác dụng' cũng nằm trong cả hai dải ±3, nên tiêu chí chính KHÔNG phân biệt được quy luật với giả thuyết rỗng. Bổ sung hai arm một mẫu mà quy luật dự đoán khác hẳn.",
+    "arms_added": [
+     "vclu:cold75_h8"
+    ],
+    "jobs_added": [
+     "aacduac-m1-cold75"
+    ],
+    "criterion_added": "Phép thử phân biệt (S): cold75_h8 (một mẫu, noise × 0,75) trên 9 task, 5 track, nằm trong dự đoán ± 3 (dự đoán 32.15, tức -4.23 so với medoid_h8). Quy luật được coi là KIỂM TIỀN CỨU THÀNH CÔNG chỉ khi tiêu chí chính (hai arm medoid) VÀ (S) cùng đạt. Tiêu chí chính giữ nguyên, báo riêng.",
+    "state_bank": "cold75_h8 chạy STATE_BANK=0 (chỉ cần success; giữ inode scratch).",
+    "correction": "2026-12-06 18:01: bỏ cold25_h8 khỏi phần bổ sung trước khi nộp job: kết quả của nó đã biết đủ 5 track (C2 trên cluster: T2/T3/T6; 5090: T1+T4), nên không còn tiền cứu, và dự đoán (37,2) cũng không tách khỏi giả thuyết rỗng. Dữ liệu cũ của cold75_h8: 5090, T1+T4, 9 task: cold75 − medoid = −2,8 (900 cặp), tìm thấy SAU khi viết dự đoán (nằm trong dải [−7,2; −1,2]). Vì vậy cold75 trên cluster là lặp lại trên phần cứng khác cho T1+T4, và hoàn toàn mới cho T2/T3/T6: báo thêm (mô tả) riêng T2/T3/T6."
+   },
+   "comparisons": [
+    {
+     "a": "vclu:cold25medoid_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": -0.82,
+      "hi": 5.18
+     }
+    },
+    {
+     "a": "vclu:cold75medoid_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": -0.21,
+      "hi": 5.79
+     }
+    },
+    {
+     "a": "vclu:cold75_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": -7.23,
+      "hi": -1.23
+     }
+    },
+    {
+     "a": "vclu:cold25medoid_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "vclu:cold75medoid_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "vclu:cold75_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T2",
+       "T3",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    }
+   ],
+   "finished_at": "2026-12-06 21:35, job cuối m1-cold25med 419839 (cold75med 419840 và cold75 419841 xong 20:22–20:25)",
+   "result": "QUY LUẬT ĐỨNG VỮNG (kiểm tiên đoán, dự đoán commit trước mọi episode closed-loop). Trên 9 task không phải select_toy, 2 210 cặp với medoid_h8 (36,4%): cold25medoid_h8 đo 38,2 so với dự đoán 38,56 (sai số −0,4; hiệu +1,8 [−0,2; +3,8], trong dải −0,82…5,18 → ĐÚNG); cold75medoid_h8 đo 39,5 so với 39,17 (+0,3; hiệu +3,1 [+1,1; +5,0], p = 0,003, trong dải −0,21…5,79 → ĐÚNG); phép thử phân biệt (S) cold75_h8 đo 31,0 so với 32,15 (−1,2; hiệu −5,4 [−7,5; −3,3], trong dải −7,23…−1,23 → ĐÚNG; CI loại 0 nên bác giả thuyết rỗng 'nhiệt độ không có tác dụng'). Cả ba sai số ≤ 1,2 điểm %, bằng sai số khớp trong mẫu lớn nhất. T2/T3/T6 (mô tả): cold75 − medoid = −5,0 [−7,7; −2,2]. select_toy (mô tả, ngoài quy luật như trước): cold25medoid − medoid = −14,4 [−21,2; −7,2], cold75medoid − medoid = −3,2 [−10,0; +4,0]; cùng với cold50medoid −0,8 (E2), phần phạt ở toy KHÔNG đơn điệu theo s và mạnh nhất ở s = 0,25 (cold25 một mẫu ở C2: −18,0). cold75medoid_h8 có R_rel thấp nhất (0,688) nhưng success 9 task (39,5) không hơn cold50medoid_h8 (40,1, E2): chênh 0,6 điểm nằm trong nhiễu, nên s = 0,5 và 0,75 là tương đương ở 9 task; ở toy cold50medoid (−0,8) đỡ hơn cold75medoid (−3,2). State bank của hai arm medoid: 2 × 2 460 file, bản trên laptop kiểm số lượng + CRC, lưu trữ bằng job 420257; cold75_h8 không lưu bank.",
+   "post_hoc_note": "07/12: R_rel của medoid mẫu lạnh bị đo thấp do cặp nhiễu sinh đôi (sampler lạnh và ấm cùng seed 0, tham chiếu là warm[10:20]). Đã bỏ cặp (analysis/coupling_check.py): cold25medoid 0,702→0,718, cold50medoid 0,694→0,715, cold75medoid 0,688→0,716. Quy luật khớp lại 69,22 − 43,32·R_rel (r = −0,975). Sai số tiên đoán với số đã sửa: +0,1 / +1,3 / −1,2, vẫn trong dải. Kết luận đăng ký giữ nguyên; cold75 (1 mẫu) không bị ảnh hưởng."
+  },
+  {
+   "id": "H1",
+   "status": "done",
+   "title": "Medoid giữ chuyển động (ampmedoid): RoboCasa365 h = 50 và VLABench h = 8",
+   "question": "Medoid chọn mẫu đi ít hơn trung bình (H1-1: tỉ số quãng đường 0,80 RoboCasa, 0,93 VLABench). Bỏ 30% mẫu đi ít nhất rồi lấy medoid (ampmedoid, chọn offline ở H1-2) có khôi phục lợi ích trên RoboCasa mà không mất lợi ích trên VLABench không?",
+   "registered_at": "2026-12-06, trước khi nộp bất kỳ job closed-loop nào của H1",
+   "jobs": [
+    "aacduac-h1-smoke",
+    "aacduac-h1-fixed50x",
+    "aacduac-h1-medoidx",
+    "aacduac-h1-vamp",
+    "aacduac-h1-amp-a",
+    "aacduac-h1-amp-b",
+    "aacduac-h1-amp-c",
+    "aacduac-h1-amp-b2"
+   ],
+   "arms": [
+    "rcclu:ampmedoid_h50",
+    "rcclu:fixed_50",
+    "rcclu:medoid_h50",
+    "vclu:ampmedoid_h8",
+    "vclu:medoid_h8"
+   ],
+   "expected_arms": {
+    "rcclu:ampmedoid_h50": {
+     "all": 500
+    },
+    "rcclu:fixed_50": {
+     "all": 500
+    },
+    "rcclu:medoid_h50": {
+     "all": 500
+    },
+    "vclu:ampmedoid_h8": "vlabench"
+   },
+   "design": "RoboCasa365: 5 task composite × 100 trial (seed = trial; trial 0–49 của fixed_50 và medoid_h50 là dữ liệu B1, trial 50–99 chạy mới trong đợt này với cùng code và renderer Mesa software EGL), h = 50. ampmedoid_h50: N = 20 (server aac), trên phần tay cắt về [−1, 1] và tích phân libero_delta: giữ các mẫu có quãng đường 50 bước ≥ phân vị 30%, medoid (khoảng cách pose, 0,05 m/rad) trong số đó. VLABench: full 5 track (2 460 episode), h = 8, cùng selector trên pose tuyệt đối, ghép cặp với vclu:medoid_h8 (C0).",
+   "code": {
+    "flowbased_aac/flowbased_aac/ccs.py": "266662b43dd97b31678b1cfbdac33f040f2ff436",
+    "flowbased_aac/flowbased_aac/vlabench/eval_vlabench.py": "8bc8e79b92b4b3403e79c341213aa2e51be08ab9",
+    "flowbased_aac/flowbased_aac/robocasa/eval_robocasa.py": "d1cd8802cba815130d995497b163eb17cc30952a",
+    "tools/cluster/run_robocasa.sbatch": "217d48d54214ba444ba1695bd4584dee70efda7e",
+    "tools/run_vlabench_full.sh": "9de344e55fe0957f8b5698bd9b21bd91c099aa36",
+    "analysis/ampmedoid_offline.py": "bfb2a36e54c045abdd952b08389be2fca50d1423",
+    "selector": "flowbased_aac.ccs.select_ampmedoid (q_lo = 0.3), tests/test_ampmedoid.py",
+    "variant_choice": "results/robocasa/cluster/H1_offline.json (Cổng 0)"
+   },
+   "predictions": {
+    "offline_N10": {
+     "vlabench_9task_R_rel": {
+      "ampmedoid": 0.7972,
+      "medoid": 0.7678
+     },
+     "vlabench_9task_path_ratio": {
+      "ampmedoid": 1.0204,
+      "medoid": 0.9381
+     },
+     "robocasa_R_rel": {
+      "ampmedoid": 0.8354,
+      "medoid": 0.7793
+     },
+     "robocasa_path_ratio": {
+      "ampmedoid": 1.0261,
+      "medoid": 0.8192
+     }
+    },
+    "G2_law_only": "Theo quy luật rủi ro VLABench (độ dốc 42,4), ΔR_rel = +0,029 cho ampmedoid − medoid ≈ −1,2 điểm ở 9 task nếu việc co chuyển động không ảnh hưởng tới success ở VLABench; nếu co chuyển động có hại (mọi thất bại VLABench là hết giờ), hiệu sẽ cao hơn −1,2.",
+    "G1_mechanism": "Nếu co chuyển động là nguyên nhân B1 không lợi, ampmedoid − fixed_50 > 0 trên RoboCasa; không có quy luật để dự đoán độ lớn (độ dốc RoboCasa ≈ 0 theo R1)."
+   },
+   "power_note": "Với 500 cặp RoboCasa, nửa độ rộng CI khoảng ±4,8 điểm, nên G1 (≥ +3 và CI dưới > 0) cần lợi thực khoảng +5 mới đạt.",
+   "gate": "Cổng 1 (docs/PLAN_2026-12-06.md mục 5): G1 đạt và G2 đạt → paper phương pháp; còn lại → paper phân tích.",
+   "comparisons": [
+    {
+     "a": "rcclu:ampmedoid_h50",
+     "b": "rcclu:fixed_50",
+     "spec": {
+      "type": "min_gain",
+      "min": 3
+     },
+     "note": "G1, 500 cặp"
+    },
+    {
+     "a": "rcclu:ampmedoid_h50",
+     "b": "rcclu:medoid_h50",
+     "spec": {
+      "type": "describe"
+     },
+     "note": "G1b, cơ chế dự đoán dấu dương"
+    },
+    {
+     "a": "vclu:ampmedoid_h8",
+     "b": "vclu:medoid_h8",
+     "spec": {
+      "type": "equivalent",
+      "margin": 2
+     },
+     "note": "G2, full"
+    },
+    {
+     "a": "vclu:ampmedoid_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     },
+     "note": "dự đoán theo quy luật ≈ −1,2"
+    },
+    {
+     "a": "vclu:ampmedoid_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    }
+   ],
+   "logistics_note": "Sửa sau đăng ký, chỉ hậu cần (tiêu chí không đổi): ampmedoid_h50 tách 3 job (2 + 2 + 1 task) thay vì 2, vì 300 episode/job ≈ 11,6 giờ, sát giới hạn 12 giờ; nộp sau khi smoke qua.",
+   "smoke_result": "06/12 (cluster 07/12 00:35): smoke 420429 đạt: log có --select ampmedoid --fixed-horizon 50; bank KettleBoiling_trial00 có select_index (30 quyết định, chỉ số đa dạng 0–19).",
+   "job_ids": {
+    "aacduac-h1-smoke": "420429",
+    "aacduac-h1-fixed50x": "420430",
+    "aacduac-h1-medoidx": "420431",
+    "aacduac-h1-vamp": "420432",
+    "aacduac-h1-amp-a": "420457",
+    "aacduac-h1-amp-b": "420458",
+    "aacduac-h1-amp-c": "420459",
+    "aacduac-h1-amp-b2": "421387"
+   },
+   "job_arms": {
+    "aacduac-h1-smoke": [],
+    "aacduac-h1-fixed50x": [
+     "rcclu:fixed_50"
+    ],
+    "aacduac-h1-medoidx": [
+     "rcclu:medoid_h50"
+    ],
+    "aacduac-h1-vamp": [
+     "vclu:ampmedoid_h8"
+    ],
+    "aacduac-h1-amp-a": [
+     "rcclu:ampmedoid_h50@KettleBoiling,LoadDishwasher"
+    ],
+    "aacduac-h1-amp-b": [
+     "rcclu:ampmedoid_h50@PreSoakPan,ScrubCuttingBoard"
+    ],
+    "aacduac-h1-amp-c": [
+     "rcclu:ampmedoid_h50@StackBowlsCabinet"
+    ],
+    "aacduac-h1-amp-b2": [
+     "rcclu:ampmedoid_h50@PreSoakPan,ScrubCuttingBoard"
+    ]
+   },
+   "result": "07/12, đủ 3 960/3 960. G1 RoboCasa ampmedoid_h50 − fixed_50 (500 cặp): +2,6 [−2,2; +7,4] → KHÔNG ĐẠT. G1b ampmedoid_h50 − medoid_h50: +6,4 [+1,6; +11,0] (dương, đúng cơ chế). G2 VLABench ampmedoid − medoid: −0,7 [−2,4; +1,3] → ĐẠT (9 task +0,2; select_toy −8,4 [−14,4; −2,0]). Mô tả (analysis/motion_bias.py → results/robocasa/cluster/H1_motion.json): tỉ số quãng đường RoboCasa medoid_h50 0,80, ampmedoid_h50 1,01 (khôi phục); thành công 144 / 125 / 157 trên 500 (fixed / medoid / ampmedoid), trung vị bước tới thành công 1 087 / 1 169 / 1 022; mọi thất bại đều hết max_steps.",
+   "gate1": "Nhánh 2 của PLAN_2026-12-06 mục 5: G2 đạt, G1 không đạt, G1b dương và tỉ số quãng đường khôi phục (0,80 → 1,01) → PAPER PHÂN TÍCH, thêm mục 'co chuyển động là một phần nguyên nhân' (mô tả). Đợt 3 (ampmedoid trên π0/LIBERO) không nộp.",
+   "post_hoc_note": "Review 08/12: verdict 'equivalent' của build_readme chỉ xét ước lượng điểm |hiệu| ≤ biên; G2 −0,7 có CI [−2,4; +1,3] vượt −2 ở cận dưới. Paper ghi rõ 'trong biên theo ước lượng điểm'. ampmedoid_h50 trên RoboCasa: ΔR offline 0,169, độ dốc ngầm −15 [−44; +13].",
+   "selector_edge_cases": "Review 08/12 (ccs.py giữ nguyên vì sha1 đã đăng ký): select_ampmedoid dùng argmin thô (hoà → chỉ số nhỏ nhất), không dùng luật Z_MIN_SD của select_chunk; bản offline V2_band30 (ampmedoid_offline.py) thiếu dung sai 1e-12; với N = 2 luôn giữ mẫu đi xa hơn; ở không gian tuyệt đối với h = 1 mọi quãng đường bằng 0 nên trở thành medoid thường. Ảnh hưởng không đáng kể ở N = 20."
+  },
+  {
+   "id": "H2",
+   "status": "done",
+   "title": "RoboCasa365 với h = 25: medoid có lợi khi chọn lại kế hoạch thường hơn không",
+   "question": "B1 chạy hở vòng cả chunk 50 bước. Ở h = 25, medoid_h25 − fixed_25 có dương không?",
+   "registered_at": "2026-12-06, trước khi nộp job",
+   "jobs": [
+    "aacduac-h2-fixed25",
+    "aacduac-h2-medoid25"
+   ],
+   "arms": [
+    "rcclu:fixed_25",
+    "rcclu:medoid_h25"
+   ],
+   "expected_arms": {
+    "rcclu:fixed_25": "robocasa_5x50",
+    "rcclu:medoid_h25": "robocasa_5x50"
+   },
+   "design": "5 task × 50 trial (seed = trial), h = 25; fixed_25: một chunk từ server DUAC (như fixed_50); medoid_h25: medoid (N = 20) với khoảng cách trên 25 bước đầu.",
+   "predictions": {
+    "sign": "Không có quy luật để dự đoán. Dấu dương nếu chạy hở vòng dài là nguyên nhân; thiên lệch co vẫn còn ở h = 25, nên có thể ≈ 0. Số 5090 (n = 100): fixed_25 23% so với fixed_50 25%."
+   },
+   "comparisons": [
+    {
+     "a": "rcclu:medoid_h25",
+     "b": "rcclu:fixed_25",
+     "spec": {
+      "type": "describe"
+     }
+    }
+   ],
+   "logistics_note": "Hoãn ngày 06/12 (đợt H1 đủ 8 suất); nộp 07/12 trong đợt 1 của docs/PLAN_2026-12-07.md, mỗi arm một job. Nếu quá 12 giờ thì nộp lại cùng ARM (resume theo trial).",
+   "job_arms": {
+    "aacduac-h2-fixed25": [
+     "rcclu:fixed_25"
+    ],
+    "aacduac-h2-medoid25": [
+     "rcclu:medoid_h25"
+    ]
+   },
+   "job_ids": {
+    "aacduac-h2-fixed25": "420465",
+    "aacduac-h2-medoid25": "420466"
+   },
+   "result": "07/12, 500/500. medoid_h25 − fixed_25: −7,6 [−14,0; −1,6] (18,4 so với 26,0%). Chọn lại kế hoạch thường hơn không giúp medoid; thua rõ hơn ở h = 50 (−0,8). Tỉ số quãng đường medoid_h25 0,72 (h = 50: 0,80)."
+  },
+  {
+   "id": "P1",
+   "status": "done",
+   "title": "Quy luật rủi ro trên checkpoint π0 (probe offline, cùng trạng thái C0)",
+   "question": "Độ dốc −42,38 của quy luật (π0.5) có chuyển sang π0 theo R_rel (H-rel) hay theo rủi ro tuyệt đối (H-abs) không?",
+   "registered_at": "2026-12-07, trước khi nộp probe",
+   "jobs": [
+    "aacduac-p1-probe"
+   ],
+   "design": "Probe: ~2 500 trạng thái C0 của D3/M1, π0 sinh 40 mẫu ấm (pool 30, tham chiếu 10), 20 cold50, 20 cold75; mỗi sampler một seed riêng (không có cặp nhiễu sinh đôi với tham chiếu).",
+   "rule": "Với 3 arm X1 (medoid_h8, cold50_h8, cold50medoid_h8), dự đoán hiệu 9 task so với vpi0:sample0_h8: H-rel = b·ΔR_rel, H-abs = b·k·ΔR_rel, b = −42,38, k = rủi ro ấm điển hình π0 / π0.5 (m) trên cùng trạng thái. Thắng = SSE nhỏ hơn; 'khớp' nếu sai số lớn nhất ≤ 2,5 điểm. Success X1 đã biết: phép thử ngoài mẫu với hệ số cố định, không phải tiên đoán.",
+   "gate": "Cổng P: chỉ nộp P2 (vpi0 cold75_h8, cold75medoid_h8, dự đoán ghi trước) nếu giả thuyết thắng 'khớp'.",
+   "code": {
+    "probe_query": "tools/cluster/pprobe_query.py",
+    "probe_job": "tools/cluster/run_pprobe.sbatch",
+    "analysis": "analysis/pi0_risk.py",
+    "analysis_sha1": "8ec7e9e271aff96510c0c51fcd7fcc13c2a9f97e",
+    "probe_query_sha1": "35a805600e08c68e77f846d889c426b3dde48516"
+   },
+   "comparisons": [],
+   "note": "Độ dốc dùng là −42,38 (luật đã đăng ký ở M1); luật khớp lại 07/12 có độ dốc −43,32 (khác 2%).",
+   "job_ids": {
+    "aacduac-p1-probe": "421349"
+   },
+   "result": "07/12: 2 500 quyết định. R_rel π0 (9 task): sample0 0,999, medoid 0,767, cold50 0,833, cold50medoid 0,760, cold75 0,895, cold75medoid 0,755; rủi ro ấm điển hình 22,0 mm (π0) so với 28,7 mm (π0.5), k = 0,769. Hiệu đo so với sample0: +2,6 / +1,2 / +2,4. H-rel dự đoán +9,8 / +7,0 / +10,2; H-abs +7,6 / +5,4 / +7,8. Thắng: H-abs (SSE 72 so với 147) nhưng sai số lớn nhất 5,5 > 2,5 → KHÔNG KHỚP. Cổng P: không nộp P2. Hậu kiểm: thứ tự rủi ro và thứ tự lợi ích đi cùng nhau, nhưng độ dốc ngầm của π0 khoảng −10 (ΔS/ΔR = 11,2 / 7,2 / 10,0), khoảng 1/4 của π0.5: độ dốc là tính chất của cặp policy–môi trường.",
+   "verdict": "không khớp (cả H-rel và H-abs)"
+  },
+  {
+   "id": "P3",
+   "status": "done",
+   "title": "π0: hiệu chuẩn độ dốc trên 4 arm rồi tiên đoán 2 arm mới (cold75_h8, cold75medoid_h8)",
+   "question": "P1 cho thấy độ dốc của π0.5 không chuyển sang π0. Nếu hiệu chuẩn độ dốc trên vài arm của chính π0, quy luật có tiên đoán đúng arm chưa chạy không? (khẳng định 'hình dạng chuyển, độ dốc phải hiệu chuẩn' của C-C/C-E)",
+   "registered_at": "2026-12-07 11:47, trước khi nộp hai arm (chưa có episode nào của vpi0:cold75*)",
+   "jobs": [
+    "aacduac-p3-cold75",
+    "aacduac-p3-cold75med"
+   ],
+   "arms": [
+    "vpi0:cold75_h8",
+    "vpi0:cold75medoid_h8"
+   ],
+   "expected_arms": {
+    "vpi0:cold75_h8": "vlabench",
+    "vpi0:cold75medoid_h8": "vlabench"
+   },
+   "job_arms": {
+    "aacduac-p3-cold75": [
+     "vpi0:cold75_h8"
+    ],
+    "aacduac-p3-cold75med": [
+     "vpi0:cold75medoid_h8"
+    ]
+   },
+   "code": {
+    "analysis": "analysis/pi0_law.py",
+    "analysis_sha1": "d21ae730def219cd31dd5d5ec2662923a07bf127",
+    "risk": "results/vlabench/cluster/P1_pi0_risk.json"
+   },
+   "law": {
+    "intercept": 41.848,
+    "slope": -10.337,
+    "r": -0.97,
+    "max_abs_err": 0.387,
+    "fitted_on": "9 task không phải select_toy, 4 arm X1 của π0: sample0 (R 0.9992, success 31.63), medoid_20 (R 0.7673, success 34.21), cold50 (R 0.8331, success 32.85), cold50medoid (R 0.7597, success 33.98); R_rel từ probe P1 (pool warm[:30], tham chiếu warm[30:40], sampler seed riêng nên không có cặp sinh đôi)"
+   },
+   "design": "VLABench full (5 track × 10 task, 2 460 episode mỗi arm), checkpoint π0 (VLA_MODEL=pi0), h = 8, N = 20, cùng seed với X1; cold75_h8 = một mẫu với noise × 0,75; cold75medoid_h8 = medoid của 20 mẫu noise × 0,75. STATE_BANK=0 (phân tích chỉ cần success; giữ biên inode).",
+   "predictions": {
+    "written_at": "2026-12-07 11:47",
+    "success_other9_pred": {
+     "vpi0:cold75_h8": 32.6,
+     "vpi0:cold75medoid_h8": 34.04
+    },
+    "contrast_pi05_slope": {
+     "vpi0:cold75_h8": 36.05,
+     "vpi0:cold75medoid_h8": 41.98
+    },
+    "R_rel_other9": {
+     "vpi0:cold75_h8": 0.8949,
+     "vpi0:cold75medoid_h8": 0.755
+    },
+    "reference": {
+     "arm": "vpi0:medoid_h8",
+     "success_other9": 34.21
+    }
+   },
+   "criterion": "Trên 9 task không phải select_toy, mỗi arm: |success đo − dự đoán theo quy luật π0| ≤ 3,0 điểm, thực hiện bằng comparison range trên hiệu ghép cặp với vpi0:medoid_h8 (34,21 trên cùng 2 210 cặp). Cả hai đạt: 'hiệu chuẩn trên 4 arm rồi tiên đoán' đứng vững trên checkpoint thứ hai. Phân biệt với độ dốc π0.5: cold75medoid cách 7,9 điểm (dự đoán 34,0 so với 42,0), cold75 cách 3,5 điểm (yếu). select_toy: chỉ mô tả.",
+   "comparisons": [
+    {
+     "a": "vpi0:cold75_h8",
+     "b": "vpi0:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": -4.61,
+      "hi": 1.39
+     }
+    },
+    {
+     "a": "vpi0:cold75medoid_h8",
+     "b": "vpi0:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": -3.16,
+      "hi": 2.84
+     }
+    },
+    {
+     "a": "vpi0:cold75_h8",
+     "b": "vpi0:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "vpi0:cold75medoid_h8",
+     "b": "vpi0:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    }
+   ],
+   "job_ids": {
+    "aacduac-p3-cold75": "421487",
+    "aacduac-p3-cold75med": "421488"
+   },
+   "result": "07/12: 9 task, 2 210 episode mỗi arm. cold75_h8 đo 32,31 (dự đoán 32,60, sai số −0,29; hiệu ghép cặp với medoid −1,9 [−3,8; −0,1], dải [−4,61; 1,39]); cold75medoid_h8 đo 33,26 (dự đoán 34,04, sai số −0,78; hiệu −1,0 [−2,8; +0,8], dải [−3,16; 2,84]). Cả hai trong dải → ĐÚNG. Dự đoán với độ dốc π0.5 (36,05 / 41,98) lệch +3,7 / +8,7: bị bác. select_toy (mô tả): cold75 − medoid −11,2 [−18,0; −4,4], cold75medoid − medoid +1,2 [−4,8; +6,8] (phạt mẫu lạnh ở toy lặp lại trên π0).",
+   "verdict": "đứng vững: quy luật hiệu chuẩn trên 4 arm π0 tiên đoán đúng 2 arm mới (sai số −0,3 / −0,8)",
+   "post_hoc_note": "Review 08/12: mô hình phẳng (trung bình 4 arm khớp, 33,2) cũng nằm trong cả hai dải; P3 bác độ dốc π0.5 nhưng không bác quy luật phẳng. Chỉ cold75 − medoid (−1,9 [−3,8; −0,1]) tách khỏi không tác dụng."
+  },
+  {
+   "id": "H2b",
+   "status": "done",
+   "title": "RoboCasa365 h = 25: ampmedoid có bù được phần thua của medoid không",
+   "question": "H2 (h = 25): medoid_h25 thua fixed_25 (tạm thời −8,6 [−14,8; −2,9]). Ở h = 50, H1 cho ampmedoid − medoid dương (tạm thời +6,2). Nếu co chuyển động là nguyên nhân, ampmedoid_h25 phải thắng medoid_h25 ở h = 25.",
+   "registered_at": "2026-12-07 11:47, trước khi nộp job (chưa có episode ampmedoid_h25 nào)",
+   "jobs": [
+    "aacduac-h2b-amp25-a",
+    "aacduac-h2b-amp25-b"
+   ],
+   "arms": [
+    "rcclu:ampmedoid_h25"
+   ],
+   "expected_arms": {
+    "rcclu:ampmedoid_h25": "robocasa_5x50"
+   },
+   "job_arms": {
+    "aacduac-h2b-amp25-a": [
+     "rcclu:ampmedoid_h25@PreSoakPan,KettleBoiling"
+    ],
+    "aacduac-h2b-amp25-b": [
+     "rcclu:ampmedoid_h25@ScrubCuttingBoard,LoadDishwasher,StackBowlsCabinet"
+    ]
+   },
+   "design": "5 task × 50 trial (seed = trial, cùng trial với fixed_25 và medoid_h25 của H2), h = 25, N = 20 (server aac), selector ampmedoid như H1 (giữ mẫu có quãng đường 25 bước ≥ phân vị 30%, medoid trong số đó), renderer Mesa software EGL. Hai job chia task để vừa 12 giờ; quá giờ thì nộp lại cùng ARM/TASKS (resume theo trial).",
+   "predictions": {
+    "sign": "(Q1) ampmedoid_h25 − medoid_h25 ≥ +3 điểm, cận dưới CI 95% > 0: co chuyển động giải thích một phần phần thua của medoid ở h = 25. (Q2) ampmedoid_h25 − fixed_25: chỉ mô tả (H1 ở h = 50: ≈ 0)."
+   },
+   "comparisons": [
+    {
+     "a": "rcclu:ampmedoid_h25",
+     "b": "rcclu:medoid_h25",
+     "spec": {
+      "type": "min_gain",
+      "min": 3
+     },
+     "note": "Q1, 250 cặp"
+    },
+    {
+     "a": "rcclu:ampmedoid_h25",
+     "b": "rcclu:fixed_25",
+     "spec": {
+      "type": "describe"
+     },
+     "note": "Q2"
+    }
+   ],
+   "job_ids": {
+    "aacduac-h2b-amp25-a": "421489",
+    "aacduac-h2b-amp25-b": "421490"
+   },
+   "result": "07/12, 250/250. Q1 ampmedoid_h25 − medoid_h25: +9,2 [+3,6; +15,2] (27,6 so với 18,4%) → ĐẠT. Q2 ampmedoid_h25 − fixed_25: +1,6 [−4,4; +8,0] (mô tả). Tỉ số quãng đường 0,72 → 0,97; thành công 65 / 46 / 69 trên 250 (fixed / medoid / ampmedoid), trung vị bước tới thành công 1 349 / 1 522 / 1 152; mọi thất bại đều hết max_steps.",
+   "verdict": "đứng vững: co chuyển động giải thích phần thua của medoid ở h = 25, như ở h = 50"
+  },
+  {
+   "id": "L3",
+   "status": "done",
+   "title": "Độ dốc của quy luật trên LIBERO-10: π0.5 (hậu kiểm, L3a) và π0 ngoài trần (L3b, ghi trước)",
+   "question": "Cặp policy–môi trường thứ tư (và thứ năm): độ dốc success theo rủi ro trên LIBERO dốc như VLABench π0.5 hay nông như π0 / RoboCasa? LIBERO sạch với π0.5 chạm trần (93–96%), nên L3b đo lại với π0 (pi0_libero), success thấp hơn.",
+   "registered_at": "2026-12-07 21:40, L3a đã chạy (hậu kiểm, không GPU); L3b ghi trước khi tải checkpoint pi0_libero và trước mọi episode",
+   "jobs": [
+    "aacduac-fetch-pi0lib",
+    "aacduac-l3-pi0"
+   ],
+   "arms": [
+    "libpi0:sample0_h8",
+    "libpi0:medoid_h8"
+   ],
+   "expected_arms": {
+    "libpi0:sample0_h8": {
+     "libero_10": 500
+    },
+    "libpi0:medoid_h8": {
+     "libero_10": 500
+    }
+   },
+   "job_arms": {
+    "aacduac-fetch-pi0lib": [],
+    "aacduac-l3-pi0": [
+     "libpi0:sample0_h8",
+     "libpi0:medoid_h8"
+    ]
+   },
+   "code": {
+    "risk": "analysis/libero_risk.py (cấu trúc R1 của analysis/robocasa_risk.py, sha1 0c1bea5, import không sửa)",
+    "runner": "tools/cluster/run_libero.sbatch VLA_MODEL=pi0"
+   },
+   "L3a_result": {
+    "note": "hậu kiểm, mô tả",
+    "dR_libero_pi05": 0.2011,
+    "gain_medoid_minus_sample0": "+2,4 [−0,0; +4,8] (95,8 so với 93,4, 500 cặp)",
+    "implied_slope": -11.9,
+    "implied_slope_ci": [
+     -23.9,
+     0.0
+    ],
+    "same_construction": {
+     "vlabench_pi05": -52.4,
+     "robocasa_h50": 16.9
+    }
+   },
+   "design": "L3b: LIBERO-10 sạch, checkpoint OpenPI pi0_libero (gs://openpi-assets), 10 task × 50 trial, env seed 7 như L2, h = 8, N = 20 (server AAC đa mẫu với --config pi0_libero), arm sample0_h8 và medoid_h8 trên cùng một server, có state bank. Rủi ro đo bằng analysis/libero_risk.py trên bank của sample0_h8 (pool = mẫu 0–9, tham chiếu 10–19).",
+   "criterion": "(V) hợp lệ nếu success của libpi0:sample0_h8 trong [60; 97]%; nếu không, L3b không có thông tin (nghi tích hợp sai hoặc vẫn chạm trần). (S1) Độ dốc VLABench π0.5 (−52,4 theo cấu trúc R1) bị bác trên LIBERO π0 nếu cận trên CI 95% của medoid − sample0 < 52,4 × ΔR_π0 (ΔR đo từ bank của chính L3b, không dùng success). (S2) Khớp độ dốc nông của L3a nếu 11,9 × ΔR_π0 nằm trong CI của medoid − sample0. Báo độ dốc ngầm −gain/ΔR kèm CI. Cả hai là phép thử dấu/khoảng, không phải tiên đoán điểm.",
+   "comparisons": [
+    {
+     "a": "libpi0:medoid_h8",
+     "b": "libpi0:sample0_h8",
+     "spec": {
+      "type": "describe"
+     },
+     "note": "S1/S2 chấm bằng ΔR từ analysis/libero_risk.py"
+    }
+   ],
+   "job_ids": {
+    "aacduac-fetch-pi0lib": "422730",
+    "aacduac-l3-pi0": "422731"
+   },
+   "result": "08/12, 500 cặp (job 422731 bị preempt một lần, resume theo unit). (V) sample0 81,4% → hợp lệ. medoid − sample0: +3,0 [−0,4; +6,2] (84,4 so với 81,4). ΔR_π0 (bank sample0) 0,182 [0,179; 0,185]. (S1) ngưỡng 52,4 × ΔR = 9,54 > cận trên 6,2 → ĐẠT: độ dốc VLABench π0.5 bị bác trên LIBERO π0. (S2) 11,9 × ΔR = 2,17 trong CI → ĐẠT: khớp độ dốc nông của L3a. Độ dốc ngầm −16,5 [−34,1; +2,2]. results/libero/cluster_pi0/L3b_risk.json.",
+   "verdict": "đứng vững: LIBERO có độ dốc nông (≈ −12 đến −17) ở cả π0.5 (chạm trần) và π0 (81%)",
+   "post_hoc_note": "Review 08/12: ngưỡng ghi trước 52,4 chia lợi ích 10 task (C4 12,3) cho ΔR 9 task; cùng 9 task là 47,3 (11,09 / 0,2349). S1 vẫn đạt (47,3 × 0,182 = 8,6 > 6,2). Bảng 7 của paper dùng −47."
+  },
+  {
+   "id": "G1",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc (08/12): medoid khoảng cách pose có bỏ qua gripper không",
+   "question": "Ở decision mà 20 mẫu bất đồng về chuỗi đóng/mở gripper trên tiền tố được chạy, mẫu được chạy có lệch khỏi chuỗi đa số thường hơn một mẫu ngẫu nhiên không? (nhận xét reviewer: d chỉ dùng pose)",
+   "script": "analysis/gripper_consensus.py",
+   "output": "results/gripper_consensus.json",
+   "criterion": "Mô tả, không ngưỡng; không dùng so sánh success theo episode (nhiễu bởi độ dài episode).",
+   "results": {
+    "vlabench_pi05": {
+     "contested": 0.209,
+     "pick_off": 0.25,
+     "random_off": 0.344
+    },
+    "vlabench_pi0": {
+     "contested": 0.148,
+     "pick_off": 0.281,
+     "random_off": 0.393
+    },
+    "libero10_pi05": {
+     "contested": 0.145,
+     "pick_off": 0.198,
+     "random_off": 0.43
+    },
+    "libero10_pi0": {
+     "contested": 0.162,
+     "pick_off": 0.381,
+     "random_off": 0.467
+    },
+    "robocasa_medoid_h50": {
+     "contested": 0.49,
+     "pick_off": 0.471,
+     "random_off": 0.499
+    },
+    "robocasa_ampmedoid_h50": {
+     "contested": 0.454,
+     "pick_off": 0.468,
+     "random_off": 0.482
+    }
+   },
+   "skip_ties_2026-12-11": {
+    "note": "bổ sung: bước hoà chính xác (10/10) không tính là có đa số; số chính (hoà = open) giữ nguyên",
+    "vlabench_pi05_medoid_h8": {
+     "pick_off": 0.218,
+     "random_off": 0.321
+    },
+    "vlabench_pi05_medoid_h8_9tasks": {
+     "pick_off": 0.211,
+     "random_off": 0.314
+    },
+    "vlabench_pi0_medoid_h8": {
+     "pick_off": 0.249,
+     "random_off": 0.366
+    },
+    "vlabench_pi0_medoid_h8_9tasks": {
+     "pick_off": 0.247,
+     "random_off": 0.363
+    },
+    "libero10_pi05_medoid_h8": {
+     "pick_off": 0.154,
+     "random_off": 0.399
+    },
+    "libero10_pi0_medoid_h8": {
+     "pick_off": 0.342,
+     "random_off": 0.435
+    },
+    "robocasa_medoid_h50": {
+     "pick_off": 0.432,
+     "random_off": 0.468
+    },
+    "robocasa_ampmedoid_h50": {
+     "pick_off": 0.429,
+     "random_off": 0.453
+    }
+   }
+  },
+  {
+   "id": "S1",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc (08/12): độ vững của quy luật rủi ro VLABench π0.5 (nhận xét reviewer: đơn vị hồi quy là arm)",
+   "question": "Độ dốc −43,4 có vững khi bootstrap theo episode/task, bỏ từng arm, ước lượng robust, hiệu ứng cố định theo task, gộp select_toy và dùng rủi ro tuyệt đối (mm) không?",
+   "script": "analysis/law_robustness.py",
+   "output": "results/vlabench/cluster/law_robustness.json",
+   "criterion": "Mô tả, không ngưỡng. Chạy trên dữ liệu đã có, sau khi biết kết quả.",
+   "results": {
+    "slope": -43.4,
+    "episode_bootstrap_ci": [
+     -50.3,
+     -36.7
+    ],
+    "task_bootstrap_ci": [
+     -52.2,
+     -33.7
+    ],
+    "loao_slope_range": [
+     -45.1,
+     -39.6
+    ],
+    "loao_max_abs_error": 2.66,
+    "theil_sen": -44.7,
+    "huber": -42.3,
+    "within_task_fe": -42.4,
+    "within_task_fe_ci": [
+     -52.0,
+     -34.0
+    ],
+    "tasks_negative": "9/9",
+    "ten_tasks": -47.3,
+    "absolute_mm_slope": -1.558,
+    "absolute_mm_r": -0.972,
+    "mixedlm": "−41,4 [−52,2; −30,6], hội tụ"
+   },
+   "correction_2026-12-11": "O2_task_slopes bỏ sót 50 episode track 3 của select_poker và select_mahjong (tên task khác trong CSV). Trước sửa: bootstrap task [−57,0; −34,5], FE −44,5 [−55,3; −34,8], mixed model không hội tụ. Quan hệ chính −43,4 không dùng các số này."
+  },
+  {
+   "id": "S2",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc (08/12): độ nhạy của medoid theo λ, độ dài khoảng cách, gripper, và quy tắc mode trội kiểu KeyStone",
+   "question": "Medoid và rủi ro held-out của nó thay đổi bao nhiêu khi đổi trọng số quay λ, số bước của d, thêm hạng gripper, hoặc lấy medoid của cụm lớn khi tập mẫu đa mode?",
+   "script": "analysis/metric_sensitivity.py",
+   "output": "results/vlabench/cluster/metric_sensitivity.json",
+   "criterion": "Mô tả, offline trên probe D3. R_rel luôn đo bằng d của paper (thiên vị λ = 0,05). Hiệu ứng closed-loop chưa thử.",
+   "results": {
+    "other9": {
+     "lambda_0": [
+      0.362,
+      0.825
+     ],
+     "lambda_0.01": [
+      0.641,
+      0.738
+     ],
+     "lambda_0.5": [
+      0.502,
+      0.748
+     ],
+     "paper": [
+      1.0,
+      0.732
+     ],
+     "gripper_0.05": [
+      0.973,
+      0.732
+     ],
+     "dominant_mode": [
+      0.864,
+      0.737
+     ],
+     "flagged_multimodal": 0.354,
+     "medoid_in_larger_cluster": 0.936
+    },
+    "format": "[tỉ lệ chọn trùng medoid của paper, R_rel]"
+   }
+  },
+  {
+   "id": "S3",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc (08/12): phân loại thất bại VLABench theo intention/progress chính thức",
+   "question": "Lợi ích của medoid đến từ việc chọn đúng vật hay từ thực thi sau khi đã tới vật?",
+   "script": "analysis/failure_taxonomy.py",
+   "output": "results/vlabench/cluster/failure_taxonomy.json",
+   "criterion": "Mô tả, ghép cặp theo episode, bootstrap phân tầng track × task.",
+   "results": {
+    "pi05_medoid_minus_sample0": {
+     "success": [
+      10.3,
+      8.0,
+      12.4
+     ],
+     "wrong_or_no_target": [
+      -1.7,
+      -3.4,
+      0.0
+     ],
+     "target_reached_no_subgoal": [
+      -3.5,
+      -5.3,
+      -1.7
+     ],
+     "partial_then_timeout": [
+      -3.6,
+      -5.6,
+      -1.6
+     ],
+     "intention_rate": [
+      2.2,
+      0.6,
+      3.9
+     ]
+    },
+    "pi0_medoid_minus_sample0": {
+     "success": [
+      2.4,
+      0.4,
+      4.3
+     ],
+     "intention_rate": [
+      -0.4,
+      -1.7,
+      0.9
+     ]
+    },
+    "episodes": {
+     "pi05": 2069,
+     "pi0": 2119
+    }
+   }
+  },
+  {
+   "id": "S4",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc (08/12): độ nhạy của ampmedoid theo ngưỡng quãng đường (q = 10–50%) và biến thể khớp quãng đường",
+   "question": "Ngưỡng q của ampmedoid đổi tỉ số quãng đường và rủi ro held-out offline thế nào? (nhận xét reviewer: ngưỡng 10/20/30/50%, path-length matching)",
+   "script": "analysis/path_threshold.py",
+   "output": "results/robocasa/cluster/path_threshold.json",
+   "criterion": "Mô tả, offline. Quy tắc đăng ký của H1 (q = 0,3) giữ nguyên; closed-loop chỉ có q = 0,3 (H1, H2b).",
+   "results": {
+    "format": "[path_ratio, R_rel]",
+    "robocasa_h50": {
+     "medoid": [
+      0.82,
+      0.778
+     ],
+     "q10": [
+      0.888,
+      0.79
+     ],
+     "q20": [
+      0.954,
+      0.808
+     ],
+     "q30": [
+      1.026,
+      0.834
+     ],
+     "q50": [
+      1.185,
+      0.92
+     ],
+     "matched": [
+      0.915,
+      0.839
+     ]
+    },
+    "robocasa_h25": {
+     "medoid": [
+      0.748,
+      0.754
+     ],
+     "q10": [
+      0.832,
+      0.768
+     ],
+     "q20": [
+      0.92,
+      0.789
+     ],
+     "q30": [
+      1.012,
+      0.82
+     ],
+     "q50": [
+      1.226,
+      0.927
+     ],
+     "matched": [
+      0.856,
+      0.817
+     ]
+    },
+    "vlabench_other9": {
+     "medoid": [
+      0.938,
+      0.768
+     ],
+     "q10": [
+      0.964,
+      0.774
+     ],
+     "q20": [
+      0.991,
+      0.783
+     ],
+     "q30": [
+      1.02,
+      0.797
+     ],
+     "q50": [
+      1.082,
+      0.842
+     ],
+     "matched": [
+      0.962,
+      0.801
+     ]
+    }
+   }
+  },
+  {
+   "id": "C6",
+   "status": "done",
+   "title": "Cluster: latency và bộ nhớ GPU theo N ∈ {vanilla, 1, 5, 10, 20, 40} (nhận xét reviewer: bảng latency/memory)",
+   "question": "Chi phí thời gian và bộ nhớ GPU của việc sinh N chunk tăng thế nào theo N, đo mỗi N trong một process riêng trên một L40S không chia sẻ?",
+   "jobs": [
+    "aacduac-c6-latency"
+   ],
+   "registered_at": "2026-12-08, trước khi nộp job",
+   "code": {
+    "script": "tools/cluster/latency_n.py",
+    "job": "tools/cluster/run_latency_n.sbatch"
+   },
+   "output": "outputs/vlabench/cluster/latency_n/N<n>.json",
+   "design": "Cùng quan sát và loại GPU như C3 (add_condiment, L40S), 200 lần gọi sau 3 lần warm-up; model_ms, call_ms, thời gian chọn medoid (CPU, h = 8), peak GPU sau khi nạp model và sau các lần gọi. N = 0 là policy chính thức một chunk.",
+   "criterion": "Mô tả, không ngưỡng. Dùng cho bảng Latency and memory của paper.",
+   "results": {
+    "device": "NVIDIA L40S (node-a), job 423392, 08/12",
+    "per_n": {
+     "vanilla": {
+      "model_ms": {
+       "median": 51.9,
+       "p95": 52.09
+      },
+      "call_ms": {
+       "median": 72.9,
+       "p95": 73.4
+      },
+      "select_medoid_ms": null,
+      "peak_gpu_mb_after_load": 6517.7,
+      "peak_gpu_mb": 6797.4
+     },
+     "N=1": {
+      "model_ms": {
+       "median": 69.35,
+       "p95": 69.51
+      },
+      "call_ms": {
+       "median": 72.66,
+       "p95": 72.99
+      },
+      "select_medoid_ms": null,
+      "peak_gpu_mb_after_load": 6514.5,
+      "peak_gpu_mb": 6709.2
+     },
+     "N=5": {
+      "model_ms": {
+       "median": 77.55,
+       "p95": 77.83
+      },
+      "call_ms": {
+       "median": 80.94,
+       "p95": 81.18
+      },
+      "select_medoid_ms": {
+       "median": 0.55,
+       "p95": 0.67
+      },
+      "peak_gpu_mb_after_load": 6615.7,
+      "peak_gpu_mb": 6841.2
+     },
+     "N=10": {
+      "model_ms": {
+       "median": 83.29,
+       "p95": 83.54
+      },
+      "call_ms": {
+       "median": 86.7,
+       "p95": 86.97
+      },
+      "select_medoid_ms": {
+       "median": 1.37,
+       "p95": 1.4
+      },
+      "peak_gpu_mb_after_load": 6518.3,
+      "peak_gpu_mb": 6713.3
+     },
+     "N=20": {
+      "model_ms": {
+       "median": 91.15,
+       "p95": 91.55
+      },
+      "call_ms": {
+       "median": 94.8,
+       "p95": 95.24
+      },
+      "select_medoid_ms": {
+       "median": 4.81,
+       "p95": 4.96
+      },
+      "peak_gpu_mb_after_load": 6510.5,
+      "peak_gpu_mb": 6873.4
+     },
+     "N=40": {
+      "model_ms": {
+       "median": 111.73,
+       "p95": 112.1
+      },
+      "call_ms": {
+       "median": 115.85,
+       "p95": 116.21
+      },
+      "select_medoid_ms": {
+       "median": 18.2,
+       "p95": 18.59
+      },
+      "peak_gpu_mb_after_load": 6510.3,
+      "peak_gpu_mb": 7232.0
+     }
+    },
+    "summary": "call median 72.7 (N=1) → 80.9 / 86.7 / 94.8 / 115.9 ms (N=5/10/20/40); peak GPU 6.7 → 6.9 GB (N=20), 7.2 GB (N=40) over 6.5 GB after loading; medoid selection 0.6 / 1.4 / 4.8 / 18.2 ms (N=5/10/20/40, CPU, O(N^2))."
+   }
+  },
+  {
+   "id": "W1",
+   "status": "done",
+   "title": "Trọng số quay λ của khoảng cách medoid, closed-loop: medoidw0_h8, medoidw10_h8, medoidw200_h8 (π0.5, full)",
+   "question": "S2 (offline) cho thấy medoid gần như không nhạy với λ trong 0,01–0,5 m/rad nhưng bỏ hẳn phần quay (λ = 0) làm R_rel tăng từ 0,732 lên 0,825. Success closed-loop có đi theo đúng như quy luật dự đoán không?",
+   "jobs": [
+    "aacduac-w1-w0",
+    "aacduac-w1-w10",
+    "aacduac-w1-w200"
+   ],
+   "arms": [
+    "vclu:medoidw0_h8",
+    "vclu:medoidw10_h8",
+    "vclu:medoidw200_h8"
+   ],
+   "registered_at": "2026-12-08, trước mọi episode closed-loop của ba arm",
+   "code": {
+    "evaluator": "flowbased_aac/flowbased_aac/vlabench/eval_vlabench.py (--rot-weight, selector_config)",
+    "runner": "tools/run_vlabench_full.sh (medoidw*_h*)",
+    "risk_source": "analysis/metric_sensitivity.py (S2)",
+    "risk_source_sha1": "5fa704143129c794236f0f06978c9d962559f1d3"
+   },
+   "law": {
+    "intercept": 69.24,
+    "slope": -43.36,
+    "fitted_on": "7 arm, 9 task, rủi ro đã sửa (Section coupling, law_robustness.json fit_9tasks)",
+    "risk_definition": "S2: pool = 20 mẫu lưu của probe D3, tham chiếu = warm[10:20]; R_rel luôn đo bằng khoảng cách của paper (λ = 0,05), medoid R_rel = 0,7317 trùng với điểm medoid_20 của quy luật"
+   },
+   "design": "Server aac (N = 20, noise chuẩn), medoid của 20 mẫu với λ = 0 / 0,01 / 0,2 m/rad, h = 8, 5 track × 10 task, cùng seed với các arm đã có (2 460 episode mỗi arm), ghép cặp với vclu:medoid_h8. Mỗi arm một job.",
+   "predictions": {
+    "written_at": "2026-12-08, trước khi nộp",
+    "R_rel_other9": {
+     "medoidw0_h8": 0.8252,
+     "medoidw10_h8": 0.7376,
+     "medoidw200_h8": 0.7383
+    },
+    "success_other9_pred": {
+     "medoidw0_h8": 33.46,
+     "medoidw10_h8": 37.26,
+     "medoidw200_h8": 37.23
+    },
+    "medoid_h8_other9_success": 36.38,
+    "null": "λ không quan trọng: mọi hiệu so với medoid = 0"
+   },
+   "criterion": "Như M1. Trên 9 task không phải select_toy, mỗi arm: |success đo − dự đoán| ≤ 3,0 điểm, thực hiện bằng range trên hiệu ghép cặp với vclu:medoid_h8: [dự đoán − 36,38 − 3; dự đoán − 36,38 + 3]. Arm phân biệt là λ = 0 (quy luật dự đoán −2,9 so với medoid; null dự đoán 0): thêm (W1-s) cận trên CI 95% của medoidw0 − medoid < 0. Quy luật ĐỨNG VỮNG nếu cả ba arm nằm trong dải; nếu λ = 0 nằm trong dải nhưng CI chứa 0 thì kết quả không phân biệt được quy luật với null. select_toy: chỉ mô tả.",
+   "comparisons": [
+    {
+     "a": "vclu:medoidw0_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": -5.92,
+      "hi": 0.08
+     }
+    },
+    {
+     "a": "vclu:medoidw10_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": -2.12,
+      "hi": 3.88
+     }
+    },
+    {
+     "a": "vclu:medoidw200_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": -2.15,
+      "hi": 3.85
+     }
+    },
+    {
+     "a": "vclu:medoid_h8",
+     "b": "vclu:medoidw0_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "superior"
+     },
+     "note": "W1-s: medoid − medoidw0 có CI > 0"
+    },
+    {
+     "a": "vclu:medoidw0_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "vclu:medoidw10_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "vclu:medoidw200_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    }
+   ],
+   "job_ids": {
+    "medoidw0_h8": 423393,
+    "medoidw10_h8": 423394,
+    "medoidw200_h8": 423395
+   },
+   "result": "QUY LUẬT ĐỨNG VỮNG, và phân biệt được với null. Trên 9 task không phải select_toy, 2 210 cặp với medoid_h8 (36,4%): medoidw0_h8 (λ = 0) đo 32,3 so với dự đoán 33,46 (sai số −1,2; hiệu −4,1 [−6,2; −2,0], p = 0,0002, trong dải −5,92…0,08 → ĐÚNG; W1-s: cận trên CI −2,0 < 0 → ĐẠT, bác null 'λ không quan trọng'); medoidw10_h8 (λ = 0,01) đo 37,1 so với 37,26 (−0,2; hiệu +0,7 [−1,4; +2,8], trong dải −2,12…3,88 → ĐÚNG); medoidw200_h8 (λ = 0,2) đo 37,6 so với 37,23 (+0,4; hiệu +1,3 [−0,6; +3,2], trong dải −2,15…3,85 → ĐÚNG). Cả ba sai số ≤ 1,2 điểm, bằng cỡ của M1. select_toy (mô tả): λ = 0 −13,2 [−19,6; −6,4]; λ = 0,01 −3,6 [−10,0; +2,8]; λ = 0,2 −0,8 [−6,8; +5,2]. Kết luận: giữ phần quay trong khoảng cách là đủ, giá trị λ chính xác không quan trọng; bỏ phần quay mất đúng phần mà R_rel cao hơn dự đoán."
+  },
+  {
+   "id": "L4",
+   "status": "done",
+   "title": "Độ dốc của quy luật trên LIBERO-PRO (đổi vật thể, đổi môi trường): π0.5 và π0",
+   "question": "Trên LIBERO-PRO, khó hơn LIBERO sạch (π0.5 ≈ 70% thay vì 93–96%, không chạm trần), độ dốc success theo rủi ro dốc như VLABench π0.5 hay nông như LIBERO sạch / RoboCasa? Đo ở hai policy (π0.5, π0) trên cùng hai suite.",
+   "registered_at": "2026-12-08 06:10, trước mọi episode của L4 (bộ suite LIBERO-PRO sinh trên cluster bằng tools/cluster/build_liberopro.sbatch, commit LIBERO-PRO eafdb80)",
+   "prior_knowledge": "Với π0.5, kết quả success trên hai suite này đã biết từ Track A (5090, không có bank): object sample0 67,0 → medoid 69,8; env 71,8 → 72,6 (500 mỗi ô). Vì vậy phần π0.5 của L4 là lặp lại có bank để đo ΔR, không mù với success; phần π0 là mới.",
+   "jobs": [
+    "aacduac-build-liberopro",
+    "aacduac-l4-pi05",
+    "aacduac-l4-pi0"
+   ],
+   "arms": [
+    "libclu:sample0_h8",
+    "libclu:medoid_h8",
+    "libpi0:sample0_h8",
+    "libpi0:medoid_h8"
+   ],
+   "expected_arms": {
+    "libclu:sample0_h8": {
+     "libero_10_object": 500,
+     "libero_10_env": 500
+    },
+    "libclu:medoid_h8": {
+     "libero_10_object": 500,
+     "libero_10_env": 500
+    },
+    "libpi0:sample0_h8": {
+     "libero_10_object": 500,
+     "libero_10_env": 500
+    },
+    "libpi0:medoid_h8": {
+     "libero_10_object": 500,
+     "libero_10_env": 500
+    }
+   },
+   "job_arms": {
+    "aacduac-build-liberopro": [],
+    "aacduac-l4-pi05": [
+     "libclu:sample0_h8",
+     "libclu:medoid_h8"
+    ],
+    "aacduac-l4-pi0": [
+     "libpi0:sample0_h8",
+     "libpi0:medoid_h8"
+    ]
+   },
+   "code": {
+    "risk": "analysis/libero_risk.py (cấu trúc R1, import analysis/robocasa_risk.py không sửa)",
+    "runner": "tools/cluster/run_libero.sbatch SUITES=libero_10_object:libero_10_env (VLA_MODEL=pi0 cho π0)"
+   },
+   "design": "Hai suite LIBERO-PRO của libero_10 (use_object, use_environment; 10 task × 50 trial mỗi suite, env seed 7), h = 8, N = 20, arm sample0_h8 và medoid_h8 trên cùng một server, có state bank. π0.5 = pi05_libero, π0 = pi0_libero (cùng checkpoint với L2/L3b). Rủi ro ΔR = R_rel(sample0) − R_rel(medoid_10) đo bằng analysis/libero_risk.py trên bank của sample0_h8 (pool = mẫu 0–9, tham chiếu 10–19, h = 8, rotvec), gộp hai suite; báo thêm từng suite.",
+   "criterion": "Mỗi policy chấm riêng, gộp hai suite (1000 cặp, CI bootstrap phân tầng theo suite × task). (V) hợp lệ nếu success của sample0_h8 gộp trong [20; 97]%. (S1) độ dốc VLABench π0.5 (−47,3, cấu trúc R1, 9 task) bị bác nếu cận trên CI 95% của medoid − sample0 < 47,3 × ΔR. (S2) khớp độ dốc nông của LIBERO nếu 11,9 × ΔR (L3a) hoặc 16,5 × ΔR (L3b) nằm trong CI của medoid − sample0. Báo độ dốc ngầm −gain/ΔR kèm CI. Phép thử dấu/khoảng, không phải tiên đoán điểm.",
+   "comparisons": [
+    {
+     "a": "libclu:medoid_h8",
+     "b": "libclu:sample0_h8",
+     "spec": {
+      "type": "describe"
+     },
+     "note": "L4 π0.5; S1/S2 chấm bằng ΔR từ analysis/libero_risk.py",
+     "filter": {
+      "suites": [
+       "libero_10_object",
+       "libero_10_env"
+      ]
+     }
+    },
+    {
+     "a": "libpi0:medoid_h8",
+     "b": "libpi0:sample0_h8",
+     "spec": {
+      "type": "describe"
+     },
+     "note": "L4 π0; S1/S2 chấm bằng ΔR từ analysis/libero_risk.py",
+     "filter": {
+      "suites": [
+       "libero_10_object",
+       "libero_10_env"
+      ]
+     }
+    }
+   ],
+   "job_ids": {
+    "aacduac-build-liberopro": "423447",
+    "aacduac-fetch-pi05lib": "423460",
+    "aacduac-l4-pi05": "423461 (423449 dừng trước episode: checkpoint pi05_libero không còn trên scratch, tải lại)",
+    "aacduac-l4-pi0": "423450"
+   },
+   "suite_generation": "LIBERO-PRO eafdb80, seed 7, build_liberopro.sbatch job 423447. Hai lỗi upstream đã sửa: khoá rỗng trong libero_ood/ood_object.yaml (mục libero_goal); thay thế vật thể tuần tự sinh 'white_white_porcelain_mug' ở LIVING_ROOM_SCENE5, nay thay đồng thời theo định danh nguyên (flowbased_aac/liberopro_objects.py), SCENE5 bỏ cặp cốc va chạm, giữ plate → yellow_plate. Suite có thể khác suite đã sinh trên 5090.",
+   "result": "Gộp hai suite PRO, 1000 cặp mỗi policy (analysis/libero_pro_risk.py → results/libero/L4_X2_risk.json). π0.5 (libclu): sample0 68,8%, medoid 68,3%, ΔR 0,200 [0,198; 0,203], hiệu −0,5 [−2,7; +1,6]; V ĐẠT; S1 ĐẠT (cận trên 1,6 < 9,47, bác độ dốc VLABench); S2 KHÔNG ĐẠT (2,38 và 3,30 nằm trên CI); độ dốc ngầm +2,5 [−8,0; +13,5]. Theo suite: object −0,2 [−2,8; +2,4], env −0,8 [−4,2; +2,6]. Không mù với success: Track A trên 5090 (suite sinh độc lập, không bank) cho +1,8 gộp; chênh 2,3 điểm, trong sai số lấy mẫu. π0 (libpi0): sample0 56,0%, medoid 58,1%, ΔR 0,185 [0,183; 0,187], hiệu +2,1 [+0,1; +4,2], p = 0,06; V ĐẠT; S1 ĐẠT (4,2 < 8,75); S2 ĐẠT (2,20 và 3,05 trong CI); độ dốc ngầm −11,4 [−22,7; −0,5], gần độ dốc LIBERO sạch. Theo suite: object +3,2 [0,0; +6,4], env +1,0 [−1,6; +3,8]."
+  },
+  {
+   "id": "X2",
+   "status": "done",
+   "title": "Họ policy thứ ba: GR00T N1.7 (LeRobot) trên LIBERO-10 sạch (hợp lệ) và LIBERO-PRO",
+   "question": "Quy luật rủi ro – success có giữ ở một họ policy flow-matching khác π0/π0.5 (GR00T N1.7: backbone Cosmos-Reason2/Qwen3-VL, action head DiT 4 bước, chunk 16) không? Medoid có giúp, và độ dốc dốc hay nông?",
+   "registered_at": "2026-12-08 06:10, trước mọi episode GR00T (kể cả lượt hợp lệ); job kiểm tra server (groot_check, không episode) chạy trước",
+   "jobs": [
+    "aacduac-build-groot",
+    "aacduac-x2-groot-check",
+    "aacduac-x2-valid",
+    "aacduac-x2-pro"
+   ],
+   "arms": [
+    "libgroot:sample0_h16",
+    "libgroot:sample0_h8",
+    "libgroot:medoid_h8"
+   ],
+   "expected_arms": {
+    "libgroot:sample0_h16": {
+     "libero_10": 200
+    },
+    "libgroot:sample0_h8": {
+     "libero_10_object": 500,
+     "libero_10_env": 500
+    },
+    "libgroot:medoid_h8": {
+     "libero_10_object": 500,
+     "libero_10_env": 500
+    }
+   },
+   "job_arms": {
+    "aacduac-build-groot": [],
+    "aacduac-x2-groot-check": [],
+    "aacduac-x2-valid": [
+     "libgroot:sample0_h16"
+    ],
+    "aacduac-x2-pro": [
+     "libgroot:sample0_h8",
+     "libgroot:medoid_h8"
+    ]
+   },
+   "code": {
+    "server": "flowbased_aac/flowbased_aac/groot/serve.py (backbone 1 lần, đặc trưng lặp N lần, N nhiễu độc lập; --self-check so với batch N thường cùng seed)",
+    "risk": "analysis/libero_risk.py (cấu trúc R1)",
+    "runner": "tools/cluster/run_libero.sbatch VLA_MODEL=groot"
+   },
+   "design": "Checkpoint nvidia/gr00t17-lerobot-libero_10-640 (fine-tune trên LIBERO-10, chunk 16, 4 bước khử nhiễu), base nvidia/GR00T-N1.7-3B, processor của Cosmos-Reason2-2B lấy từ các file giống hệt (cùng blob id) của Qwen/Qwen3-VL-2B-Instruct, không token. Client LIBERO chung (ảnh 256 px xoay 180°, state 8 chiều như LiberoProcessorStep của LeRobot). Bước 1 (hợp lệ): sample0_h16 (= policy gốc, thực thi cả chunk) trên LIBERO-10 sạch, 10 task × 20 trial. Bước 2 (chỉ khi V0 đạt): sample0_h8 và medoid_h8 trên libero_10_object và libero_10_env, 10 × 50 mỗi suite, N = 20, có state bank. h = 8 là hằng số giao thức của mọi arm LIBERO.",
+   "criterion": "(V0) tích hợp hợp lệ nếu success của sample0_h16 trên LIBERO-10 sạch ≥ 83% (model card báo ≈ 93%); nếu không, dừng X2 và báo lỗi tích hợp, không chạy bước 2. (V) bước 2 có thông tin nếu sample0_h8 gộp hai suite trong [20; 97]%. (S1) độ dốc VLABench π0.5 (−47,3) bị bác nếu cận trên CI 95% của medoid − sample0 (gộp, 1000 cặp) < 47,3 × ΔR_GR00T. (S2) khớp độ dốc nông của LIBERO nếu 11,9 × ΔR hoặc 16,5 × ΔR nằm trong CI. (G) medoid tốt hơn sample0 nếu CI của medoid − sample0 > 0 (mô tả, không phải giả thuyết chính). Lưu ý ghi trước: gripper của GR00T đã nhị phân hoá {−1, +1}, của π0/π0.5 liên tục; ΔR tính trên cùng không gian libero_delta. V0 chấm thủ công từ summary.json của libgroot:sample0_h16 (một arm, không có cặp so sánh).",
+   "comparisons": [
+    {
+     "a": "libgroot:medoid_h8",
+     "b": "libgroot:sample0_h8",
+     "spec": {
+      "type": "superior"
+     },
+     "note": "G (mô tả); S1/S2 chấm bằng ΔR",
+     "filter": {
+      "suites": [
+       "libero_10_object",
+       "libero_10_env"
+      ]
+     }
+    }
+   ],
+   "job_ids": {
+    "aacduac-build-groot": "423431",
+    "aacduac-x2-groot-check": "423448",
+    "aacduac-x2-valid": "423462",
+    "aacduac-archive-dirs": "423486 (đóng gói d3/m/p_probe để giữ ≥ 6000 inode)",
+    "aacduac-x2-pro": "423487"
+   },
+   "server_check": "job 423448: n = 20 đường backbone chung so với batch 20 cùng seed: |diff| trung bình 0,0006 (max 0,006), độ lệch chuẩn giữa mẫu 0,014; 168 so với 451 ms một lần gọi. n = 1 trùng khớp. Gripper ∈ {−1, +1}.",
+   "V0_result": "08/12, job 423462: sample0_h16 trên LIBERO-10 sạch 178/200 = 89,0% (Wilson 95% ≈ [83,9; 92,6]) ≥ 83% → ĐẠT, tích hợp hợp lệ; bước 2 được chạy. Theo task: 85, 100, 85, 95, 95, 100, 95, 80, 60, 95%.",
+   "result": "V0 ĐẠT (89,0%, 178/200). Bước 2, gộp hai suite PRO, 1000 cặp: sample0 60,2%, medoid 60,4%, ΔR 0,206 [0,203; 0,209], hiệu +0,2 [−2,3; +2,7]; V ĐẠT; S1 ĐẠT (2,7 < 9,73, bác độ dốc VLABench); S2 ĐẠT (2,45 và 3,39 trong CI) nhưng không phân biệt được: CI cũng chứa 0 (quy luật phẳng); G không đạt (CI chứa 0). Độ dốc ngầm −1,0 [−13,1; +11,2]. Theo suite: object +0,8 [−2,4; +4,0], env −0,4 [−4,0; +3,2]. Kết luận chung L4/X2: medoid làm chunk tập trung như ở VLABench (ΔR ≈ 0,2) với cả ba họ policy, nhưng lợi ích success nhỏ hoặc không có trên LIBERO."
+  },
+  {
+   "id": "S5",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc data, quy tắc ghi trước (09/12): ước lượng độ dốc của quy luật từ bank của MỘT arm một mẫu",
+   "question": "Có ước lượng được độ dốc của một cặp policy–môi trường chỉ từ bank của arm sample0 (không chạy arm chọn mẫu) không? (nhận xét reviewer: cần một đại lượng dự báo độ dốc)",
+   "registered_at": "2026-12-09, trước lần chạy đầu tiên của script (dữ liệu đã có từ trước, nên vẫn là post hoc)",
+   "script": "analysis/slope_predictor.py",
+   "output": "results/slope_predictor.json",
+   "design": "Trong arm sample0, chunk thực thi là một lần rút ngẫu nhiên nên trong cùng task, độ lệch tâm của nó (R_rel) thay đổi theo may rủi. Hồi quy success của episode theo R_rel trung bình của episode, hiệu ứng cố định theo task, nhân 100, chia cho độ tin cậy split-half (tham chiếu 10:15 / 15:20, Spearman–Brown). Sáu cặp: VLABench π0.5 (9 task), LIBERO-10 π0.5 và π0, LIBERO-PRO π0.5, π0, GR00T. RoboCasa bị loại: arm fixed_50 không lưu mẫu.",
+   "criterion": "Chính: mọi quyết định; phụ: 10 quyết định đầu (dự kiến bị suy giảm cỡ 10/T). P1: VLABench π0.5 có b chính âm nhất trong sáu cặp. P2: độ dốc ngầm giữa các arm (bảng tab:slopes) nằm trong CI 95% của b ở ≥ 5/6 cặp. HỮU ÍCH nếu P1 và P2; KHÔNG CÓ THÔNG TIN nếu mọi CI chứa 0 và rộng hơn 40 điểm; còn lại THẤT BẠI. Pearson r giữa các cặp chỉ mô tả.",
+   "note_run": "Lần chạy đầu (09/12) dừng ở cặp đầu tiên vì nhãn task là chuỗi (lỗi kiểu dữ liệu trong within_task_slope), trước khi in bất kỳ ước lượng nào; sửa lỗi kèm test, quy tắc không đổi.",
+   "result": "THẤT BẠI theo quy tắc đã ghi (P1 đạt, P2 4/6 < 5). b chính (mọi quyết định, đã chia độ tin cậy) [CI 95%] so với độ dốc giữa các arm: VLABench π0.5 −69,2 [−90,5; −48,8] vs −47 (ngoài; 10 quyết định đầu −52,2 [−65,0; −38,3]); LIBERO π0.5 −14,7 [−55,8; 27,2] vs −12 (trong); LIBERO π0 +69,2 [−9,6; 147,1] vs −17 (ngoài); LIBERO-PRO π0.5 +11,3 [−39,3; 62,2] vs +2,5 (trong); LIBERO-PRO π0 −15,2 [−72,6; 43,1] vs −11 (trong); LIBERO-PRO GR00T −25,9 [−72,4; 18,4] vs −1 (trong). Độ tin cậy 0,82–0,92. Pearson r = 0,46 (mô tả). Đọc: một arm phân biệt được cặp dốc (VLABench) nhưng không hiệu chỉnh được cặp nông; trên LIBERO R_rel của mẫu thực thi gần như không biến thiên trong task (sd 0,035–0,047 so với 0,092)."
+  },
+  {
+   "id": "S6",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc (09/12): kiểm offline mệnh đề motion shrinkage (Appendix app:shrinkage)",
+   "question": "Khoảng cách Jensen của quãng đường (trajectory trung bình so với trung bình quãng đường) có xếp hạng các benchmark theo mức co của medoid không? (nhận xét reviewer: mệnh đề hình thức về motion shrinkage)",
+   "script": "analysis/shrinkage_check.py",
+   "output": "results/shrinkage_check.json",
+   "criterion": "Mô tả.",
+   "result": "Quãng đường tương đối (trung bình / medoid bình phương / medoid d của paper): LIBERO π0.5 h8 0,996/0,997/0,998; VLABench π0.5 h8 0,901/0,932/0,928; RoboCasa h50 0,807/0,854/0,799; RoboCasa h25 0,807/0,827/0,721. Cận (iii) đúng ở 100% quyết định. Khoảng cách Jensen xếp hạng đúng mức co; d của paper co mạnh hơn trung bình ở RoboCasa h25 nên mệnh đề giải thích hướng và thứ hạng, không toàn bộ độ lớn."
+  },
+  {
+   "id": "S7",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc data, quy tắc ghi trước (09/12): phân rã thất bại — độ dốc có đi theo tỉ lệ thất bại 'kiểu thực thi' không?",
+   "question": "Mô hình phân rã Q(s,a) ≈ q(s,k) − κ·d(a,a*_k): consensus chỉ sửa lỗi thực thi (A) quanh mode đúng, không sửa sai intent/kỹ năng. Vậy gain của medoid có tỉ lệ với tần suất thất bại kiểu A (gain ≈ c·F_A·ΔR, c chung cho mọi cặp) không? (review IPCC: consensus ≠ correctness)",
+   "registered_at": "2026-12-09, trước khi tính F_A cho bất kỳ cặp LIBERO nào. Không mù: F_A của VLABench π0.5 suy ra được từ bảng taxonomy (S3) đã công bố; mọi gain và ΔR đã biết.",
+   "script": "analysis/failure_decomposition.py",
+   "output": "results/failure_decomposition.json",
+   "definitions": {
+    "F_A (chính, rộng)": "% episode của arm sample0_h8 thất bại nhưng có tiến triển một phần. VLABench (9 task, bỏ select_toy): thất bại và (intention_score = 1 hoặc progress_score > 0). LIBERO: thất bại và ít nhất một predicate đích từng đúng (subgoals.csv); chỉ tính trên các task có ≥ 2 predicate (bỏ task 5 của LIBERO-10), F_A là tỉ lệ trên các task đó.",
+    "F_A_narrow (phụ, chỉ VLABench)": "thất bại và intention_score = 1",
+    "F": "% episode thất bại của sample0_h8 (mọi task)",
+    "T": "số quyết định trung bình mỗi episode của sample0_h8"
+   },
+   "design": "Hiệu chỉnh c trên VLABench π0.5: c = gain_V / (F_A,V · ΔR_V) (gain 9 task, ΔR bank R1). Dự đoán gain cho 5 cặp LIBERO (sạch π0.5, π0; PRO π0.5, π0, GR00T): pred = c · F_A · ΔR (ΔR bank L3a/L3b/L4/X2). Hai mô hình đối chứng hiệu chỉnh cùng cách: N2 'mọi thất bại' pred = c2 · F · ΔR; N3 'nhân' (dP/dR = −λTP) pred = c3 · S · T · ΔR. Bất định của c bỏ qua.",
+   "criterion": "D1: dự đoán của mô hình phân rã nằm trong CI 95% của gain quan sát ở ≥ 4/5 cặp LIBERO. D2: tổng bình phương sai số chuẩn hoá ((quan sát − dự đoán)/se, se = (hi − lo)/3,92) trên 5 cặp nhỏ hơn của N2 và của N3. ỦNG HỘ nếu D1 và D2; BÁC nếu D1 ≤ 3/5; còn lại MỘT PHẦN. Mô tả thêm (P-b): với mỗi cặp, hiệu ghép cặp medoid − sample0 của tỉ lệ thất bại kiểu A và kiểu không tiến triển. Hạn chế ghi trước: 'tiến triển một phần' của VLABench (chạm đúng vật) và của LIBERO (một vật đã đặt xong) không cùng khái niệm.",
+   "jobs": [],
+   "arms": [],
+   "result": "BÁC theo quy tắc đã ghi (D1: 2/5 < 4; D2 đạt: SSE chuẩn hoá 34,2 < N2 42,0 < N3 8 248). c = 0,98 từ VLABench π0.5 (F_A 48,1%, gain 11,1, ΔR 0,235). Dự đoán / quan sát: LIBERO π0.5 1,2 / 2,4 [0,0; 4,8] trong; LIBERO π0 3,1 / 3,0 [−0,4; 6,2] trong; PRO π0.5 4,3 / −0,5 [−2,7; 1,6] ngoài; PRO π0 4,4 / 2,1 [0,1; 4,2] ngoài; PRO GR00T 4,0 / 0,2 [−2,3; 2,7] ngoài. N3 (mô hình nhân với λ chung) dự đoán ~50 điểm cho LIBERO: λ phải khác nhau cỡ một bậc giữa các cặp. P-b (mô tả): VLABench medoid giảm F_A −7,8 [−10,1; −5,4] và F_B −3,3 [−5,0; −1,5]; GR00T PRO giảm F_A −3,2 [−5,9; −0,7] nhưng TĂNG F_B +3,0 [+0,9; +5,0] (đổi thất bại thực thi thành thất bại không tiến triển, gain ròng ≈ 0); các cặp LIBERO khác F_A giảm 1,0–2,7 (CI chứa 0), F_B ≈ 0. Post hoc (không đăng ký): tỉ lệ thất bại kiểu A được medoid sửa ΔF_A/F_A ≈ 15–16% ở VLABench π0.5, LIBERO π0 và GR00T PRO, 4–6% ở PRO π0.5/π0.",
+   "correction_2026-12-11": "Predicate đã đúng ngay ở bước 0 (bếp bật sẵn ở task 8 của LIBERO-10, 50/50 trial) trước đây bị tính là tiến triển. Sửa: chỉ tính predicate đạt sau bước 0. F_A: LIBERO π0 17,6 → 13,8; PRO π0.5 22,0 → 19,0; PRO π0 24,4 → 17,0; PRO GR00T 20,0 → 14,7. Dự đoán: π0 2,5; PRO 3,7 / 3,1 / 3,0. Trong CI 3/5 (trước 2/5), SSE 21,4 (trước 34,2; N2 42,0; N3 8 248). Phán quyết KHÔNG ĐỔI: BÁC (D1 cần ≥ 4/5). GR00T PRO: F_A −3,4 [−6,0; −0,9], F_B +3,2 [+1,1; +5,3]."
+  },
+  {
+   "id": "Q1",
+   "status": "done",
+   "title": "Rollout rẽ nhánh từ trạng thái C0 (VLABench π0.5): có ứng viên nào tốt hơn medoid không, và đồng thuận có theo Q không?",
+   "question": "Tại một quyết định s, Q(s, a_i) của policy medoid_h8 khác nhau bao nhiêu giữa 20 ứng viên? (1) Trần lợi ích một quyết định: chọn ứng viên tốt nhất (cross-fit) hơn medoid bao nhiêu điểm? (2) Khoảng cách đồng thuận (điểm của chính medoid) có tương quan âm với Q không? Kết quả quyết định có nên xây bộ chọn ngoài đồng thuận (mode-then-consensus) hay không.",
+   "registered_at": "2026-12-09, trước mọi rollout (chưa có job Q1 nào được nộp; cluster cần fetch lại checkpoint/asset/venv). Danh sách trạng thái đã cố định trước: data/q_branch/q_states.npz.",
+   "jobs": [
+    "workstation: tools/workstation/run_q1.sh (pilot LIMIT=4 12:47–13:32, full run từ 13:33 ngày 10/12)"
+   ],
+   "code": {
+    "inputs_and_analysis": "analysis/q_branch.py",
+    "runner": "tools/cluster/q_rollouts.py",
+    "job": "tools/cluster/run_q.sbatch",
+    "analysis_sha1": "03b7db5322742372e8b0b53a7cd5978737f378e6",
+    "runner_sha1": "0adf60a25594b6bd2582ed3f654ac4a361f13726",
+    "states_sha1": "3e4d00b7627bdbd3d00f1c9cb14c62f80c4a0930",
+    "tests": [
+     "tests/test_q_branch.py",
+     "tests/test_q_rollouts.py"
+    ],
+    "workstation": [
+     "tools/workstation/setup_q1.sh",
+     "tools/workstation/run_q1.sh"
+    ],
+    "analysis_sha1_history": "03b7db53… (đăng ký Q1) → 75a18d48… (thêm Q1b) → 399fbd10… (thêm độ nhạy lỗi; phần tính chính không đổi) → 4de6d0ca… (bổ sung 11/12: hoà lấy trung bình, B1 chia hệ số hiệu chuẩn D3) → 84e5e63d… (bổ sung chia nhóm strata; phần tính chính không đổi) → 030deb4b… (13/12: ghi missing_states vào output; phần tính không đổi)"
+   },
+   "design": "Trạng thái: bank C0 (vclu:medoid_h8, π0.5, 5 track × 10 task). Mỗi ô (track, task) 12 lần rút (seed 20261209): j ~ U{1..12} độc lập với episode, rồi một episode của ô còn chạy tại quyết định j (n > j, chưa dùng) → 598 trạng thái (T2/insert_flower chỉ 10 episode). Chọn j trước để nhánh medoid là phát lại không chệch của episode gốc (sự kiện 'còn chạy tại j' biết được tại j). Tại mỗi trạng thái: mở env của episode (cùng seed), khôi phục mujoco_state[j−1], chạy 8 bước đầu của ứng viên i (20 ứng viên đã lưu, aac_samples[j]), rồi để chính policy medoid_h8 (selector_config('medoid'), h = 8, server aac N = 20, noise 1.0) chạy tiếp tới thành công hoặc max_episode_length tính từ bước gốc của quyết định. 2 rollout mỗi ứng viên, env mới cho mỗi rollout → 598 × 20 × 2 = 23 920 rollout. Đã kiểm tra trước: medoid tính lại từ 20 ứng viên lưu trùng pick ở 598/598.",
+   "definitions": {
+    "Y[s,i,r]": "thành công (0/1) của rollout r ∈ {1,2} sau ứng viên i ở trạng thái s",
+    "V_med": "trung bình theo s của Ȳ[s, pick]",
+    "V_rand": "trung bình theo s và i của Ȳ[s, i] (= giá trị kỳ vọng của sample0 tại quyết định đó)",
+    "V_orc": "cross-fit: chọn i tốt nhất theo rollout 1, chấm bằng rollout 2, và ngược lại, lấy trung bình; hoà thì chọn ngẫu nhiên (seed 20261209). Không chệch lên dưới nhiễu thuần: nếu mọi ứng viên cùng Q thì V_orc = V_med kỳ vọng",
+    "H": "V_orc − V_med (trần lợi ích của một bộ chọn một-rollout-mỗi-ứng-viên tại MỘT quyết định, phần còn lại theo medoid)",
+    "G": "V_med − V_rand (mô tả; lợi ích của medoid tại một quyết định, dự kiến nhỏ — không có phán quyết)",
+    "ICC": "tỉ phần phương sai trong-trạng-thái do ứng viên (ước lượng thành phần không chệch, gộp qua trạng thái)",
+    "rho": "trung bình Spearman trong-trạng-thái giữa khoảng cách đồng thuận của ứng viên (CCSResult.consensus, metric medoid, 8 bước) và Ȳ[s,i], trên các trạng thái mà Ȳ không hằng",
+    "CI": "bootstrap theo trạng thái (mỗi trạng thái một episode), 2000 lần, percentile 95%"
+   },
+   "criterion": "Hợp lệ (cả hai phải đạt, nếu không thí nghiệm KHÔNG hợp lệ và chỉ báo cáo mô tả): V1 trung vị lệch vị trí ee sau khôi phục so với states[j] ≤ 2 mm; V3 |V_med − tỉ lệ thành công gốc của cùng các episode| ≤ 5 điểm và CI 95% của hiệu chứa 0. Trạng thái có rollout lỗi sau 1 lần thử lại bị loại (báo số lượng). Phán quyết chính H: HEADROOM nếu cận dưới CI > 0 và H ≥ 3 điểm; NO_HEADROOM nếu cận trên CI < 3 điểm; ngược lại INCONCLUSIVE. Phụ rho: CONSENSUS_TRACKS nếu cận trên CI < 0; CONSENSUS_REVERSED nếu cận dưới > 0; ngược lại NO_RELATION. V2 (lệch sau khi phát lại chunk gốc so với states[j+1]), ICC, G, tỉ lệ trạng thái quyết định, medoid nằm trong tập tốt nhất so với ngẫu nhiên, progress/intention theo ứng viên, cấu trúc mode: mô tả, không phán quyết.",
+   "decision_rule": "HEADROOM + rho NO_RELATION/REVERSED → đồng thuận không chỉ tới ứng viên tốt: cần bộ chọn ngoài đồng thuận (mode-then-consensus / verifier) — hướng chính. HEADROOM + CONSENSUS_TRACKS → đồng thuận đúng hướng nhưng chưa đủ: ưu tiên cải tiến đồng thuận (metric, gating κ(s)). NO_HEADROOM → chọn lại tại một quyết định không mua được bao nhiêu: thất bại còn lại chủ yếu là kỹ năng (C); hạ ưu tiên các phương pháp chọn chunk. INCONCLUSIVE → không đổi kế hoạch, báo CI.",
+   "pilot": "Job pilot LIMIT=4 (4 trạng thái của shard 0) chỉ để kiểm tra hạ tầng và thời gian; các trạng thái pilot nằm trong 598 và được giữ (cùng code, cùng server), không xem kết quả của chúng trước khi chạy hết.",
+   "arms": [],
+   "result": {
+    "analysed_at": "2026-12-13 17:13",
+    "file": "results/q_branch.json",
+    "analysis_sha1": "030deb4bd805ac09a65ad7ab37da14ead68fb2c7",
+    "data": "data/q_branch/results (597 file, sha1 nối các file 2081827e…; q_states 3e4d00b7… khớp states_sha1)",
+    "n": "579 trạng thái phân tích / 598 kế hoạch: 18 loại vì lỗi PhysicsError (27, 35, 38, 78, 81, 83, 190, 197, 200, 269, 346, 347, 352, 357, 369, 502, 525, 551), 1 thiếu (4, treo mô phỏng)",
+    "valid": "HỢP LỆ: V1 trung vị 3e-8 m (≤ 2 mm); V3 V_med 37,48% so với gốc 38,00%, hiệu −0,52 điểm, CI [−2,76; +1,81] chứa 0. V2 trung vị 3e-8 m.",
+    "verdict_headroom": "HEADROOM: H = +4,03 điểm/quyết định, CI [+2,01; +6,15] (cận dưới > 0, ước lượng ≥ 3). Cách hoà đăng ký đầu: +5,01 [+2,50; +7,60], cũng HEADROOM. Lưu ý: cận dưới CI < 3 điểm, nên ≥ 3 điểm chỉ ở ước lượng điểm.",
+    "verdict_consensus": "CONSENSUS_TRACKS: rho = −0,055, CI [−0,086; −0,024] (322 trạng thái quyết định). Đúng hướng nhưng rất yếu.",
+    "descriptive": "V_med 37,48%, V_rand 36,16%, V_orc cross-fit 41,51%; G = +1,32 [−0,23; +2,90]; medoid lấy khoảng 1/4 khoảng random→oracle (1,32/5,35). ICC 0,215; 55,6% trạng thái quyết định; medoid trong tập tốt nhất 66,8% so với ngẫu nhiên 65,9%.",
+    "strata": "S1 MORE_WHEN_DISPERSED: H nửa phân tán +6,27 [+3,03; +9,51] so với nửa tập trung +1,83 [−0,64; +4,45]; hiệu +4,44 [+0,17; +8,58], đã chỉnh theo j và ô +5,54 [+1,14; +10,41] (vẫn > 0). S2: all_fail 33,5% (j ≤ 6: 21,2%, j > 6: 46,2%), all_succeed 10,9%, mixed 55,6%; medoid_missed − random −1,8 [−3,8; +0,2].",
+    "sensitivity": "ROBUST: tính lỗi là thất bại (597 trạng thái) cho H +3,82 [+1,80; +5,83], rho −0,056 [−0,086; −0,027], B1 −64,6 [−94,3; −35,0]; cả 4 phán quyết không đổi.",
+    "decision": "Theo decision_rule: HEADROOM + CONSENSUS_TRACKS → đồng thuận đúng hướng nhưng chưa đủ; ưu tiên cải tiến đồng thuận (metric, gating κ(s)). Phạm vi: VLABench π0.5, quyết định 1..12, mỗi lần chọn lại tại một quyết định."
+   },
+   "platform": "Chạy trên máy workstation (RTX 3060 12 GB, 64 CPU, 94 GB RAM) vì cluster CLUSTER mất kết nối và đã xoá checkpoint/asset. Môi trường dựng lại theo build_envs.sbatch/fetch.sbatch: cùng commit openpi/VLABench/rrt-algorithms/aac-libero, cùng revision checkpoint; pip freeze của cả hai venv trùng 100% với results/vlabench/cluster/env/freeze-*.txt. Asset VLABench (obj.zip, scene.zip) do người dùng tải bằng trình duyệt (Drive chặn gdown): 4 987 960 728 B / 36 432 mục và 1 015 309 482 B / 2 042 mục, khớp log fetch 404796. Cổng node (selftest, ccs, capture_obs, check_policy) đạt; độ trễ N = 20 là 475 ms (L40/L40S: 98–121 ms). 4 worker (VRAM ~11,7/12,3 GB).",
+   "deviations": [
+    "Pilot: khi kiểm tra thời gian, đã in khoảng end_step của 4 trạng thái pilot (lộ gián tiếp rằng có rollout thành công trước hạn); không xem success theo ứng viên, medoid hay bất kỳ đại lượng nào của phán quyết.",
+    "Pilot chạy với NSHARDS = 1 (trạng thái 0–3) thay vì shard 0 của 6; cùng code, cùng server, giữ trong 598.",
+    "Trạng thái 4 (add_condiment T1 ep 19, bước quyết định 88) không bao giờ xong: worker nhận nó đầu tiên (10/12 13:37) và lặp 100% CPU suốt 75 giờ trong env.step, không gọi server; 593 trạng thái còn lại xong bình thường. Lần chạy được dừng 13/12 17:06 (rc=143). Quy tắc, ghi 2026-12-13 17:06 khi còn mù (chưa chép file kết quả nào, chưa xem success/progress/intention): trạng thái 4 là lỗi hạ tầng không có rollout nào xong, bị loại khỏi phân tích chính VÀ phân tích độ nhạy lỗi (không có rollout để tính là thất bại); không chạy lại (8 bước đầu dùng chunk ứng viên đã lưu nên có thể treo lại đúng chỗ). Output ghi rõ missing_states. Ảnh hưởng tối đa của 1/598 trạng thái lên một trung bình theo trạng thái: khoảng 1/597 độ rộng thang (≤ 0,17 điểm với H ∈ [−1, 1])."
+   ],
+   "pilot_check": {
+    "states": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "errors": 0,
+    "V1_pos_dev_max_mm": 0.0,
+    "V2_next_dev_mm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wall_s": [
+     2448,
+     2684,
+     1400,
+     1343
+    ],
+    "estimate": "~8,2 phút/trạng thái với 4 worker → ~80 giờ cho 598 trạng thái"
+   },
+   "sensitivity": {
+    "registered_at": "2026-12-11 22:20, khi Q1 đang chạy (259/598 trạng thái xong). Đã biết: số lỗi, loại lỗi và task của các trạng thái lỗi (đọc từ log chỉ in lỗi và thời gian). Chưa xem success/progress/intention nào; chưa chép file kết quả nào từ workstation.",
+    "why": "9 trạng thái có rollout lỗi sau thử lại (35 rollout; mọi lỗi là PhysicsError mjWARN_BADQACC của MuJoCo), tập trung ở select_mahjong (6), select_book (2), select_chemistry_tube (1). Loại cả trạng thái có thể làm tập còn lại thiên lệch.",
+    "definition": "Giữ mọi trạng thái; mỗi rollout lỗi tính là thất bại (success = 0). Tính lại H, rho, Q1b-B1, Q1b-B2 với cùng seed, cùng số bootstrap, cùng ngưỡng.",
+    "reading": "ROBUST nếu cả 4 phán quyết không đổi; ngược lại báo cáo phán quyết nào đổi và nói rõ kết luận đó phụ thuộc cách xử lý lỗi. Phán quyết chính vẫn là quy tắc gốc (loại trạng thái lỗi); độ nhạy không thay thế nó. V1, V3 chỉ chấm theo quy tắc gốc.",
+    "code": "analysis/q_branch.py (load_results errors='fail', errors_as_failures, same_verdicts)",
+    "analysis_sha1": "399fbd10612f6e06179206a3f93e8f834710f761"
+   },
+   "amendment_ties": {
+    "registered_at": "2026-12-11 23:09, khi Q1 đang chạy, còn mù: chưa xem success/progress/intention nào, chưa chép file kết quả nào từ workstation",
+    "change": "V_orc: khi nhiều ứng viên cùng đạt cực đại, lấy TRUNG BÌNH điểm của chúng trên rollout kia thay vì bốc ngẫu nhiên một ứng viên.",
+    "why": "Trung bình là kỳ vọng chính xác của cách bốc ngẫu nhiên: cùng đại lượng ước lượng, bỏ nhiễu seed. Mô phỏng nhị thức (598 trạng thái): nhiễu seed của H có SD 1,0–1,25 điểm; nửa độ rộng CI giảm từ 3,3–3,9 xuống 2,6–2,9 điểm.",
+    "reading": "Phán quyết chính H dùng cách mới. Cách đăng ký đầu tiên vẫn được tính và báo cáo (H_registered_first_random_ties, kèm phán quyết); nếu hai phán quyết khác nhau thì phải nói rõ.",
+    "unchanged": "tiêu chí, ngưỡng 3 điểm, V1/V3, rho, quy tắc loại lỗi",
+    "analysis_sha1": "4de6d0cae5eeb68911c36a0eb2cd0e20c67525c0"
+   },
+   "strata": {
+    "registered_at": "2026-12-11 23:37, khi Q1 đang chạy (270/598 trạng thái lúc 23:34), còn mù: chưa xem success/progress/intention nào, chưa chép file kết quả nào từ workstation. Chỉ dùng hình học ứng viên và j trong q_states.npz.",
+    "role": "Phụ. Không thay phán quyết H, rho, B1, B2.",
+    "S1_dispersion": "Độ phân tán của trạng thái = trung bình điểm consensus (metric medoid, 8 bước) của 20 ứng viên. Chia đôi theo trung vị TRONG từng ô (track, task), cố định trên đủ 598 trạng thái trước khi loại lỗi (299/299). Hiệu H(phân tán) − H(tập trung), bootstrap trong từng nửa. MORE_WHEN_DISPERSED nếu cận dưới CI > 0; LESS_WHEN_DISPERSED nếu cận trên < 0; ngược lại NOT_SHOWN.",
+    "S1_labels_sha1": "f1404cc10c3340d4542661c407bc4bed6f90fb06",
+    "S1_confound": "Nửa phân tán nằm muộn hơn trong episode (j trung bình 7,64 so với 5,37). Báo kèm difference_adjusted = hệ số của nửa phân tán khi chỉnh theo j và ô. Nếu hiệu thô khác 0 mà hiệu đã chỉnh có CI chứa 0 thì không được quy cho độ phân tán.",
+    "S1_power": "Mô phỏng nhị thức (tham số giả định, không dùng kết quả): SD của hiệu khoảng 3,05 điểm, tức chỉ phát hiện được hiệu từ khoảng 8,5 điểm. NOT_SHOWN không có nghĩa là không có khác biệt.",
+    "S2_regimes": "Mô tả, không phán quyết. all_fail = 0/40 rollout thành công; all_succeed = 40/40; mixed = còn lại; all_fail tách theo j ≤ 6 và j > 6. medoid_missed = medoid hỏng cả 2 rollout trong khi ứng viên khác thành công ít nhất 1 lần, so với cùng đại lượng của một ứng viên ngẫu nhiên trong trạng thái.",
+    "S2_reading": "medoid_missed KHÔNG phải dư địa: nếu mọi ứng viên cùng Q = 0,3 thì nó vẫn khoảng 49%. Dư địa chỉ đọc từ H. all_fail không chứng minh Q = 0 (Q = 0,02 cho 0/40 với xác suất 45%), và không chứng minh rằng recovery sẽ hiệu quả; nó chỉ nói chọn lại trong 20 mẫu ở MỘT quyết định không cứu được các trạng thái đó.",
+    "code": "analysis/q_branch.py (dispersion_half, headroom_by_half, regimes)",
+    "analysis_sha1": "84e5e63d93c070d22f3332e471b80f2203bfcd02"
+   }
+  },
+  {
+   "id": "Q1b",
+   "status": "done",
+   "title": "Bổ sung cho Q1 (đăng ký khi Q1 đang chạy, còn mù): độ dốc vi mô từ Q(s, a_i) có khớp quan hệ −43,4 của 7 arm không?",
+   "question": "Quan hệ rủi ro–thành công đo ở cấp arm (−43,4 mỗi đơn vị R_rel, 9 task) có tái hiện được từ từng quyết định không: trong mỗi trạng thái của Q1, ứng viên có R_rel thấp hơn có Q^{π_med} cao hơn bao nhiêu, và nhân với số quyết định có ra −43,4 không? Đây là cầu nối định lượng thay cho mô hình nhân đã bị S7 bác.",
+   "registered_at": "2026-12-10, khi Q1 đang chạy trên workstation (15/598 trạng thái xong). Chưa xem kết quả nào của Q1 (log chỉ in lỗi và thời gian; ngoại lệ đã ghi ở Q1.deviations: khoảng end_step của 4 trạng thái pilot). Ước lượng độ mạnh dưới đây chỉ dùng hình học các ứng viên đã lưu và log C0.",
+   "code": {
+    "analysis": "analysis/q_branch.py (q1b, rel_and_halves, fe_slope, fe_quadratic, survival, grade_micro)",
+    "tests": "tests/test_q_branch.py",
+    "analysis_sha1": "75a18d480bf8efc6cb903b38d845669d5a890660",
+    "calibration": "results/q1b_calibration.json (python analysis/q_branch.py calibrate)"
+   },
+   "framing": "Q1 đo Q^{π_med}(s, a_i) trên phân bố trạng thái μ^{π_med} (trạng thái lấy từ quỹ đạo medoid_h8 và medoid chạy tiếp). PDL ngược đúng chính xác là V(π0) − V(π_med) = Σ_t E_{s∼μ_t^{π0}} E_{a∼π0}[A^{π_med}(s,a)]; dùng μ^{π_med} thay μ^{π0} là xấp xỉ bậc nhất (surrogate cục bộ kiểu TRPO), sai khác đúng bằng phần dịch chuyển phân bố trạng thái. Quyết định 0 không có trong Q1; j > 12 được ngoại suy bằng giả định β như các quyết định 1..12. Tách A = −β(R_rel − 1) + ε⊥ chỉ trực giao dưới a ∼ π0; dùng nó cho bộ chọn đòi hỏi E[ε⊥ | R_rel, s] = 0 (Q tuyến tính theo R_rel trong trạng thái) — B2 kiểm giả định này.",
+   "definitions": {
+    "tập": "538 trạng thái của 9 task (bỏ select_toy) trong 598 của Q1, trừ trạng thái bị loại vì lỗi rollout",
+    "R_rel(s,i)": "D_i / trung bình_k D_k tại s; D_i = khoảng cách metric medoid (ccs VARIANTS['medoid'], 0,05 m/rad, euler, 8 bước) trung bình tới 19 ứng viên còn lại — cùng cách chuẩn hoá theo trạng thái như paper (R_rel = 1 cho mẫu thường)",
+    "độ tin cậy": "split-half: hai nửa rời 9 + 9 trong 18 ứng viên khác (seed 20261209), tương quan sau khi trừ trung bình trạng thái, Spearman–Brown lên 19",
+    "β": "OLS của Ȳ[s,i] (trung bình 2 rollout) theo R_rel với hiệu ứng cố định theo trạng thái; β_c = β/độ tin cậy",
+    "M": "độ dốc vi mô = T_C0 · β_c (điểm thành công mỗi đơn vị R_rel), T_C0 = 20,14 = số quyết định trung bình của 2 210 episode C0 9 task. B1 KHÔNG dùng trọng số sống sót: β gộp đều các quyết định j = 1..12 (trạng thái đã rút đều theo j); trong cửa sổ này P_C0(n > j) chỉ từ 1,00 xuống 0,80 nên khác biệt nhỏ. Trọng số sống sót chỉ dùng trong B3.",
+    "CI": "bootstrap theo trạng thái 2 000 lần (độ tin cậy giữ cố định)"
+   },
+   "criterion": "B1 (chính của Q1b): CONSISTENT nếu −43,4 ∈ CI95 của M và 0 ∉ CI; CONSISTENT_WEAK nếu cả −43,4 và 0 ∈ CI; STEEPER nếu cận trên < −43,4; SHALLOWER nếu cận dưới > −43,4. B2: hồi quy trong trạng thái thêm (R_rel − 1)²; NONLINEAR nếu CI của hệ số bậc hai loại 0, ngược lại LINEAR_NOT_REJECTED. B3 (mô tả, không phán quyết): G(s) = Ȳ[s, pick] − trung bình_i Ȳ[s,i]; S_{1..12} = Σ_j P_C0(n > j)·Ĝ_j; T_C0·Ḡ_w so với gain quan sát 11,1. Q1b chỉ có hiệu lực nếu Q1 hợp lệ (V1, V3).",
+   "power": "Tính mù trước khi có kết quả: độ lệch chuẩn R_rel trong trạng thái 0,383; split-half 0,832 → độ tin cậy 0,913; SE(M) ≈ 19 điểm (nhiễu Bernoulli p ≈ 0,37, 2 rollout) → nếu M thật = −43,4 thì xác suất loại 0 khoảng 60%; phân biệt được −43 với 0 hay với độ dốc gấp đôi chỉ ở mức vừa phải. SE(T·Ḡ) ≈ 30 điểm so với 11,1 kỳ vọng: B3 không đủ mạnh, chỉ mô tả.",
+   "arms": [],
+   "jobs": [],
+   "result": {
+    "analysed_at": "2026-12-13 17:13",
+    "file": "results/q_branch.json (Q1b)",
+    "valid": "Q1 hợp lệ nên Q1b có hiệu lực; 519 trạng thái thuộc 9 task (bỏ select_toy, như luật vĩ mô)",
+    "B1": "CONSISTENT: M = −66,1, CI [−97,1; −36,4] chứa −43,4 và loại 0 (λ = 1,165, theo amendment_B1). Cách đăng ký đầu (chia độ tin cậy 0,914): −84,2 [−123,7; −46,4] → STEEPER. Hai phán quyết KHÁC NHAU: phán quyết chính là CONSISTENT theo amendment đăng ký mù 11/12; kết luận vi mô ≈ vĩ mô phụ thuộc phép hiệu chuẩn λ từ D3.",
+    "B2": "LINEAR_NOT_REJECTED: hệ số bậc hai +0,11 điểm, CI [−0,74; +0,99] (kỳ vọng nếu tuyến tính −0,23).",
+    "B3": "Mô tả: T·Ḡ = 27,7 điểm, CI không trọng số [−5,4; +59,0] so với gain vĩ mô 11,1; S_1..12 = 15,7.",
+    "sensitivity": "B1 vẫn CONSISTENT, B2 vẫn LINEAR_NOT_REJECTED khi tính lỗi là thất bại."
+   },
+   "smoke_test": "đường phân tích chạy trọn trên kết quả giả ngẫu nhiên (scratchpad, không phải dữ liệu Q1): CI của M rộng ~±36 điểm, khớp SE mù ~19",
+   "amendment_B1": {
+    "registered_at": "2026-12-11 23:09, khi Q1 đang chạy, còn mù: chưa xem success/progress/intention nào, chưa chép file kết quả nào từ workstation. Hiệu chuẩn chỉ dùng probe D3 (450 episode, 9 task), không dùng Q1.",
+    "change": "M = T_C0 · β / λ với λ = 1.165 [1.143; 1.188], thay cho M = T_C0 · β / độ tin cậy (0,912).",
+    "why": "Phép chia độ tin cậy giả định sai số đo của các ứng viên độc lập. Ở đây R_rel của mỗi ứng viên tính từ chính 19 ứng viên kia rồi chia cho trung bình của chúng, nên một outlier nén độ tương phản của cả trạng thái: hồi quy theo R_rel trong mẫu cho độ dốc QUÁ DỐC, không phải quá thoải. λ = độ dốc trong trạng thái của R_rel held-out (cách dựng của paper) theo R_rel trong mẫu, trên 40 mẫu độc lập mỗi quyết định. Công thức cũ phóng đại 1,28 lần; nếu M thật = −43,4 thì xác suất kết luận nhầm STEEPER tăng từ 2,5% lên khoảng 9%.",
+    "B2": "Quy tắc giữ nguyên. Quan hệ held-out theo trong-mẫu hơi cong (hệ số bậc hai 0.106), nên dưới giả thuyết tuyến tính với độ dốc −43,4 kỳ vọng hệ số bậc hai là −0,23 điểm chứ không phải 0 (SE nhị thức mù ≥ 0,55 điểm); báo cáo kèm giá trị này.",
+    "limits": "λ giữ cố định trong bootstrap; giả định trạng thái Q1 có hình học mẫu như D3 (split-half 0,831 ở cả hai).",
+    "reading": "Phán quyết chính B1 dùng λ. Cách đăng ký đầu tiên vẫn được tính và báo cáo (B1_registered_first); nếu hai phán quyết khác nhau thì phải nói rõ.",
+    "analysis_sha1": "4de6d0cae5eeb68911c36a0eb2cd0e20c67525c0"
+   }
+  },
+  {
+   "id": "S8",
+   "status": "done",
+   "title": "Sàng lọc offline các decoder 'an toàn' (giữ consensus, bỏ co chuyển động và pick gripper thiểu số) trước khi chạy closed loop",
+   "question": "Có decoder nào chọn một mẫu thật của pool mà (a) không co đường đi trên RoboCasa h50/h25 và LIBERO-10, (b) giữ rủi ro held-out R_rel gần medoid trên VLABench (9 task) và LIBERO-10, (c) không chọn mẫu lệch đa số gripper trên RoboCasa? Đây chỉ là bộ lọc: thắng offline không chứng minh lợi ích closed loop (tiền lệ H1: qua offline nhưng hại select_toy).",
+   "registered_at": "2026-12-10, trước lần chạy đầu tiên của analysis/safe_decoder.py trên bank thật. Đã biết trước: kết quả H1 (ampmedoid) và G1 (medoid lệch đa số gripper 47 % quyết định tranh chấp trên RoboCasa h50), hình học nón (median/mean độ dài 0,96–0,98, medoid ở bách phân vị 30–40 %). Chưa tính bất kỳ decoder mới nào trên bank thật; test chỉ dùng dữ liệu tổng hợp.",
+   "code": {
+    "analysis": "analysis/safe_decoder.py",
+    "tests": "tests/test_safe_decoder.py",
+    "analysis_sha1": "34c8140fda2d467016c605c0e93f2098ad6efe38"
+   },
+   "output": "results/safe_decoder_offline.json",
+   "decoders": {
+    "medoid": "argmin_j Σ_k d(j,k), d = vị trí L2 + 0,05·góc (tham chiếu, đang triển khai)",
+    "ampmedoid": "medoid trong các mẫu có L ≥ bách phân vị 30 (tham chiếu H1; L tính từ gốc nên hơi khác H1)",
+    "GRIP": "bỏ phiếu gripper theo từng bước (Hamming ≤ 1 so với đa số; bước hòa 50/50 không bỏ phiếu), rồi medoid trong tập giữ lại (= ccs gripper_tol=1)",
+    "RCM": "tâm co giãn: x̄ = trung bình vị trí, kéo về độ dài trung bình L̄ (c = L̄/max(L(x̄), 0,05 L̄)); chọn mẫu gần x̃ nhất (vị trí) + 0,05·góc trung bình tới các mẫu khác",
+    "SAM": "hình dạng–biên độ: chuẩn hóa vị trí về độ dài L̄, z(khoảng cách hình dạng trung bình) + z(((L_j − L̄)/L̄)²)",
+    "RCM+GRIP / SAM+GRIP": "lọc gripper trước, rồi decoder trong tập giữ lại",
+    "chung": "mọi decoder trả về một mẫu thật; pool tĩnh (L̄ < 1 µm) → medoid"
+   },
+   "data": "pool = samples[0:10], tham chiếu held-out = samples[10:20] (như H1). vlabench_other9 và vlabench_toy: bank C0 medoid_h8 (T*), h = 8, absolute/euler, gốc = states[d][:3]. libero10: bank libero_10 medoid_h8 π0.5, h = 8, clip [−1,1] rồi tích phân, rotvec. robocasa_h50 / robocasa_h25: bank medoid_h50 / medoid_h25, ARM_IDX, clip, tích phân, rotvec.",
+   "metrics": {
+    "path_ratio": "mỗi episode Σ_d path(pick)/Σ_d trung bình path pool (ccs.path_length), rồi trung bình episode; CI bootstrap 2000 theo episode",
+    "R_rel": "trung bình_ref d(pick,r) / trung bình_pool trung bình_ref d(p,r); trung bình theo episode",
+    "off_majority": "tỉ lệ quyết định tranh chấp (20 mẫu không cùng chuỗi đóng/mở trên h) mà pick lệch đa số từng bước của cả 20 mẫu (định nghĩa G1)",
+    "agree": "tỉ lệ quyết định pick trùng medoid (mô tả)"
+   },
+   "criterion": {
+    "P1": "path_ratio ∈ [0,97; 1,05] trên robocasa_h50 VÀ robocasa_h25",
+    "P2": "R_rel(vlabench_other9) ≤ R_rel_medoid + 0,03",
+    "P3": "R_rel(libero10) ≤ R_rel_medoid + 0,03 VÀ path_ratio(libero10) ∈ [0,97; 1,05]",
+    "P4": "off_majority ≤ 0,25 trên robocasa_h50 VÀ robocasa_h25",
+    "winner": "R_rel vlabench_other9 thấp nhất trong các decoder qua P1–P4 (ước lượng điểm); chênh < 0,005 → chọn cái đơn giản hơn theo thứ tự GRIP < RCM < SAM < RCM+GRIP < SAM+GRIP",
+    "fallback": "không decoder nào qua cả 4: cái tốt nhất (cùng thứ tự) trong các decoder qua P1–P3 đi tiếp, ghi rõ không sửa gripper. Không ai qua P1–P3: winner null, không chạy closed loop.",
+    "toy": "vlabench_toy chỉ báo cáo; an toàn trên toy chỉ kiểm được bằng closed loop, nên lần closed loop phải gồm select_toy"
+   },
+   "next_if_winner": "đăng ký riêng closed loop: RoboCasa h25/h50 ghép cặp với arm sẵn có, VLABench đủ 10 task gồm select_toy; không chạy trước khi đăng ký",
+   "result": {
+    "rule_output": {
+     "checks": {
+      "GRIP": {
+       "P1": false,
+       "P2": true,
+       "P3": true,
+       "P4": false
+      },
+      "RCM": {
+       "P1": true,
+       "P2": true,
+       "P3": true,
+       "P4": false
+      },
+      "SAM": {
+       "P1": false,
+       "P2": true,
+       "P3": true,
+       "P4": false
+      },
+      "RCM+GRIP": {
+       "P1": true,
+       "P2": true,
+       "P3": true,
+       "P4": false
+      },
+      "SAM+GRIP": {
+       "P1": false,
+       "P2": true,
+       "P3": true,
+       "P4": false
+      }
+     },
+     "passing_all": [],
+     "passing_P1_P3": [
+      "RCM",
+      "RCM+GRIP"
+     ],
+     "winner": "RCM",
+     "winner_fixes_gripper": false
+    },
+    "verdict": "Không decoder nào qua cả P1–P4 (P4 trượt với mọi decoder). Nhánh dự phòng đã ghi trước: RCM thắng trong các decoder qua P1–P3 (RCM, RCM+GRIP; chênh R_rel VLABench 0,0016 < 0,005 → cái đơn giản hơn). RCM được ghi là KHÔNG sửa gripper.",
+    "numbers": {
+     "path_ratio_robocasa_h50": "medoid 0,820 · RCM 0,993 · SAM 0,978 · ampmedoid 1,026",
+     "path_ratio_robocasa_h25": "medoid 0,748 · RCM 0,973 · SAM 0,949 (trượt P1) · ampmedoid 1,012",
+     "R_rel_vlabench_other9": "medoid 0,768 · GRIP 0,770 · RCM 0,790 · SAM 0,790 · ampmedoid 0,800",
+     "R_rel_libero10": "medoid 0,802 · RCM 0,803 · SAM 0,808 · ampmedoid 0,831",
+     "R_rel_robocasa": "h50: medoid 0,778 · RCM 0,833 · ampmedoid 0,834; h25: medoid 0,754 · RCM 0,821 · ampmedoid 0,820",
+     "off_majority_robocasa": "h50: medoid 0,472 · GRIP 0,349 · RCM 0,484 (ngẫu nhiên G1: 0,499); h25: medoid 0,336 · GRIP 0,191 · RCM 0,323"
+    },
+    "reading": "RCM bỏ được co chuyển động mà không cần ngưỡng độ dài, rủi ro VLABench/LIBERO thấp hơn ampmedoid (−0,010 / −0,028) nhưng trên RoboCasa có cùng đúng hồ sơ path và R_rel như ampmedoid — mà ampmedoid trong closed loop thắng medoid 6–9 điểm nhưng không thắng sample0. Dự báo offline vì vậy là RCM ≈ ampmedoid trên RoboCasa và khoảng −1 điểm so với medoid trên VLABench (43,4 × 0,022). GRIP giảm pick lệch đa số rõ (h50 0,47 → 0,35; h25 0,34 → 0,19) nhưng chưa tới ngưỡng 0,25 ở h50; với h = 50 và dung sai Hamming 1, thước đo 'lệch ở bất kỳ bước nào' rất chặt (ngẫu nhiên 0,50).",
+    "toy": "vlabench_toy: RCM path 0,962, R_rel 0,789 (medoid 0,759, ampmedoid 0,795) — chỉ báo cáo"
+   },
+   "correction_2026-12-11": {
+    "why": "Hạng góc của RCM chia cho m (tính cả khoảng cách 0 tới chính nó) thay vì \"trung bình tới các mẫu KHÁC\" như định nghĩa đã ghi; trọng số góc thực là 0,9 × 0,05. Sửa chia m − 1 và chạy lại.",
+    "effect": "RCM: path h50 0.993, h25 0.972; R_rel VLA9 0.789, LIBERO 0.803. P1–P4 và winner (RCM, nhánh dự phòng) KHÔNG ĐỔI.",
+    "skip_ties": {
+     "note": "bổ sung, không thay P4: bước hoà chính xác không tính là có đa số",
+     "robocasa_h50": {
+      "medoid": 0.4355,
+      "GRIP": 0.2825,
+      "RCM": 0.4422,
+      "RCM+GRIP": 0.2832
+     },
+     "robocasa_h25": {
+      "medoid": 0.3177,
+      "GRIP": 0.1515,
+      "RCM": 0.302,
+      "RCM+GRIP": 0.1476
+     }
+    },
+    "analysis_sha1": "6a679d066535ad1b8a3907e6ef058fb711f9d7a7"
+   }
+  },
+  {
+   "id": "S9",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc (14/12): selector ngoài họ medoid có nằm trên quy luật rủi ro–success không? (KeyStone, amp-medoid trên VLABench)",
+   "question": "Tám arm tiền cứu (M1, W1, P3) đều nằm trong khoảng R_rel đã khớp và cùng họ medoid/nhiệt độ (nhận xét reviewer 14/12). Hai selector khác cơ chế đã chạy: KeyStone (V2, thăm dò, workstation) và amp-medoid (H1, cluster). Chênh lệch success so với medoid có khớp slope × ΔR_rel không?",
+   "registered_at": "2026-12-14, SAU một lần tính thử cùng đại lượng trong scratchpad (KeyStone R_rel ≈ 0,787–0,792): không mù; mọi success đã biết từ trước.",
+   "script": "analysis/keystone_risk.py",
+   "output": "results/vlabench/cluster/keystone_risk.json",
+   "design": "R_rel của KeyStone tại 2.250 quyết định probe D3 (9 task), cách dựng như medoid_risk.py. KeyStone chọn trong không gian delta chuẩn hoá của policy (không lưu trong probe): dựng lại bằng W = 2/(q99 − q01) của norm stats checkpoint (quantile, OpenPI); euler 'unwrap' (về trong ±π so với mẫu 0) và 'raw' (giữ góc tuyệt đối đã wrap) làm hai cận. Dự đoán chênh = −43,4 × ΔR_rel (probe); amp-medoid: −47 × ΔR_rel bank (Bảng 12). So với chênh quan sát (9 task, ghép cặp): KeyStone v5090 keystone_h8 − medoid_h8; amp-medoid vclu.",
+   "criterion": "mô tả (không có tiêu chí đạt/trượt): báo cáo dự đoán, chênh quan sát và CI; nếu dự đoán nằm ngoài CI thì selector đó lệch khỏi quy luật."
+  },
+  {
+   "id": "S10",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc (14/12): random_h so với DUAC/AAC, khoảng tin cậy ghép cặp",
+   "question": "Paper viết random_h 'performs the same' như DUAC mà không có kiểm định tương đương (nhận xét reviewer 14/12). CI ghép cặp của random_h − DUAC giới hạn lợi thế của tín hiệu DUAC so với chính phân phối h của nó ở mức nào?",
+   "registered_at": "2026-12-14, sau một lần tính thử (không mù); không có biên tương đương ghi trước nên chỉ báo cáo CI.",
+   "comparisons": [
+    {
+     "a": "v5090:random_h",
+     "b": "v5090:duac",
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "v5090:random_h",
+     "b": "v5090:aac",
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "lib:random_h",
+     "b": "lib:duac",
+     "filter": {
+      "suites": [
+       "libero_10_object",
+       "libero_10_env"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "lib:random_h",
+     "b": "lib:aac",
+     "filter": {
+      "suites": [
+       "libero_10_object",
+       "libero_10_env"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc (15/12): độ dốc giữa các điểm vận hành và tương phản KeyStone–medoid_5 ở rủi ro ngang nhau (VLABench, π0.5, 9 task)",
+   "question": "(a) Độ nhạy của success theo R có giảm có ý nghĩa thống kê từ khoảng đã hiệu chỉnh tới các selector theo hạng ở rủi ro cao không? (b) Hai cấu hình có R ngang nhau có cùng success không (một bộ dự đoán chỉ dựa trên R có đủ không)?",
+   "registered_at": "2026-12-15, SAU M3-A và sau khi reviewer đề xuất (độ dốc giữa các điểm; KeyStone so với medoid_5 dùng R từ hai probe khác nhau). Không mù: mọi success đã biết; một lần tính thử trong scratchpad trước khi viết script.",
+   "script": "analysis/matched_risk.py",
+   "output": "results/vlabench/cluster/matched_risk.json",
+   "design": "R_rel của mọi arm tại CÙNG probe K1 (2 250 quyết định, 9 task): medoid, sample0 (mẫu 0 của pool), rank17, rank18, KeyStone, medoid_5 (medoid của 5 mẫu đầu trong pool 20; cùng phân phối với arm medoidn5_h8). Success: 2 210 cặp chung của sáu arm. Bootstrap R theo episode probe, success theo cặp phân tầng track × task; hai nguồn độc lập, ghép từng lượt (4 000). (a) độ dốc dS/dR giữa các điểm liên tiếp medoid → sample0 → rank17 → rank18 và hiệu (cuối − đầu). (b) ΔR, ΔS của KeyStone − medoid_5; nếu ΔR ≤ 0 và ΔS < 0 thì mọi hàm không tăng của R sai ít nhất |ΔS|/2 ở một trong hai arm.",
+   "criterion": "mô tả. (a) 'dẹt dần phát hiện được' nếu CI của hiệu độ dốc (cuối − đầu) không chứa 0; vẫn là so sánh giữa hai cơ chế (đồng thuận/ngẫu nhiên so với selector theo hạng), không phải độ lồi. (b) báo ΔR, ΔS và CI; không claim định lý.",
+   "result": "(a) Độ dốc (điểm / đơn vị R): medoid → sample0 −43,4 [−52,9; −34,6] (ΔR 0,255); sample0 → rank17 −25,0 [−32,7; −17,8] (ΔR 0,301); rank17 → rank18 −18,4 [−27,2; −9,6] (ΔR 0,229). Hiệu cuối − đầu +25,1 [+12,8; +37,6]: dẹt dần phát hiện được giữa khoảng hiệu chỉnh và vùng rủi ro cao; hai đoạn sau không phân biệt được. Không đủ để claim lồi toàn cục (cơ chế đổi giữa các đoạn; M3-B kiểm tra điều này). (b) Cùng probe: R_rel KeyStone 0,8012, medoid_5 0,8058, ΔR −0,0046 [−0,0120; +0,0024]; success 30,45 so với 33,44 %, ΔS −2,99 [−5,20; −0,77]. Ước lượng điểm: KeyStone rủi ro không cao hơn mà success thấp hơn 3 điểm → mọi bộ dự đoán không tăng theo R sai ≥ 1,5 điểm ở một trong hai arm. Trong cả CI của ΔR, phần R giải thích được tối đa ≈ 0,1 điểm (43 × 0,0024). Lưu ý: các giá trị 0,8012 (KeyStone, probe K1) và 0,8012 (medoid_5, D3) trước đây đến từ hai probe khác nhau; so sánh đúng là trên cùng probe như ở đây."
+  },
+  {
+   "id": "S12",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc (18/12): bỏ hẳn từng họ selector khi khớp quy luật rủi ro–success (VLABench, π0.5, 9 task)",
+   "question": "Leave-one-arm-out (S1) chỉ bỏ một trong bảy arm có liên hệ chặt; reviewer ngoài (18/12) hỏi quy luật chỉ nội suy trong một họ selector hay dự đoán được khi đổi cơ chế chọn. Khớp lại Eq. 4 khi bỏ cả một họ, rồi dự đoán họ đó (và các arm tiền cứu M1, W1) thì sai bao nhiêu?",
+   "registered_at": "2026-12-18, SAU khi script đã chạy: không mù; mọi success và R_rel đã biết.",
+   "script": "analysis/law_family_holdout.py",
+   "output": "results/vlabench/cluster/law_family_holdout.json",
+   "design": "Điểm khớp: bảy arm của law_robustness.json (points_9tasks, đơn vị hồi quy là arm). Hai cách chia họ: theo cơ chế (một mẫu {sample0, cold50} | loại ngoại lai {rejrand} | pose medoid {medoid_5, medoid_10, medoid_20, cold50medoid}) và theo nhiệt độ nhiễu (warm {sample0, rejrand, medoid_5, medoid_10, medoid_20} | làm lạnh {cold50, cold50medoid}). Với mỗi họ: khớp đường thẳng trên các arm còn lại, dự đoán arm của họ bị bỏ; họ làm lạnh còn dự đoán thêm ba arm M1 (cold25medoid, cold75medoid, cold75; R_rel đã sửa và success quan sát như Bảng 2 của paper). Thêm: khớp đủ bảy arm, dự đoán sáu arm tiền cứu.",
+   "criterion": "mô tả (không có tiêu chí đạt/trượt): báo slope, sai số quan sát − dự đoán, MAE và sai số lớn nhất. Bỏ họ warm chỉ còn hai điểm nên không mang thông tin; không báo cáo trong paper.",
+   "result": "Bỏ họ pose medoid (khớp chỉ trên sample0, rejrand, cold50): slope −44,9; sai số −1,54, −1,28, −1,73, +1,29 (lớn nhất 1,73). Bỏ họ một mẫu: slope −45,1; +0,71, +0,66. Bỏ rejrand: slope −43,9; +0,43. Khớp chỉ trên warm, dự đoán họ làm lạnh: slope −38,4; cold50 +1,31, cold50medoid +3,01, cold25medoid +1,18, cold75medoid +2,40, cold75 −0,79 (MAE 1,74, lớn nhất 3,01): mọi medoid làm lạnh nằm TRÊN đường warm (+1,2 đến +3,0), khớp với phần dư +1,9 của cold50medoid, tức nhiệt độ nhiễu có hiệu ứng nhỏ ngoài R_rel. Bỏ họ warm (còn hai điểm): slope −65,0, sai số tới 4,76 (không thông tin). Khớp đủ bảy arm, dự đoán sáu arm tiền cứu: MAE 0,71, lớn nhất 1,31."
+  },
+  {
+   "id": "S13",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc (18/12): điều kiện đủ co đường đi của Mệnh đề 3 trên bank 20 mẫu",
+   "question": "Reviewer ngoài (18/12) chỉ ra medoid không nhất thiết co đường đi (ví dụ 1 chiều 0, 1, 1,1) và đề xuất điều kiện đủ từ (ii) và (iii): với khe huỷ C = trung bình L(x_j) − L(x̄), mọi quỹ đạo x_m ngắn hơn mẫu trung bình nếu C > 2√h‖x_m − x̄‖_F. Điều kiện này thoả ở bao nhiêu quyết định, và medoid thực tế co ở bao nhiêu?",
+   "registered_at": "2026-12-18, SAU khi script đã chạy: không mù (mô tả, không có dự đoán).",
+   "script": "analysis/shrinkage_condition.py",
+   "output": "results/shrinkage_condition.json",
+   "design": "Cùng bank, không gian metric và tiền tố như S6 (analysis/shrinkage_check.py, import, không sửa): VLABench π0.5 medoid_h8 (9 task, h = 8), LIBERO-10 sample0_h8 (h = 8), RoboCasa365 medoid_h25 và medoid_h50. Mỗi quyết định: C, vế phải 2√h‖x_m − x̄‖_F cho medoid theo bình phương khoảng cách và medoid theo khoảng cách d của paper (Eq. 1); báo tỉ lệ thoả điều kiện, tỉ lệ medoid có L nhỏ hơn trung bình L của 20 mẫu, và trung vị C / vế phải.",
+   "criterion": "mô tả.",
+   "result": "Điều kiện đủ thoả ở 0% quyết định ở cả bốn nhóm, với cả hai medoid (VLABench 44.514, LIBERO-10 17.184, RoboCasa h = 25 16.978, h = 50 16.413 quyết định); trung vị C / vế phải chỉ 0,009–0,056, nên (iii) là cận ổn định lỏng, không phải chứng nhận. Medoid theo d thực tế ngắn hơn mẫu trung bình ở 63,7% (VLABench), 54,5% (LIBERO-10), 86,4% (RoboCasa h = 25) và 82,5% (h = 50) quyết định (medoid bình phương: 66,6; 56,5; 81,8; 80,0%), cùng thứ tự với độ co của S6: co đường đi của medoid là phát hiện thực nghiệm, không phải định lý."
+  },
+  {
+   "id": "S14",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc (18/12): chỉ số định hướng ρ và độ co đường đi của medoid trên bank 20 mẫu",
+   "question": "Mệnh đề 3 mới (spread đẳng hướng) dự đoán medoid co đường đi khi độ trôi của quỹ đạo trung bình nhỏ so với spread. Chỉ số định hướng ρ = Σ_t‖μ_t − o‖ / ((1/N) Σ_i Σ_t‖p_t(a_i) − o‖) ∈ [0, 1] có thấp hơn ở RoboCasa365 (chunk delta dài, quạt rộng) so với VLABench và LIBERO-10, và trong mỗi nhóm, quyết định có ρ thấp có bị co nhiều hơn không?",
+   "registered_at": "2026-12-18, TRƯỚC khi chạy script; dữ liệu bank đã có (đã dùng cho S6, S13). Không commit được tại thời điểm đăng ký (người dùng chưa cho phép commit), nên thứ tự ưu tiên dựa trên văn bản registry này, như D2/D3 trong tab:audit.",
+   "script": "analysis/directionality_index.py",
+   "output": "results/directionality_index.json",
+   "design": "Cùng bank, nhóm, metric và tiền tố như S13 (analysis/shrinkage_condition.py, sao chép dict nhóm, không sửa script đã đăng ký): VLABench π0.5 medoid_h8 (9 task, h = 8), LIBERO-10 sample0_h8 (h = 8), RoboCasa365 medoid_h25 và medoid_h50. Mỗi quyết định: ρ với μ_t là trung bình mẫu, gốc o = 0 cho benchmark delta và o = μ_1 cho VLABench (đích tuyệt đối, không lưu điểm đầu); medoid theo d của paper (Eq. 1, tổng _pose_distance nhỏ nhất); tỉ số path = L(x_m) / trung bình L của 20 mẫu. Mỗi nhóm báo: số quyết định, trung vị ρ, tỉ lệ quyết định có tỉ số path < 1, Spearman(ρ, tỉ số path) và CI 95% bootstrap theo file bank (1.000 lần, seed 0).",
+   "criterion": "P1: trung vị ρ thấp hơn ở cả hai nhóm RoboCasa365 so với VLABench và LIBERO-10. P2: trong mọi nhóm, Spearman(ρ, L(x_m)/L̄) > 0 (cận dưới CI 95% > 0). Báo cáo bất kể kết quả.",
+   "result": "P2 đứng vững ở cả bốn nhóm: Spearman(ρ, tỉ số path) = 0,467 [0,453; 0,480] (VLABench), 0,182 [0,159; 0,205] (LIBERO-10), 0,687 [0,666; 0,704] (RoboCasa h = 25), 0,663 [0,648; 0,678] (h = 50): quyết định càng ít định hướng thì medoid càng co. P1 KHÔNG đứng vững: trung vị ρ là 0,874 (VLABench), 0,999 (LIBERO-10), 0,851 (RoboCasa h = 25), 0,884 (h = 50); RoboCasa h = 50 không thấp hơn VLABench, nên trung vị ρ không giải thích thứ tự co giữa các benchmark (gốc khác nhau, điểm đầu cho delta và bước 1 cho VLABench, cũng hạn chế so sánh chéo). Số quyết định và tỉ lệ co khớp S13 (44.514 / 17.184 / 16.978 / 16.413; 63,7 / 54,5 / 86,4 / 82,5%). Lần chạy đầu bị dừng do OOM của tiến trình khác (3/4 nhóm, kết quả trùng khớp); chạy lại trong unit systemd riêng, 13 phút, RAM đỉnh 127 MB."
+  },
+  {
+   "id": "S15",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc (19/12): KeyStone so với medoid 5 mẫu theo từng task, cùng probe K1",
+   "question": "KeyStone và medoid_5 có R_rel trung bình gần bằng nhau nhưng KeyStone thành công ít hơn khoảng 3 điểm. Đánh giá trước khi nộp (19/12) hỏi: hiệu rủi ro ghép cặp là bao nhiêu, và trung bình bằng nhau có che chênh lệch theo task không?",
+   "registered_at": "2026-12-21, SAU khi script đã chạy và kết quả đã commit (19/12, commit 2997fe42): không mù; mọi success và R_rel đã biết từ trước.",
+   "script": "analysis/equal_risk_tasks.py",
+   "output": "results/vlabench/cluster/equal_risk_tasks.json",
+   "design": "Bốn selector (medoid_20, medoid_5, KeyStone, NMedoid) chấm trên cùng probe K1: 20 mẫu ứng viên, 20 mẫu tham chiếu riêng. R_rel trung bình trong episode rồi giữa các episode (9 task: 450 episode, 2.250 quyết định); CI 95% bootstrap theo episode. Success từ rollout ghép cặp. Dự đoán: slope Eq. 4 (−43,36) nhân ΔR_rel.",
+   "criterion": "mô tả.",
+   "result": "9 task: R_rel 0,801 (KeyStone) và 0,806 (medoid_5), hiệu −0,005 [−0,011; +0,003]; success −3,0 [−5,3; −0,9] điểm, trong khi slope dự đoán +0,2. Hiệu rủi ro theo task từ −0,025 đến +0,024: không task nào có CI trên 0, hai task có CI dưới 0 (select_book, select_mahjong); tương quan với hiệu success theo task r = −0,10. Theo quyết định, hiệu rủi ro có phân vị 10–90 từ −0,15 đến +0,14, KeyStone rủi ro hơn ở 41% quyết định. NMedoid − medoid_5: ΔR_rel −0,004 [−0,013; +0,006], success −2,4 [−4,5; −0,2]."
+  },
+  {
+   "id": "S16",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc (19/12): hai panel rollout phân nhánh (Q1, Q1b) trên cùng một tập trạng thái",
+   "question": "Slope trong trạng thái dùng 519 trạng thái của 9 task, headroom dùng 579 trạng thái của 10 task. Đánh giá trước khi nộp (19/12) hỏi hai kết quả có giữ nguyên trên cùng một tập không?",
+   "registered_at": "2026-12-21, SAU khi script đã chạy và kết quả đã commit (19/12, commit 2997fe42): không mù; mọi success và R_rel đã biết từ trước.",
+   "script": "analysis/branch_subsets.py",
+   "output": "results/branch_subsets.json",
+   "design": "Tính lại cả hai đại lượng trên cả hai tập bằng estimator đã khoá của analysis/q_branch.py: headroom H = oracle cross-fit − pose medoid; G = medoid − ứng viên ngẫu nhiên; H theo hai nửa độ phân tán; slope mỗi quyết định chia hệ số phóng đại 1,165. Bootstrap theo trạng thái.",
+   "criterion": "mô tả.",
+   "result": "9 task (519): H 4,3 [2,2; 6,5], G 1,3 [−0,3; 2,9], chênh H giữa hai nửa phân tán 4,7 [0,4; 9,0], slope −3,3 [−4,8; −1,8]. 10 task (579): H 4,0 [2,0; 6,2], G 1,3 [−0,2; 2,9], chênh 4,4 [0,2; 8,6], slope −3,5 [−5,0; −2,1]. Kết luận không phụ thuộc tập trạng thái."
+  },
+  {
+   "id": "S17",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc (19/12): baseline dự đoán và độ bất định sai số cho sáu arm tiền cứu (VLABench, π0.5, 9 task)",
+   "question": "Đánh giá trước khi nộp (19/12) hỏi: rủi ro có thêm giá trị dự đoán so với các baseline đơn giản không, và sai số dự đoán của sáu arm tiền cứu bất định đến đâu?",
+   "registered_at": "2026-12-21, SAU khi script đã chạy và kết quả đã commit (19/12, commit e9f5f7b1): không mù; mọi success và R_rel đã biết từ trước. Từ 19/12 đến 21/12 script và file kết quả mang nhãn S13, trùng mã với mục S13 của registry (18/12); chỉ đổi nhãn, không đổi số.",
+   "script": "analysis/prediction_baselines.py",
+   "output": "results/vlabench/cluster/prediction_baselines.json",
+   "design": "Mọi bộ dự đoán chỉ dựng từ bảy arm đã khớp: Eq. 4 (bảy arm), đường qua hai điểm, đường qua ba điểm, mức phẳng của medoid_20, và bảng tra không dùng rủi ro (nội suy theo thang nhiễu trong từng họ). R_rel đã sửa. Bootstrap ghép cặp theo episode, phân tầng (track, task), B = 2.000, rủi ro được rút lại; hai chế độ: khoá hệ số, hoặc khớp lại ở mỗi lần lặp.",
+   "criterion": "mô tả: báo MAE, sai số lớn nhất, tỉ lệ lần lặp có cả sáu sai số trong ±3 điểm, và hiệu MAE so với Eq. 4.",
+   "result": "MAE: Eq. 4 0,74 [0,51; 1,57]; hai điểm 1,23; ba điểm 1,28; phẳng 2,73; không dùng rủi ro 1,59. Hiệu MAE của Eq. 4: so với phẳng −1,99 [−2,34; −1,26], so với không dùng rủi ro −0,84 [−1,38; −0,14]; so với hai điểm −0,49 [−1,36; +0,22] và ba điểm −0,53 [−1,27; +0,24], CI chứa 0. Cả sáu sai số trong ±3 điểm ở 90% lần lặp khi khoá hệ số, 92% khi khớp lại."
+  },
+  {
+   "id": "S18",
+   "status": "done",
+   "post_hoc": true,
+   "title": "Post hoc (19/12): kiểm tra tiền cứu phụ thuộc task đến đâu (VLABench, π0.5)",
+   "question": "Đánh giá trước khi nộp (19/12) hỏi: kết quả tiền cứu có dựa vào một task duy nhất, vào việc loại select_toy, hay vào cách lấy trung bình theo episode không?",
+   "registered_at": "2026-12-21, SAU khi script đã chạy và kết quả đã commit (19/12, commit 2997fe42): không mù; mọi success và R_rel đã biết từ trước. Từ 19/12 đến 21/12 script và file kết quả mang nhãn S14, trùng mã với mục S14 của registry (18/12); chỉ đổi nhãn, không đổi số.",
+   "script": "analysis/task_holdout.py",
+   "output": "results/vlabench/cluster/task_holdout.json",
+   "design": "Tính lại R_rel theo episode của probe bằng estimator đã khoá (lệch giá trị đã công bố ≤ 0,00005), khớp lại đường thẳng trên bảy arm rồi chấm sáu arm tiền cứu: 9 task theo episode, 9 task theo task, đủ 10 task, bỏ lần lượt từng task trong 9 task, và select_toy riêng theo đường của 9 task.",
+   "criterion": "mô tả: báo slope, MAE và sai số lớn nhất.",
+   "result": "Theo task: slope −42,8, MAE 0,75, lớn nhất 1,32 (theo episode: −43,4; 0,74; 1,27). Bỏ từng task: slope −45,5 đến −39,9, MAE 0,71–0,97, lớn nhất 1,77. Đủ 10 task: slope −47,3, MAE 1,04, lớn nhất 1,77. select_toy riêng, theo đường của 9 task: MAE 7,16, lớn nhất 14,39: đường này KHÔNG dự đoán được select_toy."
+  },
+  {
+   "id": "K1",
+   "status": "done",
+   "title": "KeyStone đăng ký trên cluster: keystone_h8 (π0.5, full) có nằm trên quy luật rủi ro–success không?",
+   "question": "S9 (post hoc, không mù): KeyStone của lần chạy thăm dò V2 (workstation) thấp hơn medoid 5,5 điểm [−7,6; −3,3] trên 9 task, trong khi quy luật dự đoán chỉ −2,4 đến −2,6 từ R_rel dựng lại offline (0,787–0,792; không gian chuẩn hoá phải dựng lại từ norm stats). Đo lại trên cluster, với rủi ro tính trực tiếp từ không gian chuẩn hoá thật của policy tại cùng các trạng thái probe: KeyStone đi theo quy luật hay nằm dưới nó (selector ngoài họ medoid mất success mà R_rel không thấy)?",
+   "jobs": [
+    "aacduac-k1-probe",
+    "aacduac-k1-keystone"
+   ],
+   "arms": [
+    "vclu:keystone_h8"
+   ],
+   "expected_arms": {
+    "vclu:keystone_h8": "vlabench"
+   },
+   "registered_at": "2026-12-14 23:38, trước khi probe K1 chạy và trước mọi episode closed-loop của vclu:keystone_h8. KHÔNG mù: kết quả thăm dò V2 (v5090:keystone_h8 − medoid_h8 = −5,5) và S9 (dự đoán −2,4 đến −2,6) đã biết; đây là lần lặp lại có đăng ký, với quy tắc dự đoán cố định trước khi có probe.",
+   "code": {
+    "selector": "flowbased_aac/flowbased_aac/ccs.py (select_keystone, không đổi)",
+    "selector_sha1": "331c19d7996f8902726592fe930a0a9aa06620b0",
+    "evaluator": "flowbased_aac/flowbased_aac/vlabench/eval_vlabench.py (--select keystone; bank lưu thêm aac_normalized_samples)",
+    "evaluator_sha1": "e7441ca23cb9af3df9cf278922be011540908952",
+    "runner": "tools/run_vlabench_full.sh (keystone_h*)",
+    "runner_sha1": "84f23e53b85d5c19edcaf8fae108f1e689d77a9c",
+    "probe_render": "tools/cluster/d3_render.py",
+    "probe_render_sha1": "3b3265a85a74216da7815cf9aadead51fc7e576a",
+    "probe_query": "tools/cluster/kprobe_query.py",
+    "probe_query_sha1": "aa2b7463d85abb1ef5d05c279931e0a53a8a0970",
+    "probe_job": "tools/cluster/run_kprobe.sbatch",
+    "probe_job_sha1": "72b9edf5ed4d880e861fc6767f0732a6d4a16d24",
+    "analysis": "analysis/keystone_probe.py",
+    "analysis_sha1": "dbf725dee8c2e4c3ec306b2a22a0b1c9ae1529db"
+   },
+   "law": {
+    "intercept": 69.24,
+    "slope": -43.36,
+    "fitted_on": "7 arm, 9 task, rủi ro đã sửa (law_robustness.json fit_9tasks), giống W1; r = −0,974",
+    "risk_definition": "khoảng cách của paper (h = 8, λ = 0,05 m/rad); R_rel = rủi ro held-out / rủi ro trung bình của một mẫu warm"
+   },
+   "validity": {
+    "d3_medoid_R": 0.7317,
+    "tol": 0.015,
+    "rule": "R_rel(medoid) trên 9 task của probe K1 cách giá trị D3 (0,7317) ≤ 0,015; không đạt: probe không có thông tin, không tính dự đoán, kết quả chỉ mô tả."
+   },
+   "design": "Bước 1 (probe, GPU ~1–2 giờ): tại đúng ~2 500 trạng thái C0 của probe D3/M1/P1, π0.5 sinh pool 20 mẫu (seed 0; lưu cả hành động tuyệt đối lẫn normalized_action[..., :7], không gian KeyStone chọn) và 20 mẫu tham chiếu held-out (seed 1). analysis/keystone_probe.py chọn medoid (h = 8, khoảng cách của paper) và KeyStone (L2 phẳng, toàn chunk 10 bước, không gian chuẩn hoá) trong pool, đo R_rel của cả hai bằng khoảng cách của paper trên tham chiếu, ΔR = R_rel(keystone) − R_rel(medoid) (9 task, bootstrap theo episode). Bước 2 (closed-loop, chạy song song với probe vì quy tắc dự đoán đã cố định): keystone_h8 trên server aac (N = 20), 5 track × 10 task, cùng seed với các arm đã có (2 460 episode), ghép cặp với vclu:medoid_h8.",
+   "predictions": {
+    "written_at": "2026-12-14 23:38: quy tắc; số dự đoán ghi vào đây sau probe K1, trước khi đồng bộ bất kỳ episode nào của vclu:keystone_h8; số ghi 2026-12-15 09:54, sau probe K1 (job 439609), TRƯỚC khi đồng bộ bất kỳ episode nào của vclu:keystone_h8 (arm đã chạy xong trên cluster, chưa ai xem)",
+    "rule": "hiệu dự đoán (keystone_h8 − medoid_h8, 9 task) = −43,36 × ΔR (probe K1)",
+    "s9_expectation": {
+     "delta_R_unwrap": 0.055,
+     "delta_R_raw": 0.0599,
+     "pred_diff": [
+      -2.38,
+      -2.6
+     ],
+     "note": "S9 dựng lại không gian chuẩn hoá offline; probe K1 đo trực tiếp"
+    },
+    "medoid_h8_other9_success": 36.38,
+    "probe_k1": {
+     "decisions": 2500,
+     "episodes_nine": 450,
+     "validity": {
+      "medoid_R": 0.7363,
+      "d3": 0.7317,
+      "verdict": "hợp lệ"
+     },
+     "R_rel_other9": {
+      "medoid": 0.7363,
+      "keystone": 0.8012,
+      "rank17": 1.292,
+      "sample0": 0.9915
+     },
+     "delta_R_keystone_other9": [
+      0.0649,
+      0.059,
+      0.0706
+     ],
+     "R_rel_select_toy": {
+      "medoid": 0.7198,
+      "keystone": 0.7843
+     }
+    },
+    "pred_diff_other9": -2.81,
+    "pred_success_other9": 33.57
+   },
+   "criterion": "Trên 9 task không phải select_toy, 2 210 cặp với vclu:medoid_h8 (36,38 %), bootstrap ghép cặp phân tầng của build_readme. Chính: ĐI THEO quy luật (FOLLOWS) nếu dự đoán nằm trong CI 95% của hiệu quan sát; DƯỚI quy luật (BELOW) nếu cận trên CI < dự đoán; TRÊN (ABOVE) nếu cận dưới CI > dự đoán. Phụ: |hiệu − dự đoán| ≤ 3,0 điểm (dải của M1/W1/P3). Chỉ tính khi probe hợp lệ (validity). select_toy: chỉ mô tả. Không đổi hệ số, định nghĩa rủi ro hay dải sau khi có dữ liệu.",
+   "comparisons": [
+    {
+     "a": "vclu:keystone_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     },
+     "note": "K1: phán quyết FOLLOWS/BELOW/ABOVE do analysis/keystone_probe.py tính từ dự đoán của probe; dải range [dự đoán ± 3] ghi sau probe"
+    },
+    {
+     "a": "vclu:keystone_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": -5.81,
+      "hi": 0.19
+     },
+     "note": "K1 phụ: dải dự đoán ± 3 (ghi sau probe, trước dữ liệu arm)"
+    },
+    {
+     "a": "vclu:keystone_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    }
+   ],
+   "job_ids": {
+    "aacduac-fetch": "439607 (checkpoint + asset tải lại: scratch bị dọn 09/12)",
+    "aacduac-build": "439608 (môi trường node dựng lại)",
+    "aacduac-k1-probe": "439609",
+    "aacduac-k1-keystone": "439610"
+   },
+   "submitted": "code đẩy lên cluster từ worktree sạch ở cb1bbe6 (PROVENANCE dirty = false), 2026-12-15 00:4x; bank C0 tải lên lại từ data/cluster (sha1 khớp)",
+   "result": "QUY LUẬT KHÔNG ÁP DỤNG CHO KEYSTONE: DƯỚI quy luật (BELOW). Probe hợp lệ (R_rel medoid 0,7363 so với D3 0,7317). ΔR = 0,065 [0,059; 0,071] → dự đoán −2,81. Quan sát (9 task, 2 210 cặp với vclu:medoid_h8): keystone_h8 30,45 % so với 36,38 %, hiệu −5,93 [−7,92; −3,85], p ≈ 1e−7; cận trên CI −3,85 < −2,81 → BELOW. Phụ: |−5,93 − (−2,81)| = 3,1 > 3 → ngoài dải ±3 (sát biên). Lặp lại kết quả thăm dò V2 (−5,5 [−7,6; −3,3]) trên phần cứng khác, với rủi ro đo trực tiếp thay vì dựng lại: KeyStone mất khoảng 3 điểm mà R_rel không giải thích được. select_toy (mô tả): −19,2 [−26,0; −12,0]. Episode lỗi (tính là thất bại): keystone 31, medoid 18 trên 2 460."
+  },
+  {
+   "id": "M2",
+   "status": "done",
+   "title": "Ngoại suy quy luật ra ngoài khoảng R_rel đã khớp: rank17_h8 (mẫu hạng 17/20 theo đồng thuận, π0.5, full)",
+   "question": "Mọi arm đã kiểm tiền cứu (M1, W1, P3) có R_rel trong 0,69–0,90, bên trong hoặc sát khoảng đã khớp (0,72–1,02). Quan hệ tuyến tính có còn đúng khi rủi ro vượt xa khoảng đó (R_rel 1,31), hay success phẳng lại (log-tuyến tính / có sàn) hoặc giảm nhanh hơn?",
+   "jobs": [
+    "aacduac-m2-rank17"
+   ],
+   "arms": [
+    "vclu:rank17_h8"
+   ],
+   "expected_arms": {
+    "vclu:rank17_h8": "vlabench"
+   },
+   "registered_at": "2026-12-14 23:38, trước mọi episode closed-loop của vclu:rank17_h8. Hạng 17 chọn sau khi xem R_rel theo hạng ở probe D3 (analysis/rank_risk.py); không có success nào của một hạng ≠ 0 đã biết.",
+   "code": {
+    "selector": "flowbased_aac/flowbased_aac/rank_select.py (consensus_order, select_rank)",
+    "selector_sha1": "ae48f8b3af1db32bd4fd20e3a7762b55a82ab00e",
+    "evaluator": "flowbased_aac/flowbased_aac/vlabench/eval_vlabench.py (--select rank --select-rank 17)",
+    "evaluator_sha1": "e7441ca23cb9af3df9cf278922be011540908952",
+    "runner": "tools/run_vlabench_full.sh (rank*_h*)",
+    "runner_sha1": "84f23e53b85d5c19edcaf8fae108f1e689d77a9c",
+    "risk_source": "analysis/rank_risk.py -> results/vlabench/cluster/rank_risk.json",
+    "risk_source_sha1": "1fd484b51e2c0543c9b6a366059eab08311d72d4",
+    "analysis": "analysis/keystone_probe.py",
+    "analysis_sha1": "dbf725dee8c2e4c3ec306b2a22a0b1c9ae1529db"
+   },
+   "law": {
+    "intercept": 69.24,
+    "slope": -43.36,
+    "fitted_on": "7 arm, 9 task, rủi ro đã sửa (law_robustness.json fit_9tasks), giống W1; r = −0,974",
+    "risk_definition": "khoảng cách của paper (h = 8, λ = 0,05 m/rad); R_rel = rủi ro held-out / rủi ro trung bình của một mẫu warm",
+    "loglinear": {
+     "a": 4.6329,
+     "b": -1.3729,
+     "form": "ln S = a + b R, khớp trên cùng 7 arm (rank_risk.json)"
+    }
+   },
+   "design": "Server aac (N = 20, noise chuẩn). Mỗi quyết định xếp 20 mẫu theo tổng khoảng cách tới 19 mẫu kia (khoảng cách của paper, h = 8, λ = 0,05; hạng 0 = medoid, sắp ổn định) và chạy mẫu hạng 17 (thứ ba kém trung tâm nhất), h = 8; 5 track × 10 task, cùng seed (2 460 episode), ghép cặp với vclu:medoid_h8 và vclu:sample0_h8. Vì sao hạng 17: R_rel 1,306 [1,293; 1,320] nằm xa ngoài khoảng đã khớp (cao nhất sample0 1,017) nhưng dự đoán tuyến tính vẫn dương (12,6 %) và cách dự đoán log-tuyến tính (17,1 %) 4,5 điểm ≈ 6 sai số chuẩn nhị thức (≈ 0,7 với 2 210 episode); hạng 18 (R 1,53) dự đoán tuyến tính 2,8 % (sát sàn 0), hạng 19 âm.",
+   "predictions": {
+    "written_at": "2026-12-14 23:38, trước khi nộp arm",
+    "R_rel_other9": {
+     "rank17_h8": 1.3059,
+     "ci": [
+      1.2926,
+      1.3196
+     ]
+    },
+    "R_rel_select_toy": {
+     "rank17_h8": 1.3302
+    },
+    "success_other9_pred": {
+     "linear": 12.62,
+     "loglinear": 17.12
+    },
+    "medoid_h8_other9_success": 36.38,
+    "sample0_h8_other9_success": 25.29,
+    "null": "quan hệ tuyến tính kéo dài: success = 12,62 ± 3"
+   },
+   "criterion": "Trên 9 task không phải select_toy (2 210 episode): TUYẾN TÍNH (LINEAR) nếu |success − 12,62| ≤ 3,0 điểm; PHẲNG LẠI (FLATTENS) nếu success > 15,62 (gồm dự đoán log-tuyến tính 17,12); DỐC HƠN (STEEPER) nếu < 9,62. Thực hiện bằng range trên hiệu ghép cặp với vclu:medoid_h8 (36,38 % trên cùng 2 210 cặp): [12,62 − 36,38 − 3; 12,62 − 36,38 + 3] = [−26,76; −20,76]. Hiệu với sample0_h8 và select_toy: chỉ mô tả. R_rel của hạng 17 ở probe K1 chỉ báo cáo, không dùng.",
+   "comparisons": [
+    {
+     "a": "vclu:rank17_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": -26.76,
+      "hi": -20.76
+     }
+    },
+    {
+     "a": "vclu:rank17_h8",
+     "b": "vclu:sample0_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "vclu:rank17_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    }
+   ],
+   "job_ids": {
+    "aacduac-m2-rank17": "439611 (chờ cùng fetch 439607 + build 439608)"
+   },
+   "submitted": "code đẩy lên cluster từ worktree sạch ở cb1bbe6 (PROVENANCE dirty = false), 2026-12-15 00:4x; bank C0 tải lên lại từ data/cluster (sha1 khớp)",
+   "result": "PHẲNG LẠI (FLATTENS): quan hệ tuyến tính không ngoại suy được. rank17_h8 trên 9 task: 17,78 % (2 210 episode) so với dự đoán tuyến tính 12,62 (ngoài dải 9,62–15,62; sai +5,2) và dự đoán log-tuyến tính đã đăng ký 17,12 (sai +0,7). Hiệu với medoid_h8 −18,6 [−20,7; −16,5] (range đăng ký −26,76…−20,76 → TRƯỢT ở phía trên); với sample0_h8 −7,5 [−9,7; −5,3]. R_rel hạng 17 ở probe K1: 1,292 (D3: 1,306). select_toy (mô tả): −34,0 [−39,6; −28,0]. Episode lỗi (tính là thất bại): 68 trên 2 460 (medoid 18). Kết luận: trong khoảng đã khớp tuyến tính và log-tuyến tính không phân biệt được; ngoài khoảng, success giảm chậm dần như dạng log-tuyến tính (hoặc có sàn)."
+  },
+  {
+   "id": "K3",
+   "status": "done",
+   "title": "Tách metric khỏi clustering của KeyStone: nmedoid_h8 (medoid toàn cục trong không gian chuẩn hoá, không clustering; π0.5, full)",
+   "question": "K1: KeyStone thấp hơn quy luật 3,1 điểm. Phân tách offline trên probe K1 (14/12, post hoc): toàn bộ ΔR của KeyStone đến từ metric (medoid toàn cục trong không gian chuẩn hoá: ΔR 0,066; KeyStone 0,065), clustering không đổi R nhưng vẫn khác pick ở 34 % quyết định. Phần dư closed-loop do metric (bỏ clustering vẫn thấp như KeyStone) hay do clustering (bỏ clustering thì về đúng quy luật)?",
+   "jobs": [
+    "aacduac-k3-nmedoid"
+   ],
+   "arms": [
+    "vclu:nmedoid_h8"
+   ],
+   "expected_arms": {
+    "vclu:nmedoid_h8": "vlabench"
+   },
+   "registered_at": "2026-12-15 10:30, trước mọi episode closed-loop của vclu:nmedoid_h8. KHÔNG mù với K1 (KeyStone 30,45 %, phần dư −3,1) và với phân tách offline ΔR trên probe K1.",
+   "code": {
+    "selector": "flowbased_aac/flowbased_aac/rank_select.py (select_nmedoid, select_rank)",
+    "selector_sha1": "cc42f507c60275e66fc44d627193523142e72316",
+    "evaluator": "flowbased_aac/flowbased_aac/vlabench/eval_vlabench.py (--select nmedoid; arm hot<100 s>_h<h> khi noise > 1)",
+    "evaluator_sha1": "fed489735a6e94adfce2c1990340826cb7370ae4",
+    "runner": "tools/run_vlabench_full.sh (nmedoid_h*, rank*_h*, hot*_h*, HOT_SCALE)",
+    "runner_sha1": "5c2b8a16818753b9bbb31faf27234969238c00c0",
+    "jobs_runner": "tools/run_vlabench_jobs.sh (port xx32 = server hot)",
+    "jobs_runner_sha1": "5fec299af913474631379ec65f9d42eb2262b744",
+    "analysis": "analysis/m3_k3.py",
+    "analysis_sha1": "41ebdd017e9c32494579c14f7c0f9f8982b3ddb4"
+   },
+   "law": {
+    "slope": -43.36,
+    "fitted_on": "như W1/K1"
+   },
+   "design": "Server aac (N = 20). Mỗi quyết định: medoid theo L2 phẳng trên normalized_action[..., :7] toàn chunk (nhánh không clustering của KeyStone; trùng pick KeyStone 66 %, trùng medoid của paper 33 % trên probe K1), h = 8; 5 track × 10 task, cùng seed (2 460 episode), ghép cặp với vclu:medoid_h8 và vclu:keystone_h8.",
+   "predictions": {
+    "written_at": "2026-12-15 10:30, trước khi nộp arm",
+    "R_rel_other9_K1_probe": {
+     "medoid": 0.7363,
+     "nmedoid": 0.8023,
+     "keystone": 0.8012,
+     "rank17": 1.292,
+     "rank18": 1.5208
+    },
+    "dR_nmedoid_other9": [
+     0.066,
+     0.0584,
+     0.0743
+    ],
+    "pred_diff_other9": -2.86,
+    "pred_success_other9": 33.52,
+    "H1_metric": "nmedoid ≈ KeyStone ≈ 30,5 %",
+    "H2_clustering": "nmedoid ≈ dự đoán ≈ 33,5 %"
+   },
+   "criterion": "9 task, 2 210 cặp. D_metric = nmedoid_h8 − medoid_h8 (quan sát), D_cluster = keystone_h8 − nmedoid_h8, e_K3 = D_metric − (−2,86). Phán quyết như K1: FOLLOWS nếu −2,86 nằm trong CI 95% của D_metric; BELOW nếu cận trên CI < −2,86; ABOVE nếu cận dưới > −2,86. Giả thuyết: H1 (metric) nếu BELOW và CI của D_cluster chứa 0; H2 (clustering) nếu FOLLOWS và cận trên CI của D_cluster < 0; H3 (hỗn hợp/không phân định) mọi trường hợp khác. Phụ: |D_metric − (−2,86)| ≤ 3. Báo cáo cả ba khoảng bất định của phần dư như F3 (tham số; + phân tán cấu trúc 0,6; bảo thủ 1,18). Không claim riêng roll/yaw: can thiệp offline (sửa roll tròn + trọng số ×5) chỉ giảm ΔR từ 0,066 xuống 0,026. select_toy: chỉ mô tả.",
+   "comparisons": [
+    {
+     "a": "vclu:nmedoid_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     },
+     "note": "K3 D_metric; phán quyết do analysis/m3_k3.py"
+    },
+    {
+     "a": "vclu:nmedoid_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "range",
+      "lo": -5.86,
+      "hi": 0.14
+     },
+     "note": "K3 phụ: dự đoán ± 3"
+    },
+    {
+     "a": "vclu:keystone_h8",
+     "b": "vclu:nmedoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     },
+     "note": "K3 D_cluster"
+    },
+    {
+     "a": "vclu:nmedoid_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    }
+   ],
+   "job_ids": {
+    "aacduac-k3-nmedoid": "440560 (bị PREEMPT 15/12 13:41 giờ cluster trong T3 sau khi xong T1, T4, T6, T2; tự requeue, resume theo từng episode; bị PREEMPT lần nữa 16/12 03:19 sau 1 phút 48; chạy xong 16/12 04:34)"
+   },
+   "submitted": "code đẩy lên cluster từ worktree sạch ở da8ea32 (PROVENANCE dirty = false), 2026-12-15; bank C0 và probe K1 đã có trên scratch",
+   "integrity": "Sau resume: 2 460 episode (5 track × 10 task, insert_flower T2 có 10 episode như mọi arm), không trùng episode, decisions.csv phủ đủ episode của mỗi run, cả 50 run provenance da8ea32 dirty = false. Episode lỗi (PhysicsError MuJoCo, tính là thất bại): 28 trên 2 210 của 9 task (medoid 18, KeyStone 31).",
+   "interim_inspection": "Trong lúc job chờ requeue (15/12) đã xem số tạm trên 4 track xong (1 760 cặp, chỉ mô tả): D_metric −5,51 [−7,90; −3,07], D_cluster −0,91 [−3,18; +1,53]. Không đổi gì trong tiêu chí hay phân tích sau khi xem.",
+   "result": "METRIC, KHÔNG PHẢI CLUSTERING (BELOW, H1). Quan sát (9 task, 2 210 cặp): nmedoid_h8 31,04 % so với medoid_h8 36,38 %, D_metric = −5,34 [−7,42; −3,35] (p < 1e−4); cận trên −3,35 < −2,86 → BELOW. D_cluster = keystone_h8 − nmedoid_h8 = −0,59 [−2,62; +1,49] (p = 0,62), CI chứa 0 → giả thuyết H1 (metric). Phụ: |−5,34 − (−2,86)| = 2,48 ≤ 3 → trong dải ±3 (K1: 3,1, ngoài dải sát biên). Phần dư e_K3 = −2,48: tham số [−4,59; −0,37] (P(phần dư ≥ 0) = 0,011); + phân tán cấu trúc 0,6: [−4,90; −0,06]; bảo thủ 1,18: [−5,61; +0,65] (analysis/residual_intervals.py; cùng công thức cho K1: [−5,21; −1,01], [−5,52; −0,71], [−6,23; +0,01]). Đọc: bỏ clustering của KeyStone không đưa success về quy luật; nmedoid thấp gần như KeyStone, nên phần lớn mức mất của KeyStone đi theo metric (L2 phẳng trong không gian chuẩn hoá), không theo bước clustering. Phần dư so với quy luật nhỏ hơn K1 và khoảng bảo thủ chứa 0, nên “dưới quy luật” của riêng metric yếu hơn của KeyStone. Không claim riêng roll: can thiệp offline chỉ giảm ΔR từ 0,066 xuống 0,026. select_toy (mô tả, 250 cặp): −19,2 [−26,0; −12,8] (19,2 % so với 38,4 %), như KeyStone (−19,2).",
+   "results": {
+    "nmedoid_h8_9task": 31.04,
+    "medoid_h8_9task": 36.38,
+    "keystone_h8_9task": 30.45,
+    "D_metric": [
+     -5.34,
+     -7.42,
+     -3.35
+    ],
+    "D_cluster": [
+     -0.59,
+     -2.62,
+     1.49
+    ],
+    "pred": -2.86,
+    "e_K3": -2.48,
+    "verdict": "BELOW",
+    "hypothesis": "H1 metric",
+    "within_band_3": true,
+    "residual_intervals": {
+     "parametric": [
+      -4.59,
+      -0.37
+     ],
+     "structural_0.6": [
+      -4.9,
+      -0.06
+     ],
+     "conservative_1.18": [
+      -5.61,
+      0.65
+     ],
+     "P_residual_ge_0": 0.0107
+    },
+    "select_toy": [
+     -19.2,
+     -26.0,
+     -12.8
+    ],
+    "errors_9task": 28,
+    "analysis": "analysis/m3_k3.py (git blob sha1 42054b3f17d3b7b023aec4bb6a23c7e2f0274a9e) → results/vlabench/cluster/m3_k3.json; analysis/residual_intervals.py (git blob sha1 fb31bb925e97c5afb027001986d6993b68cdfc2c) → results/vlabench/cluster/residual_intervals.json"
+   }
+  },
+  {
+   "id": "M3",
+   "status": "done",
+   "title": "Dạng hàm và cơ chế ở rủi ro cao: rank18_h8 (M3-A) và lấy mẫu nóng khớp rủi ro với rank17 (M3-B) (π0.5, full)",
+   "question": "M2 (rank17, R 1,31) nằm trên dự đoán tuyến tính 5,2 điểm, khớp mũ/logistic/power (15,9–19,2). Hai câu hỏi: (A) ở R 1,53, dạng nào dự đoán đúng (tuyến tính 2,8; logistic 10,6; mũ 12,5; power 15,9)? (B) phần vượt của M2 là do độ cong chung hay là phần dư riêng của selector ngược đồng thuận? — một cơ chế khác (một mẫu lấy với noise × τ > 1, không chọn) ở cùng R.",
+   "jobs": [
+    "aacduac-m3-rank18",
+    "aacduac-m3-hprobe",
+    "aacduac-m3-hot"
+   ],
+   "arms": [
+    "vclu:rank18_h8",
+    "vclu:hot<τ*>_h8"
+   ],
+   "expected_arms": {
+    "vclu:rank18_h8": "vlabench"
+   },
+   "registered_at": "2026-12-15 10:30, trước mọi episode closed-loop của rank18_h8 và của arm nóng, trước probe nóng. M2 là dữ liệu phát triển (dùng để thiết kế M3), không dùng để khớp hay chọn dạng hàm; bốn dạng khớp CHỈ trên 7 arm gốc.",
+   "code": {
+    "selector": "flowbased_aac/flowbased_aac/rank_select.py (select_nmedoid, select_rank)",
+    "selector_sha1": "cc42f507c60275e66fc44d627193523142e72316",
+    "evaluator": "flowbased_aac/flowbased_aac/vlabench/eval_vlabench.py (--select nmedoid; arm hot<100 s>_h<h> khi noise > 1)",
+    "evaluator_sha1": "fed489735a6e94adfce2c1990340826cb7370ae4",
+    "runner": "tools/run_vlabench_full.sh (nmedoid_h*, rank*_h*, hot*_h*, HOT_SCALE)",
+    "runner_sha1": "5c2b8a16818753b9bbb31faf27234969238c00c0",
+    "jobs_runner": "tools/run_vlabench_jobs.sh (port xx32 = server hot)",
+    "jobs_runner_sha1": "5fec299af913474631379ec65f9d42eb2262b744",
+    "analysis": "analysis/m3_k3.py",
+    "analysis_sha1": "41ebdd017e9c32494579c14f7c0f9f8982b3ddb4",
+    "probe_query": "tools/cluster/hprobe_query.py",
+    "probe_query_sha1": "faa86a775677995cbb411e8679546ff070f8e162",
+    "probe_job": "tools/cluster/run_hprobe.sbatch",
+    "probe_job_sha1": "8e7cd6f911e5c50dc7a74f1a72150cdd81e8eb6e",
+    "sampler": "flowbased_aac/flowbased_aac/vlabench/cold.py (noise × τ, không đổi)",
+    "sampler_sha1": "675a4a7f92aafbe48c6322e94f3b8f54327615a9"
+   },
+   "design": "M3-A: rank18_h8 = mẫu hạng 18/20 theo đồng thuận (hạng 0 = medoid), h = 8, 2 460 episode, ghép cặp. M3-B bước 1 (probe, GPU ~1 giờ): tại ~2 500 trạng thái của probe K1, 4 mẫu nóng cho mỗi τ ∈ {1,1; 1,2; 1,25; 1,3; 1,35; 1,4; 1,5; 1,6; 1,8; 2,0}; ghép với pool/tham chiếu của probe K1 theo tên file. τ* = argmin_τ |R_rel(nóng, τ) − R_rel(rank17)| (cùng probe; mục tiêu 1,292), khớp nếu |ΔR| ≤ 0,02; nếu không khớp vẫn chạy τ gần nhất và báo độ lệch. Báo phân phối R (sd, trung vị, P10/P90/P95, theo task) của hot(τ*) và rank17. τ* và arm hot<100 τ*>_h8 ghi vào bản ghi này và commit TRƯỚC khi nộp arm. Bước 2: arm nóng = mẫu 0 của server aac với noise × τ* (port xx32), 2 460 episode, ghép cặp với rank17_h8.",
+   "predictions": {
+    "written_at": "2026-12-15 10:30, trước khi nộp",
+    "M3A_R_rel_other9": {
+     "D3": 1.5333,
+     "K1_probe": 1.5208
+    },
+    "M3A_forms_at_rank18": {
+     "linear": {
+      "coef": [
+       0.69245,
+       0.43367
+      ],
+      "pred": 2.75,
+      "pi95": [
+       -2.47,
+       7.76
+      ],
+      "rmse_in": 1.0
+     },
+     "exponential": {
+      "coef": [
+       0.03327,
+       1.37928
+      ],
+      "pred": 12.47,
+      "pi95": [
+       10.37,
+       14.96
+      ],
+      "rmse_in": 0.95
+     },
+     "logistic": {
+      "coef": [
+       0.9735,
+       2.02251
+      ],
+      "pred": 10.64,
+      "pi95": [
+       8.28,
+       13.26
+      ],
+      "rmse_in": 0.97
+     },
+     "power": {
+      "coef": [
+       0.26233,
+       1.16954
+      ],
+      "pred": 15.91,
+      "pi95": [
+       13.75,
+       18.26
+      ],
+      "rmse_in": 0.94
+     }
+    },
+    "M3A_pi_note": "PI 95% = bootstrap tham số theo nhị thức (n = 2 210) của 7 arm rồi khớp lại; không gồm sai số đo R hay sai dạng cấu trúc",
+    "M3B_target_R": 1.292,
+    "M3B_rank17_observed_other9": 17.78
+   },
+   "criterion": "M3-A (9 task, 2 210 episode): với mỗi dạng, NHẤT QUÁN nếu |quan sát − dự đoán| ≤ 3 (chính) và PI 95% của dạng chồng lên CI nhị thức 95% của quan sát (phụ). Tuyến tính bị bác nếu quan sát > 5,75. Báo sai số của cả bốn dạng; không khai một dạng là 'quy luật' nếu nhiều dạng cùng nhất quán. M3-B (9 task, d = hot − rank17_h8 ghép cặp): FORM nếu CI của d chứa 0 VÀ success nóng > dự đoán tuyến tính tại R nóng + 3 (độ cong chung cho hai cơ chế); SELECTOR nếu cận trên CI của d < 0 VÀ |success nóng − dự đoán tuyến tính tại R nóng| ≤ 3 (phần vượt của M2 là của selector); MIXED mọi trường hợp khác. Ở cả hai: PhysicsError tính là thất bại; báo thêm phân tích các cặp cùng hợp lệ và McNemar trên chỉ báo lỗi. select_toy: chỉ mô tả. Quy tắc dừng cho paper 1: sau K3 và M3 không thêm thí nghiệm closed-loop nào nữa; kết luận viết theo kết quả kể cả khi giả thuyết chính bị bác.",
+   "comparisons": [
+    {
+     "a": "vclu:rank18_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     },
+     "note": "M3-A; phán quyết theo dạng do analysis/m3_k3.py"
+    },
+    {
+     "a": "vclu:rank18_h8",
+     "b": "vclu:rank17_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "exclude_tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    },
+    {
+     "a": "vclu:rank18_h8",
+     "b": "vclu:medoid_h8",
+     "filter": {
+      "tracks": [
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T6"
+      ],
+      "tasks": [
+       "select_toy"
+      ]
+     },
+     "spec": {
+      "type": "describe"
+     }
+    }
+   ],
+   "job_ids": {
+    "aacduac-m3-rank18": "440561",
+    "aacduac-m3-hprobe": "440562 (giới hạn thời gian hạ 4 h → 2 h ngày 15/12; bị PREEMPT 15/12 sau 32 phút; HUỶ 16/12 theo quyết định của người dùng trước khi probe chạy xong; không có dữ liệu M3-B)"
+   },
+   "submitted": "code đẩy lên cluster từ worktree sạch ở da8ea32 (PROVENANCE dirty = false), 2026-12-15; bank C0 và probe K1 đã có trên scratch",
+   "result": "M3-A XONG — TUYẾN TÍNH BỊ BÁC; ba dạng phi tuyến đều NHẤT QUÁN (M3-A không phân định được giữa chúng). rank18_h8 13,57 % [12,15; 15,00] (9 task, 2 210 episode; đủ 2 460/2 460, provenance da8ea32 dirty = false). Quan sát − dự đoán: tuyến tính +10,82 (dự đoán 2,75, PI [−2,47; 7,76]; quan sát > 5,75 → bác), mũ +1,10 (12,47 [10,37; 14,96]), logistic +2,93 (10,64 [8,28; 13,26]), power −2,34 (15,91 [13,75; 18,26]); cả ba trong ±3 và PI chồng CI nhị thức → theo criterion không khai dạng nào là 'quy luật'. Ghép cặp (9 task): so với rank17_h8 −4,21 [−6,11; −2,35]; so với medoid_h8 −22,81 [−24,93; −20,63]; so với sample0_h8 −11,72 [−13,76; −9,59]. Mô tả: từ rank17 sang rank18 R tăng 0,23 (D3) mà success chỉ giảm 4,2 điểm (≈ −18 điểm/đơn vị R, so với −43 của quy luật tuyến tính) → đường cong dẹt dần ở R cao, cùng hướng với M2. Episode lỗi (PhysicsError, tính là thất bại; 9 task): rank18 68, rank17 68, sample0 56, medoid 18. McNemar trên chỉ báo lỗi: so với rank17 62/62, p = 1; so với medoid 65/15, p = 1,4e−8; so với sample0 59/47, p = 0,29. Cặp cùng hợp lệ (bootstrap phân tầng theo task): so với rank17 −4,18 [−6,20; −2,16] (n 2 080); so với medoid −22,43 [−24,54; −20,36] (n 2 127); so với sample0 −11,79 [−13,84; −9,59] (n 2 095). select_toy (mô tả): rank18 2,4 %, rank17 4,4 %, medoid 38,4 %. Ghi chú mã: analysis/m3_k3.py sửa sau đăng ký CHỈ để ép np.bool_ → bool khi ghi JSON (lỗi serialize lộ ra ở lần chạy đầu trên dữ liệu thật); không đổi logic hay số; sha1 mới 42054b3f17d3b7b023aec4bb6a23c7e2f0274a9e. M3-B: chưa chạy (probe nóng 440562 đang chờ hàng đợi); status giữ 'planned' tới khi M3-B xong.",
+   "correction_2026-12-15": "Bổ sung cách báo cáo M3-A (phán quyết không đổi; nhận xét reviewer 15/12). Ba đại lượng khác nhau, báo riêng: (1) sai số thực tế ≤ 3 điểm (tiêu chí chính đã đăng ký): mũ, logistic, power đạt; tuyến tính không. (2) PI 95 % của dạng chồng lên CI nhị thức của quan sát (tiêu chí phụ đã đăng ký): mũ, logistic, power đạt; tuyến tính không. (3) PI 95 % chứa điểm quan sát 13,57 (KHÔNG đăng ký, chỉ mô tả): chỉ dạng mũ [10,37; 14,96]; logistic [8,28; 13,26] thấp hơn, power [13,75; 18,26] cao hơn. Không khai dạng mũ là dạng đúng: một điểm, và PI chỉ phản ánh bất định khớp của 7 arm. Câu 'ba dạng đều NHẤT QUÁN' trong result chỉ theo nghĩa (1) và (2).",
+   "M3B_status": "RÚT BỎ HẲN (quyết định của người dùng 16/12, sau khi biết kết quả M3-A, K1, K3): probe nóng (440562) bị huỷ trước khi có τ*; arm hot*_h8 chưa bao giờ được nộp, không có dữ liệu M3-B. Câu hỏi \"độ dẹt có xảy ra với cơ chế khác (nhiễu nóng) không\" để mở. M3-A đã xong (fa76854)."
+  }
+ ]
+}

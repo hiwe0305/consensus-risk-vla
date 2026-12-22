@@ -1,0 +1,51 @@
+track,task,episode,seed,arm,success,progress_score,intention_score,end_step,max_steps,n_decisions,mean_h,std_h,min_h,max_h,infer_ms_total,server_ms_total,roundtrip_ms_total,render_ms_total,select_ms_total,env_ms_total,wall_s,peak_gpu_mb,error,instruction
+track_3_common_sense,select_drink,0,0,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4097.6,4294.9,6206.1,298.1,1817.1,5770.6,24.3,6666.0,, I want a refreshing beverage with natural fruit sugars.
+track_3_common_sense,select_drink,1,1,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4038.9,4244.1,8332.4,331.0,1798.2,5610.0,23.2,6666.0,, I need a caffeinated beverage to jumpstart my morning routine.
+track_3_common_sense,select_drink,2,2,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4027.6,4224.4,7170.9,299.8,1835.2,6317.1,22.8,6666.0,," I want a dark, caffeinated drink to energize my afternoon."
+track_3_common_sense,select_drink,3,3,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4065.1,4284.7,6347.9,427.8,1837.8,6003.5,21.3,6666.0,, I desire a cold drink that can quench my thirst on a hot day.
+track_3_common_sense,select_drink,4,4,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4125.4,4331.8,7711.0,298.5,1792.2,5637.0,22.6,6666.0,, I want an energy-packed beverage that comes in a distinctive black can with a colorful logo.
+track_3_common_sense,select_drink,5,5,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3977.0,4195.1,6687.5,290.2,1861.6,6089.6,21.4,6666.0,, I want the drink that contains caffeine for a quick pick-me-up.
+track_3_common_sense,select_drink,6,6,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4028.3,4236.0,7092.9,314.1,1836.6,5471.2,21.3,6666.0,, I need a powerful drink that can help increase my alertness and focus.
+track_3_common_sense,select_drink,7,7,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4007.7,4211.0,7562.3,330.6,1816.4,5558.5,21.7,6666.0,, Locate the invigorating drink that can uplift my spirits.
+track_3_common_sense,select_drink,8,8,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4034.5,4237.6,6374.8,349.3,1884.0,6350.2,21.5,6666.0,, I need a refreshing drink full of vitamins.
+track_3_common_sense,select_drink,9,9,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4019.1,4232.7,6857.6,396.7,1932.3,5854.1,21.6,6666.0,, I prefer a beverage that contains natural sugars.
+track_3_common_sense,select_drink,10,10,cold75_h8,1,0.5,0.0,86,200,11,8.0,0.0,8,8,1754.3,1842.6,2962.2,144.8,753.3,2286.7,12.8,6666.0,," I want a refreshing, carbonated soft drink."
+track_3_common_sense,select_drink,11,11,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4007.6,4216.0,7013.0,311.6,1795.2,5889.1,21.4,6666.0,, Pick up a jumpstart to help me stay awake during long working hours.
+track_3_common_sense,select_drink,12,12,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4042.8,4244.3,5840.0,272.0,1868.1,5646.5,20.4,6666.0,, I want an energy drink that provides a quick boost.
+track_3_common_sense,select_drink,13,13,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3990.6,4199.6,6351.8,272.8,1922.8,5761.7,20.8,6666.0,, I need a drink that's high in vitamin C and energizing.
+track_3_common_sense,select_drink,14,14,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4068.8,4283.6,5149.0,359.3,1871.9,6124.4,19.7,6666.0,, I need a caffeine-infused beverage to energize me.
+track_3_common_sense,select_drink,15,15,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4002.8,4212.2,6863.4,303.7,1826.7,5479.7,21.1,6666.0,, I want an energy drink that boosts focus and alertness.
+track_3_common_sense,select_drink,16,16,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4063.6,4287.5,8325.2,436.1,1751.8,5099.4,22.4,6666.0,, I desire a hydrating liquid that comes in a variety of flavors.
+track_3_common_sense,select_drink,17,17,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4056.5,4254.6,7508.6,359.4,1860.7,5795.0,22.2,6666.0,, I want a natural drink from pressed fruits for a healthy refreshment.
+track_3_common_sense,select_drink,18,18,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4013.0,4226.3,8891.2,318.9,1795.1,5060.7,23.0,6666.0,, I seek a beverage that can help me stay focused and awake.
+track_3_common_sense,select_drink,19,19,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4064.2,4266.0,7230.2,314.7,1820.5,6351.4,23.0,6666.0,, Provide me with a flavorful drink rich in vitamin C.
+track_3_common_sense,select_drink,20,20,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4057.7,4262.2,6027.5,382.1,1855.0,6401.4,21.3,6666.0,, I need a fruity drink that can hydrate and energize me.
+track_3_common_sense,select_drink,21,21,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4004.5,4218.7,6047.1,276.6,1759.4,6999.6,21.3,6666.0,, I need an invigorating drink to jolt me awake for early meetings.
+track_3_common_sense,select_drink,22,22,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4027.4,4231.4,6221.8,413.6,1793.7,6146.5,20.9,6666.0,, I seek an energizing drink that can boost my immune system.
+track_3_common_sense,select_drink,23,23,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4027.0,4232.4,6063.9,296.1,1765.7,5782.5,20.8,6666.0,," Please get a dark, sugary soda that goes well with fast food."
+track_3_common_sense,select_drink,24,24,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4107.6,4318.8,5569.1,392.8,1908.2,5898.0,20.3,6666.0,, I want a carbonated soft drink with a refreshing taste.
+track_3_common_sense,select_drink,25,25,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4029.3,4250.4,6468.2,309.6,1796.3,5600.0,20.3,6666.0,, I require a sweet and fruity drink that is hydrating.
+track_3_common_sense,select_drink,26,26,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4102.2,4314.0,8154.1,301.6,1811.5,5557.7,22.8,6666.0,, I desire a carbonated beverage with a distinct caramel flavor.
+track_3_common_sense,select_drink,27,27,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4152.3,4358.9,8183.9,294.3,1817.1,6057.7,23.2,6666.0,, I want a naturally sweet beverage for a quick boost.
+track_3_common_sense,select_drink,28,28,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4081.9,4299.2,7955.0,352.9,1854.5,5920.6,22.7,6666.0,, I need an energizing drink to boost my alertness.
+track_3_common_sense,select_drink,29,29,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4027.1,4223.8,7694.1,413.9,1822.2,6088.6,22.6,6666.0,, I need a sweet and hydrating drink for a hot day.
+track_3_common_sense,select_drink,30,30,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3981.4,4178.1,5796.0,369.8,1817.3,7112.9,21.8,6666.0,, I'm looking for a sweet and tangy drink to energize my day.
+track_3_common_sense,select_drink,31,31,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4094.8,4320.2,6088.6,300.3,1943.8,5791.2,21.5,6666.0,, Grab the drink that aids in quick energy revival.
+track_3_common_sense,select_drink,32,32,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4004.0,4223.2,6607.1,303.1,1807.1,7011.4,22.3,6666.0,, I want a carbonated drink with a caramel color.
+track_3_common_sense,select_drink,33,33,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3981.4,4191.1,6088.4,333.0,1805.3,6306.7,21.5,6666.0,, I need an energy drink that will revitalize and boost my alertness.
+track_3_common_sense,select_drink,34,34,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,3975.1,4174.1,9388.7,281.8,1729.4,5829.1,23.6,6666.0,, I need a drink that rapidly increases my energy levels.
+track_3_common_sense,select_drink,35,35,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4074.1,4281.0,6453.6,296.2,1836.3,5578.7,21.0,6666.0,, I need a caffeinated beverage to kick start my morning.
+track_3_common_sense,select_drink,36,36,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4042.7,4261.9,6906.4,307.9,1827.4,5999.1,21.5,6666.0,, I want an energizing drink that can boost my alertness swiftly.
+track_3_common_sense,select_drink,37,37,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4088.2,4292.3,5285.5,303.8,1914.8,5260.5,19.6,6666.0,, I need a drink that will boost my alertness and performance with its unique energy blend.
+track_3_common_sense,select_drink,38,38,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3983.6,4198.9,5561.5,313.6,1847.9,5828.3,20.1,6666.0,," Bring me a dark, sweet soda that pairs well with a meal."
+track_3_common_sense,select_drink,39,39,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4066.5,4270.1,7062.1,309.5,1842.8,5520.0,21.7,6666.0,, I need a beverage that provides a quick pick-me-up.
+track_3_common_sense,select_drink,40,40,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4065.8,4264.7,8300.3,418.0,1826.4,5744.3,23.1,6666.0,, I need a colorful drink that provides a variety of antioxidants.
+track_3_common_sense,select_drink,41,41,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3989.5,4200.9,6964.0,409.1,1762.8,8757.1,25.3,6666.0,, Please fetch a cold and bubbling pop that is perfect for quenching thirst.
+track_3_common_sense,select_drink,42,42,cold75_h8,1,0.5,1.0,97,200,13,8.0,0.0,8,8,2100.5,2206.2,4064.0,138.7,940.5,2828.1,15.3,6666.0,, I need an energy drink to boost my alertness.
+track_3_common_sense,select_drink,43,43,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3996.8,4209.0,5750.5,385.6,1911.8,6529.9,21.2,6666.0,, I want a drink that comes in a distinctive curved bottle or can.
+track_3_common_sense,select_drink,44,44,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,3972.8,4183.7,5231.1,306.7,2069.1,5691.3,20.1,6666.0,, I need an energizing drink to boost mental alertness.
+track_3_common_sense,select_drink,45,45,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4022.8,4226.2,6978.6,335.4,1796.4,5756.5,21.2,6666.0,, I need a fresh juice that provides a quick energy boost.
+track_3_common_sense,select_drink,46,46,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4050.2,4272.0,5340.6,339.2,1918.0,7123.6,21.8,6666.0,, I want a refreshing soda that is usually served chilled.
+track_3_common_sense,select_drink,47,47,cold75_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4003.6,4199.6,6658.4,426.2,1801.1,6464.8,22.3,6666.0,, I want a refreshing beverage full of vitamin C.
+track_3_common_sense,select_drink,48,48,cold75_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4053.7,4260.4,6730.5,284.2,1823.2,6334.7,21.8,6666.0,, Please provide a drink that helps improve my focus during workouts.
+track_3_common_sense,select_drink,49,49,cold75_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4010.6,4213.7,9770.3,306.6,1782.8,6095.0,24.9,6666.0,, I want a refreshing beverage packed with vitamins.

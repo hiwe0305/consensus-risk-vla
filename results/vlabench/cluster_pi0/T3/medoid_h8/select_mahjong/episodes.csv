@@ -1,0 +1,51 @@
+track,task,episode,seed,arm,success,progress_score,intention_score,end_step,max_steps,n_decisions,mean_h,std_h,min_h,max_h,infer_ms_total,server_ms_total,roundtrip_ms_total,render_ms_total,select_ms_total,env_ms_total,wall_s,peak_gpu_mb,error,instruction
+track_3_common_sense,select_unique_type_mahjong,0,0,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3205.0,3325.3,4471.5,205.1,813.2,6918.4,19.8,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,1,1,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3160.9,3274.2,5609.1,253.7,782.7,7155.0,19.6,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,2,2,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3180.6,3300.9,6580.0,259.1,815.6,6605.0,21.3,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,3,3,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3102.8,3211.8,7050.0,256.8,712.4,6835.5,20.6,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,4,4,medoid_h8,1,0.5,1.0,48,200,6,8.0,0.0,8,8,780.2,806.0,1621.2,67.1,184.9,1526.5,9.3,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,5,5,medoid_h8,1,1.0,1.0,96,200,12,8.0,0.0,8,8,1491.8,1549.2,2006.5,94.1,352.6,3209.4,11.3,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,6,6,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3128.8,3239.0,5703.2,258.5,782.9,6672.6,19.5,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,7,7,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3147.1,3269.8,5119.3,207.4,793.3,6431.6,18.2,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,8,8,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3296.5,3414.1,5151.2,251.2,732.4,7369.8,19.3,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,9,9,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3224.2,3347.0,5318.6,227.9,768.4,6785.6,19.1,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,10,10,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3132.1,3248.8,4862.3,218.4,758.8,6720.0,18.2,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,11,11,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3242.2,3355.4,5870.5,220.4,769.4,6455.2,18.5,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,12,12,medoid_h8,1,1.0,1.0,109,200,14,8.0,0.0,8,8,1760.3,1822.4,2584.8,131.5,513.5,3589.4,12.9,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,13,13,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3192.5,3305.7,4912.9,210.7,789.0,6958.3,18.7,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,14,14,medoid_h8,1,1.0,1.0,123,200,16,8.0,0.0,8,8,2065.4,2143.0,2883.0,167.4,489.8,4477.4,13.6,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,15,15,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3144.4,3256.0,7123.4,240.7,778.0,6686.2,20.3,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,16,16,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3227.2,3345.3,6127.9,228.6,755.3,7197.1,20.0,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,17,17,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3138.3,3250.6,6769.2,228.9,771.1,7041.9,20.6,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,18,18,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3163.4,3280.4,6564.9,250.3,753.1,6974.5,21.0,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,19,19,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3224.3,3336.5,6782.2,247.4,760.9,6771.0,20.0,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,20,20,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3354.5,3473.0,5377.5,216.9,813.5,7182.6,19.4,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,21,21,medoid_h8,0,0.0,0.0,149,200,18,8.0,0.0,8,8,2311.2,2391.5,4060.5,152.3,552.6,4856.7,15.8,6721.6,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,22,22,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3224.6,3337.9,5851.0,222.0,748.8,7349.4,20.5,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,23,23,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3155.4,3271.2,4534.6,230.1,724.4,6629.8,18.0,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,24,24,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3141.7,3254.1,4553.6,203.2,775.3,6541.9,18.4,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,25,25,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3182.5,3295.4,7449.0,237.6,739.2,6405.0,21.0,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,26,26,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3267.1,3372.9,6029.5,219.7,731.2,7158.4,21.1,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,27,27,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3165.8,3283.3,4208.7,216.7,791.4,6698.3,17.8,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,28,28,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3260.4,3371.5,5808.6,264.1,750.2,7156.7,21.5,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,29,29,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3247.2,3358.6,5448.5,247.7,751.4,6674.4,19.2,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,30,30,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3198.4,3309.5,5037.8,204.5,739.8,6808.2,18.4,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,31,31,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3133.9,3244.8,7454.6,271.2,716.9,6940.6,20.9,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,32,32,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3208.5,3320.9,5473.3,234.6,726.9,6643.8,18.3,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,33,33,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3221.1,3338.6,4781.5,226.9,794.2,6928.5,18.4,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,34,34,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3198.3,3324.6,4708.0,197.3,772.8,6900.5,17.8,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,35,35,medoid_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,3135.8,3261.6,4111.4,180.7,764.2,6859.5,18.1,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,36,36,medoid_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,3115.6,3231.8,3537.3,168.1,774.4,6706.6,16.8,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,37,37,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3176.6,3295.4,3765.0,171.5,742.8,6405.5,16.7,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,38,38,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3197.0,3314.6,4181.6,190.8,697.1,7272.2,18.2,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,39,39,medoid_h8,0,0.0,0.0,120,200,15,8.0,0.0,8,8,1869.2,1938.9,3078.2,122.0,434.7,4300.0,13.8,6721.6,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,40,40,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3168.5,3284.9,3934.4,188.0,702.3,6547.0,16.9,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,41,41,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3187.1,3299.4,3768.4,157.2,743.8,6904.0,17.6,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,42,42,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3211.5,3331.4,3645.7,152.1,746.0,6257.8,16.7,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,43,43,medoid_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,3125.4,3241.6,3309.9,156.9,704.5,5890.2,15.4,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,44,44,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3083.0,3192.0,3254.1,139.0,695.1,5863.2,15.8,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,45,45,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3086.7,3197.0,3235.6,132.0,697.0,5962.3,15.1,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,46,46,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3057.1,3163.2,3791.5,138.7,695.1,6471.1,16.8,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,47,47,medoid_h8,1,1.0,1.0,91,200,12,8.0,0.0,8,8,1465.6,1518.3,1537.5,65.0,333.8,3114.6,11.5,6721.6,,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,48,48,medoid_h8,0,0.0,0.0,110,200,13,8.0,0.0,8,8,1595.3,1653.1,1674.0,68.5,359.4,4203.3,11.5,6721.6,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Put the unique type mahjong on the placemat
+track_3_common_sense,select_unique_type_mahjong,49,49,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3091.5,3195.6,4414.2,159.9,724.3,7038.2,17.4,6721.6,,Put the unique type mahjong on the placemat

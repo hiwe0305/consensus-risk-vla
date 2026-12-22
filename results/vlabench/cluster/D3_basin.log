@@ -1,0 +1,11 @@
+add_condiment          D3 0.000 [0.000; 0.000]  rho0 0.55  O50 0.004  n 250
+insert_flower          D3 0.000 [0.000; 0.000]  rho0 0.56  O50 0.012  n 250
+select_book            D3 0.008 [0.000; 0.020]  rho0 0.54  O50 0.004  n 250
+select_chemistry_tube  D3 0.008 [0.000; 0.020]  rho0 0.54  O50 0.024  n 250
+select_drink           D3 0.004 [0.000; 0.012]  rho0 0.53  O50 0.004  n 250
+select_fruit           D3 0.004 [0.000; 0.012]  rho0 0.53  O50 0.004  n 250
+select_mahjong         D3 0.004 [0.000; 0.012]  rho0 0.49  O50 0.012  n 250
+select_painting        D3 0.024 [0.004; 0.048]  rho0 0.64  O50 0.020  n 250
+select_poker           D3 0.012 [0.000; 0.028]  rho0 0.67  O50 0.020  n 250
+select_toy             D3 0.000 [0.000; 0.000]  rho0 0.52  O50 0.008  n 250
+median other 9: 0.004; P1 False, P2 False; median pos_dev 0.00 mm -> SAI dự đoán

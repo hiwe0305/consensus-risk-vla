@@ -1,0 +1,129 @@
+{
+ "note": "post hoc (R3); D3 probe, pool = 20 stored samples; R_rel measured with the paper's distance",
+ "groups": {
+  "other9": {
+   "lambda_0.0": {
+    "agree": 0.362,
+    "R_rel": 0.8252
+   },
+   "lambda_0.01": {
+    "agree": 0.641,
+    "R_rel": 0.7376
+   },
+   "lambda_0.02": {
+    "agree": 0.769,
+    "R_rel": 0.7336
+   },
+   "lambda_0.05": {
+    "agree": 1.0,
+    "R_rel": 0.7317
+   },
+   "lambda_0.1": {
+    "agree": 0.805,
+    "R_rel": 0.7336
+   },
+   "lambda_0.2": {
+    "agree": 0.657,
+    "R_rel": 0.7383
+   },
+   "lambda_0.5": {
+    "agree": 0.502,
+    "R_rel": 0.7477
+   },
+   "h_4": {
+    "agree": 0.536,
+    "R_rel": 0.7526
+   },
+   "h_10": {
+    "agree": 0.79,
+    "R_rel": 0.7347
+   },
+   "gripper_0.01": {
+    "agree": 0.985,
+    "R_rel": 0.7318
+   },
+   "gripper_0.05": {
+    "agree": 0.973,
+    "R_rel": 0.7321
+   },
+   "dominant_mode": {
+    "agree": 0.864,
+    "R_rel": 0.7366
+   },
+   "medoid": {
+    "agree": 1.0,
+    "R_rel": 0.7317
+   },
+   "modes": {
+    "decisions": 2250,
+    "flagged_multimodal": 0.354,
+    "medoid_in_larger_cluster": 0.936,
+    "larger_cluster_share": 0.782,
+    "R_rel_flagged_medoid": 0.7233,
+    "R_rel_flagged_dominant_mode": 0.737
+   }
+  },
+  "select_toy": {
+   "lambda_0.0": {
+    "agree": 0.372,
+    "R_rel": 0.8004
+   },
+   "lambda_0.01": {
+    "agree": 0.632,
+    "R_rel": 0.7296
+   },
+   "lambda_0.02": {
+    "agree": 0.78,
+    "R_rel": 0.7215
+   },
+   "lambda_0.05": {
+    "agree": 1.0,
+    "R_rel": 0.7202
+   },
+   "lambda_0.1": {
+    "agree": 0.804,
+    "R_rel": 0.7234
+   },
+   "lambda_0.2": {
+    "agree": 0.656,
+    "R_rel": 0.725
+   },
+   "lambda_0.5": {
+    "agree": 0.476,
+    "R_rel": 0.7389
+   },
+   "h_4": {
+    "agree": 0.484,
+    "R_rel": 0.7554
+   },
+   "h_10": {
+    "agree": 0.812,
+    "R_rel": 0.7234
+   },
+   "gripper_0.01": {
+    "agree": 0.968,
+    "R_rel": 0.7211
+   },
+   "gripper_0.05": {
+    "agree": 0.928,
+    "R_rel": 0.7221
+   },
+   "dominant_mode": {
+    "agree": 0.904,
+    "R_rel": 0.7236
+   },
+   "medoid": {
+    "agree": 1.0,
+    "R_rel": 0.7202
+   },
+   "modes": {
+    "decisions": 250,
+    "flagged_multimodal": 0.376,
+    "medoid_in_larger_cluster": 0.936,
+    "larger_cluster_share": 0.791,
+    "R_rel_flagged_medoid": 0.6986,
+    "R_rel_flagged_dominant_mode": 0.7074
+   }
+  }
+ }
+}

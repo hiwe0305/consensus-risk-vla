@@ -1,0 +1,11 @@
+# T6, cold50n1 server, generated 2026-11-30 19:30:01
+--track T6 --tasks add_condiment --episodes 50 --port 8727 --select sample0 --noise-scale 0.5 --n-samples 1 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T6/cold50n1_h8/add_condiment
+--track T6 --tasks insert_flower --episodes 50 --port 8727 --select sample0 --noise-scale 0.5 --n-samples 1 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T6/cold50n1_h8/insert_flower
+--track T6 --tasks select_book --episodes 50 --port 8727 --select sample0 --noise-scale 0.5 --n-samples 1 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T6/cold50n1_h8/select_book
+--track T6 --tasks select_chemistry_tube --episodes 50 --port 8727 --select sample0 --noise-scale 0.5 --n-samples 1 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T6/cold50n1_h8/select_chemistry_tube
+--track T6 --tasks select_drink --episodes 50 --port 8727 --select sample0 --noise-scale 0.5 --n-samples 1 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T6/cold50n1_h8/select_drink
+--track T6 --tasks select_fruit --episodes 50 --port 8727 --select sample0 --noise-scale 0.5 --n-samples 1 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T6/cold50n1_h8/select_fruit
+--track T6 --tasks select_mahjong --episodes 50 --port 8727 --select sample0 --noise-scale 0.5 --n-samples 1 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T6/cold50n1_h8/select_mahjong
+--track T6 --tasks select_painting --episodes 50 --port 8727 --select sample0 --noise-scale 0.5 --n-samples 1 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T6/cold50n1_h8/select_painting
+--track T6 --tasks select_poker --episodes 50 --port 8727 --select sample0 --noise-scale 0.5 --n-samples 1 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T6/cold50n1_h8/select_poker
+--track T6 --tasks select_toy --episodes 50 --port 8727 --select sample0 --noise-scale 0.5 --n-samples 1 --fixed-horizon 8 --state-bank --output-dir outputs/vlabench/full/T6/cold50n1_h8/select_toy

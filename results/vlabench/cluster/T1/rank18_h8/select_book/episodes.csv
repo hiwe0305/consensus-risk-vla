@@ -1,0 +1,51 @@
+track,task,episode,seed,arm,success,progress_score,intention_score,end_step,max_steps,n_decisions,mean_h,std_h,min_h,max_h,infer_ms_total,server_ms_total,roundtrip_ms_total,render_ms_total,select_ms_total,env_ms_total,wall_s,peak_gpu_mb,error,instruction
+track_1_in_distribution,select_book,0,0,rank18_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2922.7,3142.9,4365.1,285.5,405.8,9545.8,27.4,7106.5,,Please take the book contract_law_in_japan
+track_1_in_distribution,select_book,1,1,rank18_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2978.8,3214.9,5103.2,347.7,381.4,7527.3,21.9,7106.5,,Please take the book biopolymer_composites_in_electronics
+track_1_in_distribution,select_book,2,2,rank18_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2995.2,3224.8,4583.4,331.8,393.0,8781.8,22.3,7106.5,,Please take the book cotton_the_fabric_that_made_the_modern_world
+track_1_in_distribution,select_book,3,3,rank18_h8,0,0.0,0.0,114,200,14,8.0,0.0,8,8,1650.5,1789.3,2360.4,207.2,221.8,6742.3,18.2,7106.5,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Please take the book contract_law_in_japan
+track_1_in_distribution,select_book,4,4,rank18_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2971.6,3198.1,4330.8,318.5,501.5,8786.1,22.0,7106.5,,Please take the book steve_jobs
+track_1_in_distribution,select_book,5,5,rank18_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2976.7,3193.7,4386.1,313.1,364.1,8692.9,21.8,7106.5,,Please take the book the_life_of_samuel_johnson
+track_1_in_distribution,select_book,6,6,rank18_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2995.1,3231.9,4478.2,319.1,360.9,8806.0,21.9,7106.5,,Please take the book biopolymer_composites_in_electronics
+track_1_in_distribution,select_book,7,7,rank18_h8,1,0.5,1.0,174,200,22,8.0,0.0,8,8,2586.9,2777.8,3697.8,279.7,383.7,8301.1,20.6,7106.5,,Please take the book critical_infrastructure_protection_in_homeland_security
+track_1_in_distribution,select_book,8,8,rank18_h8,1,1.0,1.0,82,200,11,8.0,0.0,8,8,1297.3,1401.9,2117.3,151.3,191.0,3119.5,14.1,7106.5,,Please take the book the_life_of_samuel_johnson
+track_1_in_distribution,select_book,9,9,rank18_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3043.7,3265.3,3951.7,331.9,437.9,8488.9,21.9,7106.5,,Please take the book electron_transport_in_quantum_dots
+track_1_in_distribution,select_book,10,10,rank18_h8,0,0.0,0.0,60,200,7,8.0,0.0,8,8,820.5,880.9,1485.0,82.4,92.2,1604.3,10.9,7106.5,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Please take the book electron_transport_in_quantum_dots
+track_1_in_distribution,select_book,11,11,rank18_h8,0,0.0,0.0,131,200,16,8.0,0.0,8,8,1941.7,2098.6,3777.4,219.6,271.9,4762.6,17.4,7106.5,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Please take the book steve_jobs
+track_1_in_distribution,select_book,12,12,rank18_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2922.0,3135.6,3877.4,373.7,418.5,7922.9,21.3,7106.5,,Please take the book cloud_computing
+track_1_in_distribution,select_book,13,13,rank18_h8,1,1.0,1.0,90,200,12,8.0,0.0,8,8,1477.3,1586.1,1929.6,204.0,247.2,3798.7,14.3,7106.5,,Please take the book critical_infrastructure_protection_in_homeland_security
+track_1_in_distribution,select_book,14,14,rank18_h8,1,1.0,1.0,89,200,12,8.0,0.0,8,8,1431.8,1539.2,1851.6,133.3,189.1,2843.0,13.0,7106.5,,Please take the book foundamentals_of_molecular_biology
+track_1_in_distribution,select_book,15,15,rank18_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2978.8,3219.7,3853.7,347.7,427.8,8150.5,20.6,7106.5,,Please take the book data_visualization
+track_1_in_distribution,select_book,16,16,rank18_h8,1,1.0,1.0,154,200,20,8.0,0.0,8,8,2413.4,2608.2,3739.2,306.8,361.1,7133.7,19.9,7106.5,,Please take the book the_life_of_samuel_johnson
+track_1_in_distribution,select_book,17,17,rank18_h8,1,1.0,1.0,146,200,19,8.0,0.0,8,8,2261.4,2456.7,4382.3,299.1,333.8,5348.9,18.5,7106.5,,Please take the book the_story_of_american_freedom
+track_1_in_distribution,select_book,18,18,rank18_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,3002.7,3233.9,5355.7,307.6,354.2,7673.8,22.0,7106.5,,Please take the book the_story_of_american_freedom
+track_1_in_distribution,select_book,19,19,rank18_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2941.1,3153.9,5158.2,320.3,431.0,7380.3,21.2,7106.5,,Please take the book cotton_the_fabric_that_made_the_modern_world
+track_1_in_distribution,select_book,20,20,rank18_h8,0,0.0,0.0,144,200,18,8.0,0.0,8,8,2174.1,2342.8,3194.5,212.4,284.5,5655.8,17.6,7106.5,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Please take the book steve_jobs
+track_1_in_distribution,select_book,21,21,rank18_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3000.2,3223.6,4089.2,349.0,329.6,7253.4,19.8,7106.5,,Please take the book cybersecurity
+track_1_in_distribution,select_book,22,22,rank18_h8,1,1.0,1.0,60,200,8,8.0,0.0,8,8,950.2,1030.5,1509.8,95.1,156.2,2655.7,12.2,7106.5,,Please take the book cotton_the_fabric_that_made_the_modern_world
+track_1_in_distribution,select_book,23,23,rank18_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2972.6,3193.4,4737.0,328.6,504.2,8030.2,20.5,7106.5,,Please take the book foundamentals_of_molecular_biology
+track_1_in_distribution,select_book,24,24,rank18_h8,1,1.0,1.0,118,200,15,8.0,0.0,8,8,1757.3,1888.9,3227.5,163.1,199.8,3847.6,15.0,7106.5,,Please take the book landmark_cases_in_property_law
+track_1_in_distribution,select_book,25,25,rank18_h8,1,1.0,1.0,110,200,14,8.0,0.0,8,8,1712.4,1836.0,3106.0,176.1,225.1,3881.3,14.7,7106.5,,Please take the book engineering_biopolymers
+track_1_in_distribution,select_book,26,26,rank18_h8,1,1.0,1.0,76,200,10,8.0,0.0,8,8,1158.6,1244.7,1515.9,155.2,135.6,2470.7,12.1,7106.5,,Please take the book cloud_computing
+track_1_in_distribution,select_book,27,27,rank18_h8,1,1.0,1.0,77,200,10,8.0,0.0,8,8,1183.6,1278.8,2116.8,155.1,167.2,3117.1,13.7,7106.5,,Please take the book one_hundred_years_of_solitude
+track_1_in_distribution,select_book,28,28,rank18_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3011.7,3234.5,5817.3,284.6,328.4,6896.6,21.3,7106.5,,Please take the book electron_transport_in_quantum_dots
+track_1_in_distribution,select_book,29,29,rank18_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3056.0,3274.9,4042.1,343.7,396.0,8597.7,21.0,7106.5,,Please take the book critical_infrastructure_protection_in_homeland_security
+track_1_in_distribution,select_book,30,30,rank18_h8,0,0.0,0.0,57,200,7,8.0,0.0,8,8,814.0,871.8,1270.9,96.5,125.9,2126.9,11.4,7106.5,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Please take the book the_life_of_samuel_johnson
+track_1_in_distribution,select_book,31,31,rank18_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,2973.3,3191.1,4547.4,338.0,361.4,9793.3,23.4,7106.5,,Please take the book a_tale_of_two_cities
+track_1_in_distribution,select_book,32,32,rank18_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,3003.6,3233.4,4329.3,355.8,387.1,9026.2,21.6,7106.5,,Please take the book the_life_of_samuel_johnson
+track_1_in_distribution,select_book,33,33,rank18_h8,0,0.0,0.0,58,200,7,8.0,0.0,8,8,824.9,884.1,2061.6,86.7,123.5,1821.5,11.9,7106.5,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Please take the book foundamentals_of_molecular_biology
+track_1_in_distribution,select_book,34,34,rank18_h8,1,1.0,1.0,142,200,18,8.0,0.0,8,8,2157.3,2311.6,3368.8,274.1,364.3,5977.2,17.8,7106.5,,Please take the book cybersecurity
+track_1_in_distribution,select_book,35,35,rank18_h8,1,1.0,1.0,68,200,9,8.0,0.0,8,8,1098.1,1168.3,1666.9,106.1,125.3,2181.6,13.2,7106.5,,Please take the book steve_jobs
+track_1_in_distribution,select_book,36,36,rank18_h8,1,1.0,1.0,108,200,14,8.0,0.0,8,8,1667.1,1790.0,2416.0,184.8,221.9,3643.9,14.6,7106.5,,Please take the book data_visualization
+track_1_in_distribution,select_book,37,37,rank18_h8,1,1.0,1.0,100,200,13,8.0,0.0,8,8,1562.7,1696.3,2609.6,163.4,233.5,3424.1,14.1,7106.5,,Please take the book cotton_the_fabric_that_made_the_modern_world
+track_1_in_distribution,select_book,38,38,rank18_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2956.6,3189.7,4722.7,312.5,450.3,7848.4,21.0,7106.5,,Please take the book cotton_the_fabric_that_made_the_modern_world
+track_1_in_distribution,select_book,39,39,rank18_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3067.5,3311.6,4499.7,295.2,403.3,8967.1,22.5,7106.5,,Please take the book steve_jobs
+track_1_in_distribution,select_book,40,40,rank18_h8,0,0.0,0.0,186,200,23,8.0,0.0,8,8,2759.4,2956.6,4610.3,311.0,348.0,8083.6,21.7,7106.5,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Please take the book flash_mx_bible
+track_1_in_distribution,select_book,41,41,rank18_h8,0,0.0,0.0,123,200,15,8.0,0.0,8,8,1771.6,1905.4,2667.2,159.8,249.7,5567.7,15.6,7106.5,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Please take the book one_hundred_years_of_solitude
+track_1_in_distribution,select_book,42,42,rank18_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3066.7,3288.3,5313.1,382.8,407.7,12760.7,26.1,7106.5,,Please take the book landmark_cases_in_property_law
+track_1_in_distribution,select_book,43,43,rank18_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2987.4,3211.7,4479.7,355.7,435.9,8454.7,21.5,7106.5,,Please take the book cotton_the_fabric_that_made_the_modern_world
+track_1_in_distribution,select_book,44,44,rank18_h8,1,1.0,1.0,78,200,10,8.0,0.0,8,8,1221.3,1325.7,1726.6,160.7,182.8,3310.0,12.9,7106.5,,Please take the book flash_mx_bible
+track_1_in_distribution,select_book,45,45,rank18_h8,0,0.0,0.0,45,200,5,8.0,0.0,8,8,591.0,635.5,1264.6,52.3,62.5,1008.9,10.4,7106.5,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Please take the book a_tale_of_two_cities
+track_1_in_distribution,select_book,46,46,rank18_h8,1,1.0,1.0,99,200,13,8.0,0.0,8,8,1561.9,1682.2,2163.0,137.5,194.1,2856.4,12.6,7106.5,,Please take the book a_tale_of_two_cities
+track_1_in_distribution,select_book,47,47,rank18_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2994.7,3228.7,4409.2,374.6,414.4,10451.1,23.8,7106.5,,Please take the book foundamentals_of_molecular_biology
+track_1_in_distribution,select_book,48,48,rank18_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2933.7,3157.5,3644.8,326.0,433.2,8522.6,20.1,7106.5,,Please take the book steve_jobs
+track_1_in_distribution,select_book,49,49,rank18_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3077.3,3316.0,4317.1,377.1,460.5,9994.7,22.8,7106.5,,Please take the book one_hundred_years_of_solitude

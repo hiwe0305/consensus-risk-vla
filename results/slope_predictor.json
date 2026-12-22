@@ -1,0 +1,235 @@
+{
+ "note": "S5, post hoc data, registered rule; slopes in success points per unit R_rel",
+ "cross_arm": {
+  "vlabench_pi05": [
+   -47,
+   -56,
+   -38
+  ],
+  "libero_pi05": [
+   -12,
+   -24,
+   0
+  ],
+  "libero_pi0": [
+   -17,
+   -34,
+   2
+  ],
+  "liberopro_pi05": [
+   2.5,
+   -8,
+   14
+  ],
+  "liberopro_pi0": [
+   -11,
+   -23,
+   -0.5
+  ],
+  "liberopro_groot": [
+   -1,
+   -13,
+   11
+  ]
+ },
+ "vlabench_pi05": {
+  "episodes": 2210,
+  "success": 25.3,
+  "mean_decisions": 21.1,
+  "reliability": 0.922,
+  "sd_within_x": 0.0923,
+  "all": {
+   "raw": -63.8,
+   "raw_ci": [
+    -83.4,
+    -45.0
+   ],
+   "corrected": -69.2,
+   "corrected_ci": [
+    -90.5,
+    -48.8
+   ]
+  },
+  "first10": {
+   "raw": -48.2,
+   "raw_ci": [
+    -59.9,
+    -35.3
+   ],
+   "corrected": -52.2,
+   "corrected_ci": [
+    -65.0,
+    -38.3
+   ]
+  }
+ },
+ "libero_pi05": {
+  "episodes": 500,
+  "success": 93.4,
+  "mean_decisions": 34.4,
+  "reliability": 0.859,
+  "sd_within_x": 0.0468,
+  "all": {
+   "raw": -12.6,
+   "raw_ci": [
+    -48.0,
+    23.4
+   ],
+   "corrected": -14.7,
+   "corrected_ci": [
+    -55.8,
+    27.2
+   ]
+  },
+  "first10": {
+   "raw": 6.5,
+   "raw_ci": [
+    -15.9,
+    29.1
+   ],
+   "corrected": 7.6,
+   "corrected_ci": [
+    -18.5,
+    33.8
+   ]
+  }
+ },
+ "libero_pi0": {
+  "episodes": 500,
+  "success": 81.4,
+  "mean_decisions": 38.2,
+  "reliability": 0.825,
+  "sd_within_x": 0.0363,
+  "all": {
+   "raw": 57.1,
+   "raw_ci": [
+    -7.9,
+    121.4
+   ],
+   "corrected": 69.2,
+   "corrected_ci": [
+    -9.6,
+    147.1
+   ]
+  },
+  "first10": {
+   "raw": 37.2,
+   "raw_ci": [
+    -14.9,
+    89.0
+   ],
+   "corrected": 45.1,
+   "corrected_ci": [
+    -18.1,
+    107.9
+   ]
+  }
+ },
+ "liberopro_pi05": {
+  "episodes": 1000,
+  "success": 68.8,
+  "mean_decisions": 43.1,
+  "reliability": 0.825,
+  "sd_within_x": 0.0407,
+  "all": {
+   "raw": 9.3,
+   "raw_ci": [
+    -32.4,
+    51.3
+   ],
+   "corrected": 11.3,
+   "corrected_ci": [
+    -39.3,
+    62.2
+   ]
+  },
+  "first10": {
+   "raw": 15.4,
+   "raw_ci": [
+    -7.0,
+    37.7
+   ],
+   "corrected": 18.7,
+   "corrected_ci": [
+    -8.5,
+    45.7
+   ]
+  }
+ },
+ "liberopro_pi0": {
+  "episodes": 1000,
+  "success": 56.0,
+  "mean_decisions": 47.2,
+  "reliability": 0.822,
+  "sd_within_x": 0.0345,
+  "all": {
+   "raw": -12.5,
+   "raw_ci": [
+    -59.6,
+    35.4
+   ],
+   "corrected": -15.2,
+   "corrected_ci": [
+    -72.6,
+    43.1
+   ]
+  },
+  "first10": {
+   "raw": -12.6,
+   "raw_ci": [
+    -38.5,
+    13.6
+   ],
+   "corrected": -15.3,
+   "corrected_ci": [
+    -46.9,
+    16.6
+   ]
+  }
+ },
+ "liberopro_groot": {
+  "episodes": 1000,
+  "success": 60.2,
+  "mean_decisions": 46.3,
+  "reliability": 0.818,
+  "sd_within_x": 0.0462,
+  "all": {
+   "raw": -21.2,
+   "raw_ci": [
+    -59.2,
+    15.0
+   ],
+   "corrected": -25.9,
+   "corrected_ci": [
+    -72.4,
+    18.4
+   ]
+  },
+  "first10": {
+   "raw": -11.5,
+   "raw_ci": [
+    -33.8,
+    10.1
+   ],
+   "corrected": -14.1,
+   "corrected_ci": [
+    -41.4,
+    12.4
+   ]
+  }
+ },
+ "grade": {
+  "P1_vlabench_steepest": true,
+  "P2_inside": {
+   "vlabench_pi05": false,
+   "libero_pi05": true,
+   "libero_pi0": false,
+   "liberopro_pi05": true,
+   "liberopro_pi0": true,
+   "liberopro_groot": true
+  },
+  "P2": false,
+  "pearson_r": 0.456,
+  "verdict": "FAILS"
+ }
+}

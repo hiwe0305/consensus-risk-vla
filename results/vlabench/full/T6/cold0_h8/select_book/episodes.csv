@@ -1,0 +1,51 @@
+track,task,episode,seed,arm,success,progress_score,intention_score,end_step,max_steps,n_decisions,mean_h,std_h,min_h,max_h,infer_ms_total,server_ms_total,roundtrip_ms_total,render_ms_total,select_ms_total,env_ms_total,wall_s,peak_gpu_mb,error,instruction
+track_6_unseen_texture,select_book,0,0,cold0_h8,1,1.0,1.0,105,200,14,8.0,0.0,8,8,1260.1,1362.3,11032.6,153.7,40.2,2943.7,23.3,6864.4,,Please take the book contract_law_in_japan
+track_6_unseen_texture,select_book,1,1,cold0_h8,1,1.0,1.0,106,200,14,8.0,0.0,8,8,1241.1,1316.9,6328.2,187.1,32.8,2527.5,17.6,6864.4,,Please take the book biopolymer_composites_in_electronics
+track_6_unseen_texture,select_book,2,2,cold0_h8,0,0.0,0.0,157,200,19,8.0,0.0,8,8,1848.8,2029.9,4617.2,337.2,71.9,5287.6,18.0,6864.4,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Please take the book cotton_the_fabric_that_made_the_modern_world
+track_6_unseen_texture,select_book,3,3,cold0_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2309.5,2497.7,11498.6,338.3,102.0,5443.1,23.4,6864.4,,Please take the book contract_law_in_japan
+track_6_unseen_texture,select_book,4,4,cold0_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2388.6,2586.2,10436.0,330.1,63.2,5179.8,24.9,6864.4,,Please take the book steve_jobs
+track_6_unseen_texture,select_book,5,5,cold0_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2432.7,2639.5,6074.6,369.6,82.4,5706.5,18.7,6864.4,,Please take the book the_life_of_samuel_johnson
+track_6_unseen_texture,select_book,6,6,cold0_h8,1,1.0,0.0,63,200,8,8.0,0.0,8,8,763.9,831.7,2436.8,100.5,19.9,1823.0,10.0,6864.4,,Please take the book biopolymer_composites_in_electronics
+track_6_unseen_texture,select_book,7,7,cold0_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2450.1,2696.4,7748.2,359.1,87.7,5149.5,20.3,6864.4,,Please take the book critical_infrastructure_protection_in_homeland_security
+track_6_unseen_texture,select_book,8,8,cold0_h8,1,1.0,1.0,73,200,10,8.0,0.0,8,8,933.7,1017.7,4463.0,123.1,28.9,1933.4,12.5,6864.4,,Please take the book the_life_of_samuel_johnson
+track_6_unseen_texture,select_book,9,9,cold0_h8,1,1.0,1.0,74,200,10,8.0,0.0,8,8,951.9,1026.4,2766.8,173.6,35.4,2101.4,13.2,6864.4,,Please take the book electron_transport_in_quantum_dots
+track_6_unseen_texture,select_book,10,10,cold0_h8,1,1.0,1.0,66,200,9,8.0,0.0,8,8,790.7,839.5,5162.8,93.5,20.7,1461.4,12.8,6864.4,,Please take the book electron_transport_in_quantum_dots
+track_6_unseen_texture,select_book,11,11,cold0_h8,1,1.0,1.0,89,200,12,8.0,0.0,8,8,1163.4,1257.0,3075.7,180.9,38.5,3175.9,14.8,6864.4,,Please take the book steve_jobs
+track_6_unseen_texture,select_book,12,12,cold0_h8,1,1.0,1.0,97,200,13,8.0,0.0,8,8,1158.8,1228.7,5972.4,162.9,37.0,2360.8,16.2,6864.4,,Please take the book cloud_computing
+track_6_unseen_texture,select_book,13,13,cold0_h8,1,1.0,1.0,89,200,12,8.0,0.0,8,8,1035.4,1097.7,5399.6,173.0,28.9,2563.0,18.2,6864.4,,Please take the book critical_infrastructure_protection_in_homeland_security
+track_6_unseen_texture,select_book,14,14,cold0_h8,1,1.0,1.0,90,200,12,8.0,0.0,8,8,1260.6,1362.9,4381.7,226.3,45.2,2761.3,13.3,6864.4,,Please take the book foundamentals_of_molecular_biology
+track_6_unseen_texture,select_book,15,15,cold0_h8,1,1.0,1.0,97,200,13,8.0,0.0,8,8,1172.6,1249.7,4820.3,195.3,36.6,2850.7,16.3,6864.4,,Please take the book data_visualization
+track_6_unseen_texture,select_book,16,16,cold0_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2571.5,2715.2,11207.3,418.2,51.5,6545.2,25.9,6864.4,,Please take the book the_life_of_samuel_johnson
+track_6_unseen_texture,select_book,17,17,cold0_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2420.9,2623.5,8204.4,508.7,74.9,7002.1,23.5,6864.4,,Please take the book the_story_of_american_freedom
+track_6_unseen_texture,select_book,18,18,cold0_h8,1,1.0,1.0,83,200,11,8.0,0.0,8,8,1062.4,1178.8,2562.1,198.4,48.9,2393.4,12.3,6864.4,,Please take the book the_story_of_american_freedom
+track_6_unseen_texture,select_book,19,19,cold0_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2309.7,2448.3,12705.5,375.7,62.9,4823.8,25.6,6864.4,,Please take the book cotton_the_fabric_that_made_the_modern_world
+track_6_unseen_texture,select_book,20,20,cold0_h8,1,1.0,1.0,101,200,13,8.0,0.0,8,8,1270.6,1392.0,1965.6,206.1,62.1,3827.2,13.0,6864.4,,Please take the book steve_jobs
+track_6_unseen_texture,select_book,21,21,cold0_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2301.2,2461.7,11872.5,288.7,67.6,4739.4,24.3,6864.4,,Please take the book cybersecurity
+track_6_unseen_texture,select_book,22,22,cold0_h8,1,1.0,1.0,106,200,14,8.0,0.0,8,8,1419.7,1597.9,3357.2,300.8,38.9,3816.8,15.2,6864.4,,Please take the book cotton_the_fabric_that_made_the_modern_world
+track_6_unseen_texture,select_book,23,23,cold0_h8,1,1.0,1.0,66,200,9,8.0,0.0,8,8,789.5,837.0,4177.8,112.7,25.9,1738.5,11.8,6864.4,,Please take the book foundamentals_of_molecular_biology
+track_6_unseen_texture,select_book,24,24,cold0_h8,1,1.0,1.0,89,200,12,8.0,0.0,8,8,1056.9,1115.2,6111.2,139.3,32.3,2048.9,15.2,6864.4,,Please take the book landmark_cases_in_property_law
+track_6_unseen_texture,select_book,25,25,cold0_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2312.0,2493.9,8441.5,394.6,76.9,7375.1,23.6,6864.4,,Please take the book engineering_biopolymers
+track_6_unseen_texture,select_book,26,26,cold0_h8,1,1.0,1.0,73,200,10,8.0,0.0,8,8,935.5,1032.5,3230.1,132.6,30.9,2280.8,11.4,6864.4,,Please take the book cloud_computing
+track_6_unseen_texture,select_book,27,27,cold0_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2219.0,2359.0,12041.3,287.6,72.0,6119.5,27.1,6864.4,,Please take the book one_hundred_years_of_solitude
+track_6_unseen_texture,select_book,28,28,cold0_h8,1,1.0,1.0,107,200,14,8.0,0.0,8,8,1265.9,1342.9,6837.2,184.4,32.4,2529.8,18.0,6864.4,,Please take the book electron_transport_in_quantum_dots
+track_6_unseen_texture,select_book,29,29,cold0_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2279.0,2438.3,7428.5,360.6,75.5,7662.7,22.9,6864.4,,Please take the book critical_infrastructure_protection_in_homeland_security
+track_6_unseen_texture,select_book,30,30,cold0_h8,0,0.0,0.0,188,200,23,8.0,0.0,8,8,2127.1,2311.2,8994.1,330.9,65.1,5821.3,21.9,6864.4,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Please take the book the_life_of_samuel_johnson
+track_6_unseen_texture,select_book,31,31,cold0_h8,1,1.0,1.0,83,200,11,8.0,0.0,8,8,949.3,1003.5,7243.4,117.9,20.1,1726.6,18.3,6864.4,,Please take the book a_tale_of_two_cities
+track_6_unseen_texture,select_book,32,32,cold0_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2484.1,2662.2,7534.4,430.3,81.5,7419.3,23.0,6864.4,,Please take the book the_life_of_samuel_johnson
+track_6_unseen_texture,select_book,33,33,cold0_h8,1,1.0,1.0,69,200,9,8.0,0.0,8,8,854.1,917.1,2902.9,119.0,28.5,2182.3,12.0,6864.4,,Please take the book foundamentals_of_molecular_biology
+track_6_unseen_texture,select_book,34,34,cold0_h8,1,1.0,1.0,71,200,9,8.0,0.0,8,8,884.6,931.9,4404.3,123.1,20.3,1577.8,14.9,6864.4,,Please take the book cybersecurity
+track_6_unseen_texture,select_book,35,35,cold0_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2393.2,2602.2,8309.5,414.4,94.0,7470.3,22.8,6864.4,,Please take the book steve_jobs
+track_6_unseen_texture,select_book,36,36,cold0_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2411.7,2576.9,8951.6,381.9,76.1,6932.9,22.3,6864.4,,Please take the book data_visualization
+track_6_unseen_texture,select_book,37,37,cold0_h8,0,0.0,0.0,165,200,20,8.0,0.0,8,8,1903.7,2004.0,10864.0,308.4,44.6,3832.3,23.6,6864.4,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Please take the book cotton_the_fabric_that_made_the_modern_world
+track_6_unseen_texture,select_book,38,38,cold0_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2417.1,2614.9,6722.3,373.4,78.1,6514.5,21.3,6864.4,,Please take the book cotton_the_fabric_that_made_the_modern_world
+track_6_unseen_texture,select_book,39,39,cold0_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2326.4,2528.0,10131.9,368.4,69.2,5210.6,22.0,6864.4,,Please take the book steve_jobs
+track_6_unseen_texture,select_book,40,40,cold0_h8,1,1.0,1.0,113,200,15,8.0,0.0,8,8,1354.9,1453.2,6041.9,204.1,33.2,2802.0,17.0,6864.4,,Please take the book flash_mx_bible
+track_6_unseen_texture,select_book,41,41,cold0_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2553.8,2740.7,8238.9,475.5,58.0,6398.1,23.0,6864.4,,Please take the book one_hundred_years_of_solitude
+track_6_unseen_texture,select_book,42,42,cold0_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,2377.2,2575.4,4754.8,429.3,59.8,6876.9,18.2,6864.4,,Please take the book landmark_cases_in_property_law
+track_6_unseen_texture,select_book,43,43,cold0_h8,1,1.0,1.0,89,200,12,8.0,0.0,8,8,1231.4,1294.7,4647.0,130.7,25.7,2028.2,13.1,6864.4,,Please take the book cotton_the_fabric_that_made_the_modern_world
+track_6_unseen_texture,select_book,44,44,cold0_h8,1,1.0,1.0,57,200,8,8.0,0.0,8,8,693.8,741.2,2476.8,105.8,22.1,1448.4,11.0,6864.4,,Please take the book flash_mx_bible
+track_6_unseen_texture,select_book,45,45,cold0_h8,1,1.0,1.0,91,200,12,8.0,0.0,8,8,1152.2,1229.7,3857.5,142.2,28.8,2034.5,13.4,6864.4,,Please take the book a_tale_of_two_cities
+track_6_unseen_texture,select_book,46,46,cold0_h8,1,1.0,1.0,79,200,10,8.0,0.0,8,8,923.8,984.2,2331.5,157.4,29.0,2369.0,11.5,6864.4,,Please take the book a_tale_of_two_cities
+track_6_unseen_texture,select_book,47,47,cold0_h8,1,1.0,1.0,83,200,11,8.0,0.0,8,8,1006.5,1070.3,1606.9,203.7,39.3,2736.6,11.5,6864.4,,Please take the book foundamentals_of_molecular_biology
+track_6_unseen_texture,select_book,48,48,cold0_h8,1,1.0,1.0,82,200,11,8.0,0.0,8,8,961.6,1017.7,4193.5,125.8,25.3,1900.8,12.7,6864.4,,Please take the book steve_jobs
+track_6_unseen_texture,select_book,49,49,cold0_h8,1,1.0,1.0,70,200,9,8.0,0.0,8,8,863.5,935.5,1283.1,117.4,34.1,2128.3,10.4,6864.4,,Please take the book one_hundred_years_of_solitude

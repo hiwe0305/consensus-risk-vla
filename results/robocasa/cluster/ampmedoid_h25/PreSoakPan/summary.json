@@ -1,0 +1,10 @@
+{
+  "arm": "ampmedoid_h25",
+  "episodes": 50,
+  "success_rate": 0.4,
+  "mean_h": 25.0,
+  "tasks": {
+    "PreSoakPan": 0.4
+  },
+  "synthetic_dry_run": false
+}

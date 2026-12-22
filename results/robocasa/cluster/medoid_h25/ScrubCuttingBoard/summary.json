@@ -1,0 +1,10 @@
+{
+  "arm": "medoid_h25",
+  "episodes": 50,
+  "success_rate": 0.02,
+  "mean_h": 25.0,
+  "tasks": {
+    "ScrubCuttingBoard": 0.02
+  },
+  "synthetic_dry_run": false
+}

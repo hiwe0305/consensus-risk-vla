@@ -1,0 +1,51 @@
+track,task,episode,seed,arm,success,progress_score,intention_score,end_step,max_steps,n_decisions,mean_h,std_h,min_h,max_h,infer_ms_total,server_ms_total,roundtrip_ms_total,render_ms_total,select_ms_total,env_ms_total,wall_s,peak_gpu_mb,error,instruction
+track_2_cross_category,select_chemistry_tube,0,0,egc_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,2297.6,2418.3,14979.4,275.2,200.2,7080.1,31.1,6892.2,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,1,1,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2338.5,2474.3,9449.1,257.9,259.4,7978.6,25.2,6892.2,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,2,2,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2880.9,3021.5,14482.5,356.2,235.7,4958.9,26.5,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,3,3,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2678.2,2818.4,12991.2,314.8,203.9,5055.9,24.7,6892.2,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,4,4,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2814.9,2940.3,13966.5,384.4,231.1,6892.5,27.9,6892.2,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,5,5,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2471.3,2593.5,13296.1,291.1,204.4,5154.2,25.8,6892.2,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,6,6,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2939.4,3062.7,15980.9,335.4,225.5,5184.5,27.1,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,7,7,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2419.4,2555.8,13119.7,318.6,268.9,5459.0,24.3,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,8,8,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,3154.1,3300.9,13783.0,405.5,215.8,6625.0,28.3,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,9,9,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2934.8,3090.0,12555.0,302.7,261.9,6671.7,25.7,6892.2,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,10,10,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2524.5,2645.6,16483.8,297.8,241.5,5148.2,27.4,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,11,11,egc_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,2272.4,2431.8,8443.0,290.2,288.4,7395.2,23.8,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,12,12,egc_h8,1,1.0,0.0,161,200,21,8.0,0.0,8,8,1784.9,1873.0,12159.1,231.2,164.3,4803.8,24.2,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,13,13,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2705.4,2851.9,13892.2,289.4,208.9,5518.5,26.5,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,14,14,egc_h8,0,0.0,0.0,118,200,14,8.0,0.0,8,8,2431.3,2522.6,6453.8,209.7,157.7,3909.6,18.7,6892.2,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,15,15,egc_h8,1,1.0,0.0,78,200,10,8.0,0.0,8,8,1167.1,1210.8,5933.8,138.4,81.0,1975.7,14.2,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,16,16,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2381.2,2495.1,14886.9,265.4,190.3,4597.6,25.8,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,17,17,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2426.5,2573.2,12648.9,266.1,249.4,6329.5,25.3,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,18,18,egc_h8,0,0.0,0.0,139,200,17,8.0,0.0,8,8,1468.1,1541.0,8217.0,180.2,151.1,4537.7,20.4,6892.2,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,19,19,egc_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,2378.9,2521.1,11418.6,324.0,232.5,5135.5,22.5,6892.2,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,20,20,egc_h8,1,1.0,0.0,70,200,9,8.0,0.0,8,8,910.5,953.3,5006.3,111.3,71.9,2086.5,13.4,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,21,21,egc_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,2288.1,2457.7,8686.1,283.4,245.7,7580.2,22.6,6892.2,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,22,22,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2227.1,2338.8,15385.0,291.0,208.3,6642.7,28.3,6892.2,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,23,23,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2233.6,2368.9,12048.4,290.2,216.0,6106.7,26.2,6892.2,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,24,24,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2210.8,2338.4,10537.9,350.0,248.2,7896.6,26.0,6892.2,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,25,25,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2211.0,2323.5,12473.5,279.3,222.0,5670.2,26.0,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,26,26,egc_h8,1,1.0,0.0,79,200,10,8.0,0.0,8,8,999.7,1090.3,3597.2,121.0,100.9,2363.2,11.6,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,27,27,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2832.2,2986.2,13736.9,512.0,221.0,5897.0,27.4,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,28,28,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2771.1,2887.8,15374.0,439.7,217.8,7264.5,28.8,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,29,29,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2174.7,2286.0,13638.7,252.0,173.5,5616.2,26.7,6892.2,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,30,30,egc_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,2237.0,2362.3,8579.5,335.1,217.1,6049.9,21.4,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,31,31,egc_h8,1,1.0,0.0,74,200,10,8.0,0.0,8,8,926.9,972.6,5749.3,132.9,66.3,2394.7,15.2,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,32,32,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2163.5,2276.0,12706.8,271.9,209.0,6098.9,25.5,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,33,33,egc_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,2289.8,2429.5,12065.7,274.3,218.6,6289.6,25.1,6892.2,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,34,34,egc_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,2218.1,2351.5,11085.4,278.7,228.1,6080.0,25.0,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,35,35,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2235.2,2364.3,11518.4,255.7,190.2,6716.8,24.6,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,36,36,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2179.4,2299.2,11226.1,285.4,213.9,5307.7,22.3,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,37,37,egc_h8,1,1.0,0.0,63,200,8,8.0,0.0,8,8,717.9,754.6,4350.1,81.5,66.7,1567.3,11.4,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,38,38,egc_h8,1,1.0,0.0,70,200,9,8.0,0.0,8,8,820.4,873.3,4663.2,77.3,67.1,1671.2,12.4,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,39,39,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2224.2,2352.8,13779.4,222.3,202.6,4775.6,26.0,6892.2,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,40,40,egc_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,2167.3,2277.1,14142.8,248.8,179.4,6444.1,28.0,6892.2,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,41,41,egc_h8,1,1.0,0.0,82,200,11,8.0,0.0,8,8,925.4,970.5,6978.5,94.8,78.3,1840.5,16.0,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,42,42,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2151.6,2276.2,13796.6,231.3,198.3,5335.5,25.3,6892.2,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,43,43,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2261.4,2400.6,14872.9,229.0,195.1,5359.3,28.7,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,44,44,egc_h8,1,1.0,0.0,76,200,10,8.0,0.0,8,8,866.7,907.7,5606.0,103.4,72.1,2195.6,15.3,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,45,45,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2197.5,2311.9,12778.6,267.3,198.3,6181.6,25.0,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,46,46,egc_h8,0,0.5,0.0,200,200,25,8.0,0.0,8,8,2219.2,2400.6,9209.4,290.2,249.5,5997.2,21.7,6892.2,,Take out the K2CrO4 solution
+track_2_cross_category,select_chemistry_tube,47,47,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2426.1,2571.5,11107.7,413.4,240.0,7112.4,24.6,6892.2,,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,48,48,egc_h8,0,0.0,0.0,188,200,23,8.0,0.0,8,8,2180.5,2296.9,11361.8,216.3,216.4,4793.0,22.3,6892.2,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Take out the I2 solution
+track_2_cross_category,select_chemistry_tube,49,49,egc_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2160.6,2278.7,13738.0,240.3,194.7,4749.0,25.0,6892.2,,Take out the K2CrO4 solution

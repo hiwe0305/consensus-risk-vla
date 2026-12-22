@@ -1,0 +1,51 @@
+track,task,episode,seed,arm,success,progress_score,intention_score,end_step,max_steps,n_decisions,mean_h,std_h,min_h,max_h,infer_ms_total,server_ms_total,roundtrip_ms_total,render_ms_total,select_ms_total,env_ms_total,wall_s,peak_gpu_mb,error,instruction
+track_2_cross_category,select_mahjong,0,0,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2384.7,2499.0,6900.9,273.9,199.5,8092.7,22.9,7102.4,,Pick up the mahjong of 5 man
+track_2_cross_category,select_mahjong,1,1,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2444.7,2574.6,6645.8,254.8,196.1,7929.3,20.1,7102.4,,Pick up the mahjong of 2 sou
+track_2_cross_category,select_mahjong,2,2,medoid_h8,1,1.0,1.0,121,200,16,8.0,0.0,8,8,1518.6,1592.7,4904.0,157.0,119.4,4336.0,15.1,7102.4,,Pick up the mahjong of 8 sou
+track_2_cross_category,select_mahjong,3,3,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2475.7,2599.2,6631.6,268.7,189.8,7362.4,19.8,7102.4,,Pick up the mahjong of 2 sou
+track_2_cross_category,select_mahjong,4,4,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2472.3,2586.8,7068.8,283.1,179.5,6993.7,20.1,7102.4,,Pick up the mahjong of 2 sou
+track_2_cross_category,select_mahjong,5,5,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2396.8,2533.5,7083.3,267.0,204.2,7306.5,20.3,7102.4,,Pick up the mahjong of 5 man
+track_2_cross_category,select_mahjong,6,6,medoid_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2419.2,2533.5,7630.1,282.7,174.9,6357.5,19.9,7102.4,,Pick up the mahjong of 4 sou
+track_2_cross_category,select_mahjong,7,7,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2492.8,2611.7,4611.2,256.3,211.6,7867.5,18.4,7102.4,,Pick up the mahjong of 4 sou
+track_2_cross_category,select_mahjong,8,8,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2419.0,2545.5,6564.0,235.5,200.7,7622.9,20.1,7102.4,,Pick up the mahjong of 4 sou
+track_2_cross_category,select_mahjong,9,9,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2427.2,2553.9,5990.4,251.6,192.7,7913.8,19.5,7102.4,,Pick up the mahjong of 7 pin
+track_2_cross_category,select_mahjong,10,10,medoid_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2459.1,2575.1,7275.9,302.2,214.3,9566.8,23.3,7102.4,,Pick up the mahjong of 2 sou
+track_2_cross_category,select_mahjong,11,11,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2519.9,2635.0,8372.3,262.7,178.3,6809.0,21.0,7102.4,,Pick up the mahjong of 5 man
+track_2_cross_category,select_mahjong,12,12,medoid_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2467.7,2589.0,7755.2,256.7,180.8,7034.0,21.2,7102.4,,Pick up the mahjong of 3 pin
+track_2_cross_category,select_mahjong,13,13,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2441.8,2563.7,5334.0,256.2,192.8,7990.0,19.3,7102.4,,Pick up the mahjong of 7 pin
+track_2_cross_category,select_mahjong,14,14,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2549.6,2660.7,8311.4,268.8,216.1,7233.6,21.5,7102.4,,Pick up the mahjong of 4 sou
+track_2_cross_category,select_mahjong,15,15,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2482.0,2610.3,6477.7,269.2,190.6,7249.9,19.5,7102.4,,Pick up the mahjong of 1 pin
+track_2_cross_category,select_mahjong,16,16,medoid_h8,1,1.0,1.0,86,200,11,8.0,0.0,8,8,1112.2,1166.3,2387.4,95.9,102.2,3126.8,11.3,7102.4,,Pick up the mahjong of 7 pin
+track_2_cross_category,select_mahjong,17,17,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2379.2,2492.2,6390.6,283.5,200.6,9109.9,21.5,7102.4,,Pick up the mahjong of 1 pin
+track_2_cross_category,select_mahjong,18,18,medoid_h8,1,1.0,1.0,97,200,13,8.0,0.0,8,8,1268.0,1330.0,3053.7,136.8,102.3,3744.9,12.2,7102.4,,Pick up the mahjong of 2 sou
+track_2_cross_category,select_mahjong,19,19,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2473.3,2598.2,6063.0,287.6,218.3,7450.3,19.9,7102.4,,Pick up the mahjong of 1 man
+track_2_cross_category,select_mahjong,20,20,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2501.4,2619.3,7329.8,286.8,189.9,9156.3,22.4,7102.4,,Pick up the mahjong of 3 man
+track_2_cross_category,select_mahjong,21,21,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2399.5,2514.4,7798.5,259.9,187.0,7992.9,22.2,7102.4,,Pick up the mahjong of 8 sou
+track_2_cross_category,select_mahjong,22,22,medoid_h8,1,1.0,1.0,88,200,11,8.0,0.0,8,8,1063.4,1118.1,2591.9,127.7,91.7,3358.6,11.5,7102.4,,Pick up the mahjong of 3 pin
+track_2_cross_category,select_mahjong,23,23,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2480.5,2586.8,7346.6,264.3,182.5,7081.8,21.0,7102.4,,Pick up the mahjong of 9 pin
+track_2_cross_category,select_mahjong,24,24,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2507.9,2626.4,6751.2,319.6,212.4,7148.5,19.6,7102.4,,Pick up the mahjong of 1 man
+track_2_cross_category,select_mahjong,25,25,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2545.4,2673.0,6550.2,308.1,196.9,8210.2,20.5,7102.4,,Pick up the mahjong of 9 man
+track_2_cross_category,select_mahjong,26,26,medoid_h8,1,1.0,1.0,84,200,11,8.0,0.0,8,8,1099.3,1151.8,2793.8,107.7,86.6,3056.3,11.6,7102.4,,Pick up the mahjong of 2 sou
+track_2_cross_category,select_mahjong,27,27,medoid_h8,1,1.0,1.0,89,200,12,8.0,0.0,8,8,1157.4,1214.8,3992.8,128.0,105.0,3343.4,13.4,7102.4,,Pick up the mahjong of 8 sou
+track_2_cross_category,select_mahjong,28,28,medoid_h8,1,1.0,1.0,105,200,14,8.0,0.0,8,8,1427.1,1494.5,2536.0,156.4,125.9,4320.2,12.6,7102.4,,Pick up the mahjong of 1 pin
+track_2_cross_category,select_mahjong,29,29,medoid_h8,1,1.0,1.0,117,200,15,8.0,0.0,8,8,1423.9,1490.6,5091.8,163.2,125.7,4665.9,15.4,7102.4,,Pick up the mahjong of 3 man
+track_2_cross_category,select_mahjong,30,30,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2500.9,2614.5,6790.8,281.7,186.0,7752.6,20.4,7102.4,,Pick up the mahjong of 9 man
+track_2_cross_category,select_mahjong,31,31,medoid_h8,0,0.0,0.0,198,200,24,8.0,0.0,8,8,2367.3,2485.0,5484.5,275.8,205.1,8418.0,20.3,7102.4,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Pick up the mahjong of 3 man
+track_2_cross_category,select_mahjong,32,32,medoid_h8,1,1.0,1.0,98,200,13,8.0,0.0,8,8,1228.8,1292.1,3043.0,140.1,108.4,3913.9,12.5,7102.4,,Pick up the mahjong of 5 man
+track_2_cross_category,select_mahjong,33,33,medoid_h8,1,1.0,1.0,91,200,12,8.0,0.0,8,8,1278.9,1336.4,4284.4,115.9,95.2,3022.1,12.8,7102.4,,Pick up the mahjong of 7 pin
+track_2_cross_category,select_mahjong,34,34,medoid_h8,1,1.0,1.0,92,200,12,8.0,0.0,8,8,1140.5,1194.7,5047.5,120.2,83.2,3109.9,14.1,7102.4,,Pick up the mahjong of 9 pin
+track_2_cross_category,select_mahjong,35,35,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2484.1,2604.0,7163.7,245.5,176.3,7919.9,20.8,7102.4,,Pick up the mahjong of 5 man
+track_2_cross_category,select_mahjong,36,36,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2395.2,2513.5,6511.5,243.6,195.5,7912.6,20.9,7102.4,,Pick up the mahjong of 9 pin
+track_2_cross_category,select_mahjong,37,37,medoid_h8,0,0.0,0.0,99,200,12,8.0,0.0,8,8,1147.5,1202.0,2915.6,139.3,97.9,3877.0,12.6,7102.4,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Pick up the mahjong of 6 sou
+track_2_cross_category,select_mahjong,38,38,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2441.4,2559.2,8488.9,257.2,188.2,6765.1,21.9,7102.4,,Pick up the mahjong of 1 man
+track_2_cross_category,select_mahjong,39,39,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2453.6,2569.6,6678.2,272.6,199.4,6999.8,20.0,7102.4,,Pick up the mahjong of 7 pin
+track_2_cross_category,select_mahjong,40,40,medoid_h8,1,1.0,1.0,85,200,11,8.0,0.0,8,8,1044.2,1089.7,3593.8,107.4,84.2,3100.3,12.2,7102.4,,Pick up the mahjong of 9 man
+track_2_cross_category,select_mahjong,41,41,medoid_h8,0,0.0,0.0,76,200,9,8.0,0.0,8,8,993.7,1039.3,2828.3,83.6,59.6,2459.6,12.0,7102.4,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Pick up the mahjong of 3 pin
+track_2_cross_category,select_mahjong,42,42,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2504.4,2613.9,7730.5,256.1,175.0,7282.5,21.0,7102.4,,Pick up the mahjong of 3 man
+track_2_cross_category,select_mahjong,43,43,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2557.7,2677.5,7799.4,277.8,222.6,8885.1,23.1,7102.4,,Pick up the mahjong of 1 pin
+track_2_cross_category,select_mahjong,44,44,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2459.3,2582.3,5686.3,253.9,205.3,7472.9,19.6,7102.4,,Pick up the mahjong of 9 man
+track_2_cross_category,select_mahjong,45,45,medoid_h8,1,1.0,1.0,109,200,14,8.0,0.0,8,8,1354.1,1417.9,1835.2,137.5,105.3,3746.1,11.1,7102.4,,Pick up the mahjong of 6 sou
+track_2_cross_category,select_mahjong,46,46,medoid_h8,0,0.0,0.0,119,200,14,8.0,0.0,8,8,1413.2,1475.4,2811.7,154.0,97.2,3740.0,12.5,7102.4,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Pick up the mahjong of 1 man
+track_2_cross_category,select_mahjong,47,47,medoid_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,2473.4,2591.1,4301.2,232.0,194.3,7713.3,17.8,7102.4,,Pick up the mahjong of 3 pin
+track_2_cross_category,select_mahjong,48,48,medoid_h8,1,1.0,1.0,102,200,13,8.0,0.0,8,8,1274.4,1328.6,1988.9,114.8,90.1,3650.5,10.9,7102.4,,Pick up the mahjong of 5 man
+track_2_cross_category,select_mahjong,49,49,medoid_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2451.7,2577.9,3662.0,188.5,169.5,7085.3,16.3,7102.4,,Pick up the mahjong of 4 sou

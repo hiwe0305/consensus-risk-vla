@@ -1,0 +1,55 @@
+{
+ "note": "S13, post hoc, descriptive: Proposition 3 sufficient condition C > 2 sqrt(h) ||x_m - xbar||_F",
+ "vlabench_pi05_h8": {
+  "decisions": 44514,
+  "squared": {
+   "certified": 0.0,
+   "contracted": 0.6655,
+   "median_gap_ratio": 0.056
+  },
+  "paper_d": {
+   "certified": 0.0,
+   "contracted": 0.637,
+   "median_gap_ratio": 0.041
+  }
+ },
+ "libero_pi05_h8": {
+  "decisions": 17184,
+  "squared": {
+   "certified": 0.0,
+   "contracted": 0.5647,
+   "median_gap_ratio": 0.01
+  },
+  "paper_d": {
+   "certified": 0.0,
+   "contracted": 0.5452,
+   "median_gap_ratio": 0.009
+  }
+ },
+ "robocasa_pi05_h25": {
+  "decisions": 16978,
+  "squared": {
+   "certified": 0.0,
+   "contracted": 0.8182,
+   "median_gap_ratio": 0.027
+  },
+  "paper_d": {
+   "certified": 0.0,
+   "contracted": 0.8639,
+   "median_gap_ratio": 0.023
+  }
+ },
+ "robocasa_pi05_h50": {
+  "decisions": 16413,
+  "squared": {
+   "certified": 0.0,
+   "contracted": 0.7997,
+   "median_gap_ratio": 0.016
+  },
+  "paper_d": {
+   "certified": 0.0,
+   "contracted": 0.8245,
+   "median_gap_ratio": 0.014
+  }
+ }
+}

@@ -1,0 +1,593 @@
+{
+ "vlabench_other9": {
+  "episodes": 2210,
+  "decisions": 44514,
+  "contested_decisions": 8862,
+  "medoid": {
+   "path_ratio": [
+    0.9381,
+    0.9333,
+    0.943
+   ],
+   "R_rel": [
+    0.7678,
+    0.7662,
+    0.7693
+   ],
+   "off_majority": 0.256,
+   "off_majority_skip_ties": 0.2284,
+   "agree": 1.0
+  },
+  "ampmedoid": {
+   "path_ratio": [
+    1.0156,
+    1.0126,
+    1.0184
+   ],
+   "R_rel": [
+    0.8004,
+    0.7988,
+    0.8019
+   ],
+   "off_majority": 0.264,
+   "off_majority_skip_ties": 0.2401,
+   "agree": 0.412
+  },
+  "GRIP": {
+   "path_ratio": [
+    0.9464,
+    0.942,
+    0.9505
+   ],
+   "R_rel": [
+    0.7697,
+    0.7681,
+    0.7713
+   ],
+   "off_majority": 0.2072,
+   "off_majority_skip_ties": 0.1768,
+   "agree": 0.9551
+  },
+  "RCM": {
+   "path_ratio": [
+    0.9849,
+    0.9815,
+    0.9884
+   ],
+   "R_rel": [
+    0.7886,
+    0.7872,
+    0.7902
+   ],
+   "off_majority": 0.2604,
+   "off_majority_skip_ties": 0.2367,
+   "agree": 0.5449
+  },
+  "SAM": {
+   "path_ratio": [
+    0.9971,
+    0.9946,
+    0.9994
+   ],
+   "R_rel": [
+    0.7902,
+    0.7887,
+    0.7917
+   ],
+   "off_majority": 0.2619,
+   "off_majority_skip_ties": 0.2372,
+   "agree": 0.5106
+  },
+  "RCM+GRIP": {
+   "path_ratio": [
+    0.9904,
+    0.9871,
+    0.9935
+   ],
+   "R_rel": [
+    0.7902,
+    0.7886,
+    0.7918
+   ],
+   "off_majority": 0.2154,
+   "off_majority_skip_ties": 0.1896,
+   "agree": 0.5365
+  },
+  "SAM+GRIP": {
+   "path_ratio": [
+    1.0002,
+    0.9977,
+    1.0027
+   ],
+   "R_rel": [
+    0.7919,
+    0.7903,
+    0.7934
+   ],
+   "off_majority": 0.208,
+   "off_majority_skip_ties": 0.1792,
+   "agree": 0.5003
+  }
+ },
+ "vlabench_toy": {
+  "episodes": 250,
+  "decisions": 5772,
+  "contested_decisions": 1636,
+  "medoid": {
+   "path_ratio": [
+    0.8928,
+    0.8795,
+    0.9053
+   ],
+   "R_rel": [
+    0.7588,
+    0.755,
+    0.7626
+   ],
+   "off_majority": 0.3075,
+   "off_majority_skip_ties": 0.2775,
+   "agree": 1.0
+  },
+  "ampmedoid": {
+   "path_ratio": [
+    1.0025,
+    0.9953,
+    1.0097
+   ],
+   "R_rel": [
+    0.7952,
+    0.7911,
+    0.7993
+   ],
+   "off_majority": 0.3087,
+   "off_majority_skip_ties": 0.2818,
+   "agree": 0.4025
+  },
+  "GRIP": {
+   "path_ratio": [
+    0.9031,
+    0.8902,
+    0.9152
+   ],
+   "R_rel": [
+    0.7621,
+    0.758,
+    0.7658
+   ],
+   "off_majority": 0.2561,
+   "off_majority_skip_ties": 0.2249,
+   "agree": 0.9295
+  },
+  "RCM": {
+   "path_ratio": [
+    0.9606,
+    0.9504,
+    0.9704
+   ],
+   "R_rel": [
+    0.7877,
+    0.7841,
+    0.7915
+   ],
+   "off_majority": 0.305,
+   "off_majority_skip_ties": 0.2793,
+   "agree": 0.5281
+  },
+  "SAM": {
+   "path_ratio": [
+    0.9918,
+    0.986,
+    0.9978
+   ],
+   "R_rel": [
+    0.7896,
+    0.7856,
+    0.7936
+   ],
+   "off_majority": 0.3172,
+   "off_majority_skip_ties": 0.2873,
+   "agree": 0.4953
+  },
+  "RCM+GRIP": {
+   "path_ratio": [
+    0.9708,
+    0.9605,
+    0.9808
+   ],
+   "R_rel": [
+    0.7908,
+    0.7873,
+    0.7945
+   ],
+   "off_majority": 0.2543,
+   "off_majority_skip_ties": 0.2304,
+   "agree": 0.5241
+  },
+  "SAM+GRIP": {
+   "path_ratio": [
+    0.9965,
+    0.9904,
+    1.0026
+   ],
+   "R_rel": [
+    0.7918,
+    0.7875,
+    0.7957
+   ],
+   "off_majority": 0.2482,
+   "off_majority_skip_ties": 0.2182,
+   "agree": 0.4842
+  }
+ },
+ "libero10": {
+  "episodes": 500,
+  "decisions": 16771,
+  "contested_decisions": 2431,
+  "medoid": {
+   "path_ratio": [
+    0.9981,
+    0.9976,
+    0.9986
+   ],
+   "R_rel": [
+    0.8019,
+    0.8005,
+    0.8033
+   ],
+   "off_majority": 0.2513,
+   "off_majority_skip_ties": 0.2102,
+   "agree": 1.0
+  },
+  "ampmedoid": {
+   "path_ratio": [
+    1.0155,
+    1.0151,
+    1.016
+   ],
+   "R_rel": [
+    0.8313,
+    0.8295,
+    0.833
+   ],
+   "off_majority": 0.3019,
+   "off_majority_skip_ties": 0.2694,
+   "agree": 0.4171
+  },
+  "GRIP": {
+   "path_ratio": [
+    0.9983,
+    0.9978,
+    0.9987
+   ],
+   "R_rel": [
+    0.8027,
+    0.8013,
+    0.8041
+   ],
+   "off_majority": 0.2546,
+   "off_majority_skip_ties": 0.2131,
+   "agree": 0.9779
+  },
+  "RCM": {
+   "path_ratio": [
+    1.0001,
+    0.9998,
+    1.0004
+   ],
+   "R_rel": [
+    0.8026,
+    0.8012,
+    0.8039
+   ],
+   "off_majority": 0.2596,
+   "off_majority_skip_ties": 0.2123,
+   "agree": 0.7351
+  },
+  "SAM": {
+   "path_ratio": [
+    1.0003,
+    1.0001,
+    1.0006
+   ],
+   "R_rel": [
+    0.808,
+    0.8065,
+    0.8094
+   ],
+   "off_majority": 0.2501,
+   "off_majority_skip_ties": 0.2094,
+   "agree": 0.7048
+  },
+  "RCM+GRIP": {
+   "path_ratio": [
+    1.0002,
+    1.0,
+    1.0005
+   ],
+   "R_rel": [
+    0.8031,
+    0.8017,
+    0.8045
+   ],
+   "off_majority": 0.2472,
+   "off_majority_skip_ties": 0.2028,
+   "agree": 0.7304
+  },
+  "SAM+GRIP": {
+   "path_ratio": [
+    1.0003,
+    1.0001,
+    1.0006
+   ],
+   "R_rel": [
+    0.8087,
+    0.8072,
+    0.8102
+   ],
+   "off_majority": 0.2435,
+   "off_majority_skip_ties": 0.2016,
+   "agree": 0.7005
+  }
+ },
+ "robocasa_h50": {
+  "episodes": 500,
+  "decisions": 16413,
+  "contested_decisions": 8050,
+  "medoid": {
+   "path_ratio": [
+    0.8197,
+    0.8086,
+    0.8305
+   ],
+   "R_rel": [
+    0.778,
+    0.7745,
+    0.7816
+   ],
+   "off_majority": 0.472,
+   "off_majority_skip_ties": 0.4355,
+   "agree": 1.0
+  },
+  "ampmedoid": {
+   "path_ratio": [
+    1.0261,
+    1.0212,
+    1.0308
+   ],
+   "R_rel": [
+    0.8339,
+    0.8309,
+    0.8367
+   ],
+   "off_majority": 0.4843,
+   "off_majority_skip_ties": 0.4468,
+   "agree": 0.3303
+  },
+  "GRIP": {
+   "path_ratio": [
+    0.8515,
+    0.8416,
+    0.8621
+   ],
+   "R_rel": [
+    0.8048,
+    0.8005,
+    0.8092
+   ],
+   "off_majority": 0.3487,
+   "off_majority_skip_ties": 0.2825,
+   "agree": 0.7563
+  },
+  "RCM": {
+   "path_ratio": [
+    0.9929,
+    0.9883,
+    0.9973
+   ],
+   "R_rel": [
+    0.8328,
+    0.8305,
+    0.8352
+   ],
+   "off_majority": 0.4835,
+   "off_majority_skip_ties": 0.4422,
+   "agree": 0.4313
+  },
+  "SAM": {
+   "path_ratio": [
+    0.9776,
+    0.9724,
+    0.9823
+   ],
+   "R_rel": [
+    0.8131,
+    0.81,
+    0.8161
+   ],
+   "off_majority": 0.4703,
+   "off_majority_skip_ties": 0.4329,
+   "agree": 0.4967
+  },
+  "RCM+GRIP": {
+   "path_ratio": [
+    1.0001,
+    0.995,
+    1.0052
+   ],
+   "R_rel": [
+    0.8531,
+    0.8499,
+    0.8563
+   ],
+   "off_majority": 0.3487,
+   "off_majority_skip_ties": 0.2832,
+   "agree": 0.3903
+  },
+  "SAM+GRIP": {
+   "path_ratio": [
+    0.9739,
+    0.968,
+    0.9792
+   ],
+   "R_rel": [
+    0.8343,
+    0.8306,
+    0.8379
+   ],
+   "off_majority": 0.3508,
+   "off_majority_skip_ties": 0.2832,
+   "agree": 0.4337
+  }
+ },
+ "robocasa_h25": {
+  "episodes": 250,
+  "decisions": 16978,
+  "contested_decisions": 6226,
+  "medoid": {
+   "path_ratio": [
+    0.748,
+    0.7298,
+    0.7655
+   ],
+   "R_rel": [
+    0.754,
+    0.7485,
+    0.7592
+   ],
+   "off_majority": 0.3357,
+   "off_majority_skip_ties": 0.3177,
+   "agree": 1.0
+  },
+  "ampmedoid": {
+   "path_ratio": [
+    1.0122,
+    1.0047,
+    1.019
+   ],
+   "R_rel": [
+    0.8199,
+    0.8159,
+    0.8239
+   ],
+   "off_majority": 0.3185,
+   "off_majority_skip_ties": 0.2957,
+   "agree": 0.3017
+  },
+  "GRIP": {
+   "path_ratio": [
+    0.7655,
+    0.7476,
+    0.7832
+   ],
+   "R_rel": [
+    0.7655,
+    0.7595,
+    0.7711
+   ],
+   "off_majority": 0.1905,
+   "off_majority_skip_ties": 0.1515,
+   "agree": 0.8512
+  },
+  "RCM": {
+   "path_ratio": [
+    0.9722,
+    0.9667,
+    0.9779
+   ],
+   "R_rel": [
+    0.8195,
+    0.8167,
+    0.8222
+   ],
+   "off_majority": 0.3238,
+   "off_majority_skip_ties": 0.302,
+   "agree": 0.4099
+  },
+  "SAM": {
+   "path_ratio": [
+    0.949,
+    0.9398,
+    0.9575
+   ],
+   "R_rel": [
+    0.7955,
+    0.791,
+    0.7998
+   ],
+   "off_majority": 0.3156,
+   "off_majority_skip_ties": 0.2959,
+   "agree": 0.4746
+  },
+  "RCM+GRIP": {
+   "path_ratio": [
+    0.9765,
+    0.9704,
+    0.9822
+   ],
+   "R_rel": [
+    0.8284,
+    0.8252,
+    0.8315
+   ],
+   "off_majority": 0.1879,
+   "off_majority_skip_ties": 0.1476,
+   "agree": 0.3968
+  },
+  "SAM+GRIP": {
+   "path_ratio": [
+    0.9507,
+    0.942,
+    0.959
+   ],
+   "R_rel": [
+    0.8057,
+    0.8007,
+    0.8104
+   ],
+   "off_majority": 0.1911,
+   "off_majority_skip_ties": 0.1516,
+   "agree": 0.4438
+  }
+ },
+ "rule": {
+  "checks": {
+   "GRIP": {
+    "P1": false,
+    "P2": true,
+    "P3": true,
+    "P4": false
+   },
+   "RCM": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": false
+   },
+   "SAM": {
+    "P1": false,
+    "P2": true,
+    "P3": true,
+    "P4": false
+   },
+   "RCM+GRIP": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": false
+   },
+   "SAM+GRIP": {
+    "P1": false,
+    "P2": true,
+    "P3": true,
+    "P4": false
+   }
+  },
+  "passing_all": [],
+  "passing_P1_P3": [
+   "RCM",
+   "RCM+GRIP"
+  ],
+  "winner": "RCM",
+  "winner_fixes_gripper": false
+ }
+}

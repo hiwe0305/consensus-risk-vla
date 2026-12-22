@@ -1,0 +1,51 @@
+track,task,episode,seed,arm,success,progress_score,intention_score,end_step,max_steps,n_decisions,mean_h,std_h,min_h,max_h,infer_ms_total,server_ms_total,roundtrip_ms_total,render_ms_total,select_ms_total,env_ms_total,wall_s,peak_gpu_mb,error,instruction
+track_3_common_sense,select_fruit,0,0,mean_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2471.1,2607.9,7081.3,325.6,204.1,4721.5,18.7,6912.1,, I want a fruit that can be easily peeled by hand.
+track_3_common_sense,select_fruit,1,1,mean_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2527.0,2646.0,8322.6,305.1,224.5,5053.1,20.2,6912.1,, I need a fruit that is often eaten as a snack during sports for instant energy.
+track_3_common_sense,select_fruit,2,2,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2467.4,2594.4,6454.6,271.3,222.5,5659.3,17.6,6912.1,, I want a fruit that is known for its high potassium content.
+track_3_common_sense,select_fruit,3,3,mean_h8,1,1.0,1.0,149,200,19,8.0,0.0,8,8,1887.5,1988.8,6572.3,273.5,168.3,4147.3,17.9,6912.1,, Please fetch a fruit that is commonly used in desserts for its mild and sweet flavor.
+track_3_common_sense,select_fruit,4,4,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2478.2,2606.8,6718.0,306.6,225.5,6467.7,19.7,6912.1,, I want a fruit that is round and has a vibrant orange color.
+track_3_common_sense,select_fruit,5,5,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2402.9,2521.8,6253.8,348.8,220.2,7743.5,20.5,6912.1,, I want a fruit that is known for its smooth and juicy texture.
+track_3_common_sense,select_fruit,6,6,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2465.3,2590.3,7666.5,316.5,228.3,5038.1,20.0,6912.1,, I need the fruit that has a distinct bell shape.
+track_3_common_sense,select_fruit,7,7,mean_h8,1,1.0,1.0,144,200,18,8.0,0.0,8,8,1762.5,1851.3,4489.8,207.0,168.9,3557.2,13.2,6912.1,, I need a citrus fruit to make fresh juice.
+track_3_common_sense,select_fruit,8,8,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2447.4,2571.6,9068.7,304.3,213.7,4754.8,19.5,6912.1,," I want a fruit that can be green, red, or yellow when ripe."
+track_3_common_sense,select_fruit,9,9,mean_h8,1,1.0,1.0,161,200,21,8.0,0.0,8,8,2044.7,2147.2,4744.0,247.2,202.9,3979.0,14.6,6912.1,, I want a fruit that is the easiest to peel without any tools.
+track_3_common_sense,select_fruit,10,10,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2626.9,2760.9,7434.0,332.8,211.6,5455.7,18.6,6912.1,, I need a fruit with segments that can be easily separated.
+track_3_common_sense,select_fruit,11,11,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2530.6,2663.6,5981.0,342.9,220.6,6104.7,18.2,6912.1,, I want a fruit that is commonly used in making pies.
+track_3_common_sense,select_fruit,12,12,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2522.7,2639.7,9744.1,853.8,196.3,4938.9,22.6,6912.1,, I want a fruit that is commonly used to make pies.
+track_3_common_sense,select_fruit,13,13,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2396.8,2505.5,9111.3,277.9,208.3,4348.6,19.6,6912.1,, I want a fruit that can be made into a cider popular during the fall season.
+track_3_common_sense,select_fruit,14,14,mean_h8,1,1.0,1.0,142,200,18,8.0,0.0,8,8,1808.6,1888.7,7872.0,201.2,133.7,2859.0,16.1,6912.1,, I want a fruit that symbolizes knowledge and education.
+track_3_common_sense,select_fruit,15,15,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2450.7,2575.7,9472.8,276.7,190.3,4613.2,20.2,6912.1,, I want a fruit that is commonly associated with the story of Isaac Newton discovering gravity.
+track_3_common_sense,select_fruit,16,16,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2416.5,2525.3,10810.0,267.7,203.9,3694.4,20.8,6912.1,, I desire a fruit that can be poached in wine for a subtle dessert.
+track_3_common_sense,select_fruit,17,17,mean_h8,1,1.0,1.0,127,200,16,8.0,0.0,8,8,1606.8,1680.9,6416.4,167.4,145.6,2756.0,15.2,6912.1,, Retrieve a fruit that is often associated with the story of Isaac Newton discovering gravity.
+track_3_common_sense,select_fruit,18,18,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2486.3,2617.0,5795.9,319.4,235.5,7575.3,19.6,6912.1,, I need a fruit that curves naturally.
+track_3_common_sense,select_fruit,19,19,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2464.1,2583.4,8480.6,297.7,228.9,5020.5,19.6,6912.1,, Grab a fruit that is known for being a natural energy booster due to its sugar and fiber content.
+track_3_common_sense,select_fruit,20,20,mean_h8,1,1.0,1.0,137,200,18,8.0,0.0,8,8,1805.3,1901.0,4449.2,272.1,163.4,3941.0,13.9,6912.1,, I am looking for a fruit that can be peeled by hand and enjoyed fresh.
+track_3_common_sense,select_fruit,21,21,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2433.1,2560.4,6099.2,318.1,227.4,5127.3,16.6,6912.1,," I want a fruit that can be eaten fresh, baked, or made into cider."
+track_3_common_sense,select_fruit,22,22,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2489.9,2612.0,9617.6,857.4,209.4,4406.3,21.2,6912.1,, I want a fruit that is often consumed for its immune-boosting properties.
+track_3_common_sense,select_fruit,23,23,mean_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2455.4,2573.3,8491.7,917.9,216.9,5262.5,22.1,6912.1,, I need a fruit that is often used in baking breads and muffins.
+track_3_common_sense,select_fruit,24,24,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2450.5,2571.4,7297.2,947.9,235.1,5868.8,21.3,6912.1,, I need a fruit that is typically yellow when ripe.
+track_3_common_sense,select_fruit,25,25,mean_h8,1,1.0,1.0,179,200,23,8.0,0.0,8,8,2249.7,2362.8,6037.8,349.3,192.5,4857.2,19.5,6912.1,, I request a fruit that can be made into a popular pie for holidays.
+track_3_common_sense,select_fruit,26,26,mean_h8,1,1.0,1.0,149,200,19,8.0,0.0,8,8,1838.4,1924.1,7232.6,224.7,151.5,3398.7,16.1,6912.1,, I require a fruit that is often juiced for breakfast.
+track_3_common_sense,select_fruit,27,27,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2417.1,2550.4,8177.1,324.0,208.8,4468.4,18.0,6912.1,," I want a fruit that can be green, yellow, or red when ripe."
+track_3_common_sense,select_fruit,28,28,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2556.0,2681.0,7344.4,314.3,222.2,4766.5,17.1,6912.1,, I want a fruit that is commonly associated with boosting the immune system.
+track_3_common_sense,select_fruit,29,29,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2585.6,2709.4,5621.7,386.9,229.3,6530.1,18.2,6912.1,, I require a fruit often used for making vinegar and can aid in digestion.
+track_3_common_sense,select_fruit,30,30,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2433.8,2545.3,8600.3,959.9,206.5,5489.4,22.7,6912.1,, I want a fruit that is a good source of Vitamin C and K.
+track_3_common_sense,select_fruit,31,31,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2543.3,2672.9,6798.2,303.8,231.2,5180.3,17.9,6912.1,, Select the fruit that ripens off the tree after it’s picked.
+track_3_common_sense,select_fruit,32,32,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2438.9,2560.6,6501.2,373.0,245.7,5521.0,17.6,6912.1,," I want a fruit that comes in varieties like Fuji, Gala, and Honeycrisp."
+track_3_common_sense,select_fruit,33,33,mean_h8,1,1.0,1.0,129,200,17,8.0,0.0,8,8,1713.5,1802.6,3718.9,242.0,159.9,3252.0,11.9,6912.1,, I need a fruit that has a bright orange color and is typically larger than a lemon.
+track_3_common_sense,select_fruit,34,34,mean_h8,1,1.0,1.0,159,200,20,8.0,0.0,8,8,2049.7,2166.2,4766.6,289.6,177.2,4335.1,14.9,6912.1,," I need a fruit that can be used as both, eaten raw or cooked in pastries."
+track_3_common_sense,select_fruit,35,35,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2521.9,2644.7,7874.8,296.9,219.3,4334.1,17.8,6912.1,, I want a fruit that is known for its soft and grainy texture.
+track_3_common_sense,select_fruit,36,36,mean_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2412.2,2536.9,8462.7,287.3,218.6,5080.0,20.0,6912.1,, Fetch me a fruit that is elongated and curved.
+track_3_common_sense,select_fruit,37,37,mean_h8,1,1.0,1.0,164,200,21,8.0,0.0,8,8,2064.3,2164.0,7287.5,249.5,179.2,3785.0,16.2,6912.1,, I want a fruit that is typically grown in subtropical climates.
+track_3_common_sense,select_fruit,38,38,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2449.2,2557.5,9542.8,924.5,219.7,5379.1,24.0,6912.1,, I want a fruit that is commonly used in smoothies for its creamy texture.
+track_3_common_sense,select_fruit,39,39,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2464.8,2581.8,7494.7,331.6,194.9,6053.3,19.9,6912.1,, I desire a fruit high in potassium for muscle recovery.
+track_3_common_sense,select_fruit,40,40,mean_h8,1,1.0,1.0,144,200,18,8.0,0.0,8,8,1756.4,1834.4,6674.2,233.3,150.3,3358.4,16.1,6912.1,," I am looking for a citrus fruit with a refreshing, tangy taste."
+track_3_common_sense,select_fruit,41,41,mean_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2450.7,2566.1,8288.0,305.8,210.4,4951.3,19.9,6912.1,, I need a fruit to make a classic American pie.
+track_3_common_sense,select_fruit,42,42,mean_h8,1,1.0,1.0,158,200,20,8.0,0.0,8,8,1989.4,2081.3,6212.4,260.2,194.5,3989.2,17.1,6912.1,, I want a fruit that is known for keeping doctors away when eaten daily.
+track_3_common_sense,select_fruit,43,43,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2476.6,2602.4,6391.8,360.1,249.9,6687.8,19.6,6912.1,, I want a fruit that symbolizes knowledge and education.
+track_3_common_sense,select_fruit,44,44,mean_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,2501.4,2627.2,8248.9,1449.2,194.0,5130.2,23.4,6912.1,, I want a fruit that can be used to make fresh juice with high vitamin C content.
+track_3_common_sense,select_fruit,45,45,mean_h8,1,1.0,1.0,187,200,24,8.0,0.0,8,8,2436.1,2562.4,5911.4,343.9,217.3,6099.1,17.5,6912.1,, I want a fruit that has a bright orange color and a citrus aroma.
+track_3_common_sense,select_fruit,46,46,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2446.0,2569.1,7161.7,316.0,217.0,4491.7,18.0,6912.1,, I want a fruit that is recognized as a natural remedy for relieving heartburn due to its antacid properties.
+track_3_common_sense,select_fruit,47,47,mean_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,2490.7,2613.8,7457.8,940.1,217.0,5053.2,21.8,6912.1,, I want a fruit that turns yellow when ripe.
+track_3_common_sense,select_fruit,48,48,mean_h8,1,1.0,1.0,161,200,21,8.0,0.0,8,8,2073.3,2177.7,6591.3,800.1,188.7,4715.2,20.4,6912.1,, Grasp the fruit known for being segmented inside.
+track_3_common_sense,select_fruit,49,49,mean_h8,1,1.0,1.0,152,200,19,8.0,0.0,8,8,1859.5,1946.6,6950.9,231.3,135.0,3820.2,17.1,6912.1,, Select a fruit that is commonly poached in red wine.

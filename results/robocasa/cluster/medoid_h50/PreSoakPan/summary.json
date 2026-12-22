@@ -1,0 +1,10 @@
+{
+  "arm": "medoid_h50",
+  "episodes": 100,
+  "success_rate": 0.25,
+  "mean_h": 50.0,
+  "tasks": {
+    "PreSoakPan": 0.25
+  },
+  "synthetic_dry_run": false
+}

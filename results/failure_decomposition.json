@@ -1,0 +1,232 @@
+{
+ "note": "S7, post hoc data, registered rule; rates in % of episodes of sample0_h8",
+ "pairs": {
+  "vlabench_pi05": {
+   "episodes": 2210,
+   "S": 25.29,
+   "F": 74.71,
+   "F_A": 48.14,
+   "F_B": 26.56,
+   "T": 21.07,
+   "dR": 0.2349,
+   "gain": {
+    "diff": 11.09,
+    "lo": 8.96,
+    "hi": 13.21
+   },
+   "P_b": {
+    "pairs": 2210,
+    "d_F_A": [
+     -7.78,
+     -10.09,
+     -5.38
+    ],
+    "d_F_B": [
+     -3.3,
+     -5.02,
+     -1.49
+    ]
+   },
+   "F_A_narrow": 42.08
+  },
+  "libero_pi05": {
+   "episodes": 500,
+   "S": 93.4,
+   "F": 6.6,
+   "F_A": 6.22,
+   "F_B": 1.11,
+   "T": 34.37,
+   "dR": 0.2011,
+   "gain": {
+    "diff": 2.4,
+    "lo": -0.0,
+    "hi": 4.8
+   },
+   "P_b": {
+    "pairs": 450,
+    "d_F_A": [
+     -2.22,
+     -4.89,
+     0.44
+    ],
+    "d_F_B": [
+     -0.44,
+     -1.56,
+     0.67
+    ]
+   }
+  },
+  "libero_pi0": {
+   "episodes": 500,
+   "S": 81.4,
+   "F": 18.6,
+   "F_A": 13.78,
+   "F_B": 5.78,
+   "T": 38.2,
+   "dR": 0.182,
+   "gain": {
+    "diff": 3.0,
+    "lo": -0.4,
+    "hi": 6.2
+   },
+   "P_b": {
+    "pairs": 450,
+    "d_F_A": [
+     -2.44,
+     -6.0,
+     1.11
+    ],
+    "d_F_B": [
+     0.0,
+     -2.0,
+     2.22
+    ]
+   }
+  },
+  "liberopro_pi05": {
+   "episodes": 1000,
+   "S": 68.8,
+   "F": 31.2,
+   "F_A": 19.0,
+   "F_B": 9.67,
+   "T": 43.1,
+   "dR": 0.2002,
+   "gain": {
+    "diff": -0.5,
+    "lo": -2.7,
+    "hi": 1.6
+   },
+   "P_b": {
+    "pairs": 900,
+    "d_F_A": [
+     -0.78,
+     -3.22,
+     1.78
+    ],
+    "d_F_B": [
+     0.0,
+     -1.89,
+     1.89
+    ]
+   }
+  },
+  "liberopro_pi0": {
+   "episodes": 1000,
+   "S": 56.0,
+   "F": 44.0,
+   "F_A": 17.0,
+   "F_B": 24.89,
+   "T": 47.16,
+   "dR": 0.1849,
+   "gain": {
+    "diff": 2.1,
+    "lo": 0.1,
+    "hi": 4.2
+   },
+   "P_b": {
+    "pairs": 900,
+    "d_F_A": [
+     -0.44,
+     -3.0,
+     2.11
+    ],
+    "d_F_B": [
+     -1.89,
+     -4.0,
+     0.22
+    ]
+   }
+  },
+  "liberopro_groot": {
+   "episodes": 1000,
+   "S": 60.2,
+   "F": 39.8,
+   "F_A": 14.67,
+   "F_B": 21.33,
+   "T": 46.26,
+   "dR": 0.2056,
+   "gain": {
+    "diff": 0.2,
+    "lo": -2.3,
+    "hi": 2.7
+   },
+   "P_b": {
+    "pairs": 900,
+    "d_F_A": [
+     -3.44,
+     -6.0,
+     -0.89
+    ],
+    "d_F_B": [
+     3.22,
+     1.11,
+     5.33
+    ]
+   }
+  }
+ },
+ "models": {
+  "decomposition": {
+   "c": 0.9807,
+   "pred": {
+    "libero_pi05": 1.23,
+    "libero_pi0": 2.46,
+    "liberopro_pi05": 3.73,
+    "liberopro_pi0": 3.08,
+    "liberopro_groot": 2.96
+   },
+   "inside": {
+    "libero_pi05": true,
+    "libero_pi0": true,
+    "liberopro_pi05": false,
+    "liberopro_pi0": true,
+    "liberopro_groot": false
+   },
+   "n_inside": 3,
+   "sse": 21.45
+  },
+  "N2_all_failures": {
+   "c": 0.6319,
+   "pred": {
+    "libero_pi05": 0.84,
+    "libero_pi0": 2.14,
+    "liberopro_pi05": 3.95,
+    "liberopro_pi0": 5.14,
+    "liberopro_groot": 5.17
+   },
+   "inside": {
+    "libero_pi05": true,
+    "libero_pi0": true,
+    "liberopro_pi05": false,
+    "liberopro_pi0": false,
+    "liberopro_groot": false
+   },
+   "n_inside": 2,
+   "sse": 41.97
+  },
+  "N3_multiplicative": {
+   "c": 0.0886,
+   "pred": {
+    "libero_pi05": 57.2,
+    "libero_pi0": 50.14,
+    "liberopro_pi05": 52.6,
+    "liberopro_pi0": 43.26,
+    "liberopro_groot": 50.73
+   },
+   "inside": {
+    "libero_pi05": false,
+    "libero_pi0": false,
+    "liberopro_pi05": false,
+    "liberopro_pi0": false,
+    "liberopro_groot": false
+   },
+   "n_inside": 0,
+   "sse": 8248.02
+  }
+ },
+ "grade": {
+  "D1": false,
+  "D2": true,
+  "verdict": "REJECTED"
+ }
+}

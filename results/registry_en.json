@@ -1,0 +1,362 @@
+{
+ "_doc": "English rendering of results/experiments.json (original language: Vietnamese), one object per entry of Paper 1. Prose fields are translated; status, arms, post hoc flag and registration commit are read from the original registry and the audit by analysis/registry_en.py, which writes results/registry_en.md. Where the two differ, the original is authoritative. Numbers are as in the original (decimal commas converted to points). 'pp' = percentage points; '9 tasks' = the nine VLABench tasks other than select_toy.",
+ "entries": {
+  "V1": {
+   "title": "VLABench: AAC/DUAC against fixed horizons (exploratory)",
+   "question": "Does choosing the executed horizon h from the spread of the samples (AAC, DUAC) beat the best fixed h?"
+  },
+  "V2": {
+   "title": "VLABench: choosing the executed chunk among 20 samples (medoid, CCS, KeyStone) (exploratory)",
+   "question": "Does executing a chunk chosen among 20 samples, instead of sample 0, help?"
+  },
+  "V3": {
+   "title": "VLABench: cold sampling and the medoid with small N (exploratory)",
+   "question": "Can the medoid's gain be obtained from one sample with scaled noise, or from 5 samples?"
+  },
+  "L1": {
+   "title": "LIBERO-10 (perturbed, workstation): AAC/DUAC and the medoid (exploratory)",
+   "question": "On perturbed LIBERO-10, do AAC, DUAC or the medoid beat Fixed-10?"
+  },
+  "R1": {
+   "title": "RoboCasa365 composite tasks: AAC/DUAC against fixed horizons (exploratory)",
+   "question": "On long composite tasks (chunk 50), do AAC or DUAC beat Fixed-50?"
+  },
+  "C0": {
+   "title": "Cluster: reference arm medoid_h8 on L40S/L40",
+   "question": "Does changing hardware (RTX 5090 to L40S/L40) shift success? If not, new arms can be compared with earlier numbers.",
+   "criterion": "Equivalent if |cluster medoid_h8 − workstation medoid_h8| ≤ 2 pp. Otherwise run C4 (sample0_h8 on the cluster) and compare new arms only with arms on the same hardware.",
+   "result": "Not recorded in this entry; reported in the paper (Section 4.3): 36.6% on the cluster against 36.8% on the workstation, −0.2 [−2.1; +1.6]; equivalent by the point estimate."
+  },
+  "C1": {
+   "title": "Cluster: reject outliers, then pick a random inlier (rejrand_h8)",
+   "question": "Does the medoid's gain come from cutting outliers or from moving to the centre (mode)?",
+   "criterion": "Registered: rejrand − medoid (same hardware) ≥ −2 pp: outlier rejection suffices; ≤ −3 with CI < 0: centring plays its own role; in between: inconclusive. Secondary prediction: on select_toy rejrand is worse than the medoid (≤ −5).",
+   "result": "Not recorded in this entry; reported in the paper (Table 5): rejrand − medoid = −6.6 [−8.7; −4.7] over all tasks, so centring plays its own role."
+  },
+  "C2": {
+   "title": "Cluster: confirm cold25_h8 on tracks T2, T3, T6",
+   "question": "Does s = 0.25 (chosen post hoc on T1 + T4) stay level with the medoid on the tracks not yet run?",
+   "criterion": "Registered: cold25 − medoid (same hardware, T2+T3+T6) ≥ −2 pp. Secondary: worse on select_toy (≤ −5), level on the nine other tasks (−3 … +3)."
+  },
+  "C5": {
+   "title": "Cluster: mechanism on select_toy (sample0_h8 and cold50_h8, select_toy only, 5 tracks, with state bank)",
+   "question": "Does the select_toy effect (medoid about +18 over sample0, cold50 about −17 below the medoid on the workstation) replicate on other hardware? The state bank (20 samples per decision) shows whether the medoid wins by choosing a mode or by cutting outliers.",
+   "criterion": "Registered (same hardware, select_toy, 250 pairs): medoid − sample0 ≥ +5 pp and cold50 − medoid ≤ −5 pp. The mechanism analysis on the state bank is descriptive."
+  },
+  "C3": {
+   "title": "Cluster: clean latency, N = 1 / 5 / 20",
+   "question": "Is a call returning 20 samples much slower than one returning 1, measured with one client on an unshared GPU?",
+   "criterion": "Descriptive. If N = 20 is less than 30% slower than N = 1, the cost advantage of cold sampling is mostly FLOPs, not latency.",
+   "result": "L40S, 200 calls: median call 71.4 ms (N = 1) against 93.4 ms (N = 20), +31%; with selection about 73 against 100 ms per decision (+36%). Selection time from the decision logs: medoid 6.3 ms, sample 0 1.7 ms (shared CPU)."
+  },
+  "C4": {
+   "title": "Cluster: reference arm sample0_h8 (all tasks, same hardware)",
+   "question": "Same-hardware single-sample control for the replication of the medoid's gain and for C1, E1, E2.",
+   "criterion": "Registered: medoid − sample0 (cluster, all tasks) ≥ +6 pp (workstation: +11.3). The select_toy part reuses C5.",
+   "result": "Not recorded in this entry; reported in the paper (Table 2): +12.3 [+10.3; +14.4], met."
+  },
+  "E1": {
+   "title": "Mechanism: mean_h8 (mean of the 20 chunks), all tasks",
+   "question": "Does averaging the samples keep the outlier cutting but break mode selection?",
+   "criterion": "Registered: select_toy mean − medoid ≤ −5; nine other tasks |mean − medoid| ≤ 3 (same hardware).",
+   "result": "Not recorded in this entry; reported in the paper (Table 5): mean − medoid on the nine tasks −1.9 [−3.7; +0.1]."
+  },
+  "E2": {
+   "title": "Mechanism: cold50medoid_h8 (medoid of 20 samples at noise scale s = 0.5), all tasks",
+   "question": "With smaller noise, do the samples still spread over several modes? If so, their medoid rescues select_toy.",
+   "criterion": "Descriptive, two-sided: select_toy ≈ medoid means still multimodal; ≈ cold50 means locked into one basin.",
+   "result": "Not recorded in this entry; reported in the paper (Table 5): cold50medoid − medoid on the nine tasks +3.8 [+1.9; +5.8]; on select_toy −0.8."
+  },
+  "E3": {
+   "title": "Curve in N: medoid with N = 5 / 10 / 40, and cold50 on the nine other tasks",
+   "question": "Does outlier cutting saturate early while mode selection needs large N? (dose-response)",
+   "criterion": "Registered: |N=40 − N=20| ≤ 2 (saturation); cold50 outside select_toy: |cold50 − medoid| ≤ 3.",
+   "result": "Both registered criteria met. N=40 − N=20 = +0.5 [−1.3; +2.4] (saturation); cold50 − medoid outside select_toy −0.4 [−2.4; +1.6]. Descriptive: N=10 − N=20 −0.7 [−2.6; +1.2]; N=5 − N=20 −3.1 [−5.2; −1.0]. The medoid's gain saturates around N = 10–20."
+  },
+  "L2": {
+   "title": "Clean LIBERO-10 on the cluster: sample0 / medoid / cold50 / rejrand / mean (h = 8)",
+   "question": "Do the two mechanisms appear on another benchmark? Does the multimodality index D1 predict correctly out of sample?",
+   "criterion": "Registered rule for D1 (classification of tasks as multimodal from the medoid arm's state bank, calibrated on VLABench select_toy; validity check: D1(select_toy) ≥ 2 × median of the other nine tasks, otherwise the test is uninformative). Descriptive: medoid − sample0, rejrand − medoid, cold50 − medoid on clean LIBERO-10.",
+   "result": "D1 failed its validity check on VLABench (D2 below), so the multimodality test was uninformative. Descriptive comparisons are in the paper (Table 2: medoid − sample0 +2.4 [−0.0; +4.8])."
+  },
+  "X1": {
+   "title": "Second checkpoint: VLABench/pi0-primitive-10task (π0)",
+   "question": "Do the medoid's gain and the two mechanisms belong to the benchmark or to the π0.5 checkpoint?",
+   "registered": "2026-12-06, before the π0 checkpoint was downloaded (no X1 data).",
+   "criterion": "(V) valid if sample0 success over the 5 tracks is within ±10 pp of the checkpoint's published rate (29.5%); otherwise uninformative. (P1) medoid − sample0 ≥ +3 pp with the lower end of the 95% CI > 0. (P2) select_toy: cold50 − medoid ≤ −5; nine other tasks: |cold50 − medoid| ≤ 3. (P3) cold50medoid − medoid: descriptive.",
+   "result": "V met: sample0 32.4%. P1 met, narrowly: medoid − sample0 +3.6 [+1.6; +5.4], much smaller than with π0.5 (+12.3). P2 met on both parts by the point estimates: select_toy −6.4 [−13.2; +0.4]; nine tasks −1.4 [−3.3; +0.5]. P3: −0.2 [−1.8; +1.4]. The main effect and the select_toy exception transfer to the second checkpoint, about three times smaller."
+  },
+  "B1": {
+   "title": "Cluster, phase 2: medoid_h50 on RoboCasa365 (5 tasks × 50)",
+   "question": "Does the medoid help on RoboCasa, where cold sampling cost 7.2 pp?",
+   "criterion": "Registered (from an earlier offline prediction): medoid_h50 − fixed_50 within +2 … +12 pp.",
+   "result": "Prediction failed: medoid_h50 − fixed_50 = −0.8 [−7.2; +6.4] (26.4 against 27.2%, McNemar p = 0.91, 250 pairs), outside the registered range. Extended to 500 pairs under H1 (paper, Table 2: −3.8 [−8.8; +1.0])."
+  },
+  "D2": {
+   "title": "Alternative multimodality index D2 (after D1 failed its validity check on C0)",
+   "question": "Is there an offline multimodality index that separates select_toy from the other nine tasks?",
+   "criterion": "Rule fixed before running (2026-12-04): four candidates (approach-phase D1, end-point multimodality, gripper-closing disagreement, episodes with at least one multimodal decision), on the C0 state bank only; pick the candidate with the largest ratio toy / median of the nine tasks; valid if the ratio ≥ 2. No valid candidate: D2 is not registered.",
+   "result": "No candidate valid (ratios 0.50, 1.17, 1.84, 1.01). D2 not registered. In the approach phase select_toy is the least multimodal task."
+  },
+  "D3": {
+   "title": "Zero-noise basin probe: does the zero-noise output lie away from the centre of the samples, more so on select_toy?",
+   "question": "Is the claim 'cooling the noise selects the basin of zero noise, not the majority mode' true, and does it explain the select_toy exception?",
+   "registered": "2026-12-04 18:41, before the probe ran (no probe data), after D1 and D2 had failed.",
+   "criterion": "O0 = 1[distance of the zero-noise output to the warm medoid > 90th percentile of the distances of the other 19 warm samples]; D3(task) = mean of O0 (≈ 0.10 if the zero-noise output were just another warm sample). P1: D3(select_toy) ≥ 2 × median of the other nine tasks. P2: D3(select_toy) > 0.10 with the 95% CI above 0.10. The claim holds only if P1 and P2 both hold. Validity: median position error of the restored states ≤ 2 mm.",
+   "result": "Claim rejected (P1 and P2 fail); probe valid (median position error 0.00 mm). D3(select_toy) = 0.000, median of the other tasks 0.004, every task ≤ 0.024. The zero-noise output lies closer to the medoid than a typical warm sample, i.e. at the centre. The states and warm samples of this probe are the basis of the held-out risk probe used in the paper."
+  },
+  "M1": {
+   "title": "Prospective test of the risk-success relation along temperature: cold25medoid_h8 and cold75medoid_h8 (π0.5, all tasks)",
+   "question": "Is closed-loop success a linear function of the held-out risk of the executed chunk (found post hoc on 7 arms) along an axis not used in the fit: the noise temperature of the samples among which the medoid chooses?",
+   "registered": "2026-12-06 17:18, before the M1 probe ran and before any closed-loop data of the two arms. Predictions written 18:00, after the probe and before any closed-loop arm was submitted.",
+   "prediction": "Fit 68.33 − 42.38 R_rel (7 arms, nine tasks). Predicted success on the nine tasks: cold25medoid 38.56, cold75medoid 39.17. Amendment written with the predictions (18:00, before any closed-loop data): the two medoid predictions are too close to the medoid (36.4) to separate the relation from 'temperature has no effect', so a discriminating arm was added, cold75_h8 (one sample at s = 0.75), predicted 32.15.",
+   "criterion": "Nine tasks, each arm: |observed − predicted| ≤ 3.0 pp, implemented as a range on the paired difference with medoid_h8 (36.4 on the same 2,210 pairs). The relation passes the prospective test only if both medoid arms and the discriminating arm meet it. select_toy descriptive.",
+   "result": "Passed. cold25medoid 38.2 vs 38.56 (−0.4; difference +1.8 [−0.2; +3.8], inside); cold75medoid 39.5 vs 39.17 (+0.3; +3.1 [+1.1; +5.0], inside); cold75 31.0 vs 32.15 (−1.2; −5.4 [−7.5; −3.3], inside, CI excludes 0, so the null is rejected). Post hoc note (07/12): the probe underestimated the risk of cold medoids (noise twins); corrected R_rel 0.718 / 0.715 / 0.716, refit 69.22 − 43.32 R_rel; errors with the corrected numbers +0.1 / +1.3 / −1.2, still inside the bands."
+  },
+  "H1": {
+   "title": "Amplitude-preserving medoid (ampmedoid): RoboCasa365 h = 50 and VLABench h = 8",
+   "question": "The medoid picks samples that travel less than average (path ratio 0.80 on RoboCasa, 0.93 on VLABench). Does dropping the 30% shortest samples before taking the medoid recover a gain on RoboCasa without losing the VLABench gain?",
+   "registered": "2026-12-06, before any closed-loop job of H1.",
+   "criterion": "G1 (RoboCasa, 500 pairs): ampmedoid_h50 − fixed_50 ≥ +3 pp with the lower end of the CI > 0. G2 (VLABench): ampmedoid − medoid within ±2 pp (equivalence). Descriptive: ampmedoid_h50 − medoid_h50 (sign predicted positive), path ratios.",
+   "result": "G1 not met: +2.6 [−2.2; +7.4]. ampmedoid_h50 − medoid_h50 +6.4 [+1.6; +11.0]. G2 met by the point estimate: −0.7 [−2.4; +1.3] (nine tasks +0.2; select_toy −8.4 [−14.4; −2.0]). Path ratio on RoboCasa 0.80 (medoid) → 1.01 (ampmedoid); every RoboCasa failure is a time-out."
+  },
+  "H2": {
+   "title": "RoboCasa365 with h = 25: does the medoid help when replanning more often?",
+   "question": "B1 executed the whole 50-step chunk open loop. At h = 25, is medoid_h25 − fixed_25 positive?",
+   "registered": "2026-12-06, before submission.",
+   "criterion": "Descriptive (no relation to predict a size).",
+   "result": "medoid_h25 − fixed_25 = −7.6 [−14.0; −1.6] (18.4 against 26.0%). Replanning more often does not help the medoid; path ratio 0.72."
+  },
+  "P1": {
+   "title": "The risk relation on the π0 checkpoint (offline probe at the same states)",
+   "question": "Does the π0.5 slope (−42.38) transfer to π0 in relative risk (H-rel) or in absolute risk (H-abs)?",
+   "registered": "2026-12-07, before the probe was submitted.",
+   "criterion": "For the three X1 arms (success already known; an out-of-sample test with fixed coefficients, not a prediction): predicted difference from π0 sample0 under H-rel and H-abs; the hypothesis with smaller SSE wins; it 'fits' if its largest error ≤ 2.5 pp. Gate: the follow-up arms are run only if the winner fits.",
+   "result": "Neither fits: H-abs wins (SSE 72 vs 147) but its largest error is 5.5 > 2.5. Gate closed. Post hoc: the order of risks matches the order of gains, but the implied π0 slope is about −10, a quarter of π0.5's."
+  },
+  "P3": {
+   "title": "π0: calibrate the slope on 4 arms, then predict 2 new arms (cold75_h8, cold75medoid_h8)",
+   "question": "If the slope is calibrated on a few arms of π0 itself, does the relation predict arms that have not run?",
+   "registered": "2026-12-07 11:47, before the two arms were submitted (no episode of either arm).",
+   "prediction": "Fit on the four π0 X1 arms: 41.85 − 10.34 R_rel (r = −0.970). Predicted success on the nine tasks: cold75 32.60, cold75medoid 34.04 (with the π0.5 slope: 36.05 and 41.98).",
+   "criterion": "Nine tasks, each arm: |observed − predicted| ≤ 3.0 pp, as a range on the paired difference with π0 medoid_h8 (34.21). select_toy descriptive.",
+   "result": "Both inside: cold75 32.31 (error −0.29; difference −1.9 [−3.8; −0.1]); cold75medoid 33.26 (−0.78; −1.0 [−2.8; +0.8]). The π0.5 slope misses by +3.7 / +8.7. Post hoc note: a flat relation (mean of the four arms, 33.2) also lies inside both bands; only cold75 − medoid separates the relation from no effect."
+  },
+  "H2b": {
+   "title": "RoboCasa365 h = 25: does ampmedoid recover the medoid's loss?",
+   "question": "At h = 25 the medoid loses to fixed_25. If motion shrinkage is the cause, ampmedoid_h25 must beat medoid_h25.",
+   "registered": "2026-12-07 11:47, before submission (no ampmedoid_h25 episode).",
+   "criterion": "(Q1) ampmedoid_h25 − medoid_h25 ≥ +3 pp with the lower end of the 95% CI > 0. (Q2) ampmedoid_h25 − fixed_25: descriptive.",
+   "result": "Q1 met: +9.2 [+3.6; +15.2] (27.6 against 18.4%). Q2: +1.6 [−4.4; +8.0]. Path ratio 0.72 → 0.97."
+  },
+  "L3": {
+   "title": "Slope of the relation on LIBERO-10: π0.5 (post hoc, L3a) and π0 below the ceiling (L3b, registered)",
+   "question": "Is the slope on LIBERO steep like VLABench π0.5 or shallow like π0 / RoboCasa? Clean LIBERO with π0.5 is at the ceiling (93–96%), so L3b repeats the measurement with π0.",
+   "registered": "2026-12-07 21:40; L3a had already run (post hoc); L3b before the pi0_libero checkpoint was downloaded and before any episode.",
+   "criterion": "(V) valid if π0 sample0 success is within [60; 97]%. (S1) the VLABench π0.5 slope (−52.4) is rejected if the upper end of the 95% CI of medoid − sample0 < 52.4 × ΔR_π0 (ΔR from L3b's own bank). (S2) consistent with the shallow L3a slope if 11.9 × ΔR_π0 lies inside the CI.",
+   "result": "V met (sample0 81.4%). medoid − sample0 +3.0 [−0.4; +6.2]; ΔR 0.182. S1 met (9.54 > 6.2: VLABench slope rejected). S2 met (2.17 inside). Implied slope −16.5 [−34.1; +2.2]. Post hoc note: the threshold 52.4 divided a ten-task gain by a nine-task ΔR; with nine tasks it is 47.3, S1 still met (8.6 > 6.2)."
+  },
+  "G1": {
+   "title": "Post hoc: does the pose-distance medoid ignore the gripper?",
+   "question": "In decisions where the 20 samples disagree on the open/close sequence over the executed prefix, does the executed sample depart from the per-step majority more often than a random sample?",
+   "criterion": "Descriptive.",
+   "result": "Contested decisions / medoid off-majority / random off-majority: VLABench π0.5 21% / 25% / 34%; LIBERO-10 π0.5 15% / 20% / 43%; RoboCasa h = 50 49% / 47% / 50%."
+  },
+  "S1": {
+   "title": "Post hoc: robustness of the VLABench π0.5 risk relation (the unit of the regression is the arm)",
+   "question": "Is the slope −43.4 robust to bootstrap over episodes or tasks, leave-one-arm-out, robust estimators, task fixed effects, including select_toy, and absolute risk?",
+   "criterion": "Descriptive; run on existing data after the results were known.",
+   "result": "Episode bootstrap [−50.3; −36.7]; task bootstrap [−52.2; −33.7]; leave-one-arm-out slopes −45.1 … −39.6, max error 2.66; Theil–Sen −44.7; Huber −42.3; task fixed effects −42.4 [−52.0; −34.0], negative in 9/9 tasks; with select_toy −47.3; absolute risk −1.56 per mm (r = −0.972). Correction 2026-12-11: 50 episodes of two tasks on track 3 had been omitted from the per-task fits (task names differ in the CSV); fixed, main slope unaffected."
+  },
+  "S2": {
+   "title": "Post hoc: sensitivity of the medoid to the rotation weight, the distance horizon, a gripper term and a KeyStone-style dominant-mode rule",
+   "question": "How much do the medoid and its held-out risk change under these variants?",
+   "criterion": "Descriptive, offline on the D3 probe; R_rel always measured with the paper's distance (which favours λ = 0.05).",
+   "result": "[share of picks equal to the paper's medoid, R_rel] on the nine tasks: λ = 0 [0.36, 0.825]; λ = 0.01 [0.64, 0.738]; λ = 0.5 [0.50, 0.748]; paper [1.00, 0.732]; gripper 0.05 [0.97, 0.732]; dominant mode [0.86, 0.737]. 35% of decisions flagged multimodal; in 94% of those the medoid already lies in the larger cluster."
+  },
+  "S3": {
+   "title": "Post hoc: VLABench failure taxonomy from the official intention/progress scores",
+   "question": "Does the medoid's gain come from choosing the right object or from execution after reaching it?",
+   "criterion": "Descriptive, paired by episode, bootstrap stratified by track × task.",
+   "result": "π0.5, medoid − sample0: success +10.3 [8.0; 12.4]; wrong or no target −1.7 [−3.4; 0.0]; target reached, no sub-goal −3.5; partial progress then time-out −3.6."
+  },
+  "S4": {
+   "title": "Post hoc: sensitivity of ampmedoid to the path threshold (q = 10–50%) and a path-matching variant",
+   "question": "How does the threshold change the path ratio and the held-out risk offline?",
+   "criterion": "Descriptive, offline; the registered rule of H1 (q = 0.3) is unchanged; only q = 0.3 ran in closed loop.",
+   "result": "[path ratio, R_rel], RoboCasa h = 50: medoid [0.82, 0.778], q10 [0.89, 0.79], q20 [0.95, 0.81], q30 [1.03, 0.83], q50 [1.19, 0.92]; VLABench nine tasks: medoid [0.94, 0.768], q30 [1.02, 0.797]."
+  },
+  "C6": {
+   "title": "Cluster: latency and GPU memory for N ∈ {official, 1, 5, 10, 20, 40}",
+   "question": "How do time and GPU memory of drawing N chunks grow with N, each N in its own process on an unshared L40S?",
+   "registered": "2026-12-08, before submission.",
+   "criterion": "Descriptive; used for the paper's latency table.",
+   "result": "Median call 72.7 (N = 1) → 80.9 / 86.7 / 94.8 / 115.9 ms (N = 5/10/20/40); peak GPU 6.7 → 6.9 GB (N = 20), 7.2 GB (N = 40); medoid selection 0.6 / 1.4 / 4.8 / 18.2 ms on the CPU."
+  },
+  "W1": {
+   "title": "Rotation weight λ of the medoid's distance, closed loop: λ = 0, 0.01, 0.2 m/rad (π0.5, all tasks)",
+   "question": "Offline the medoid is insensitive to λ in 0.01–0.5 m/rad, but dropping rotation (λ = 0) raises R_rel from 0.732 to 0.825. Does closed-loop success follow the relation's prediction?",
+   "registered": "2026-12-08, before any closed-loop episode of the three arms.",
+   "prediction": "Relation 69.24 − 43.36 R_rel (7 arms, corrected risk). R_rel 0.825 / 0.738 / 0.738; predicted success on the nine tasks 33.46 / 37.26 / 37.23. Null: λ does not matter (all differences from the medoid = 0).",
+   "criterion": "As M1: |observed − predicted| ≤ 3.0 pp per arm, as a range on the paired difference with medoid_h8 (36.38). Discriminating arm λ = 0 (relation predicts −2.9, null 0): additionally the upper end of the 95% CI of λ0 − medoid < 0. select_toy descriptive.",
+   "result": "Relation holds and is separated from the null. λ = 0: 32.3 vs 33.46 (−1.2; difference −4.1 [−6.2; −2.0], p = 0.0002; CI below 0); λ = 0.01: 37.1 vs 37.26 (−0.2; +0.7 [−1.4; +2.8]); λ = 0.2: 37.6 vs 37.23 (+0.4; +1.3 [−0.6; +3.2]). select_toy: −13.2 / −3.6 / −0.8."
+  },
+  "L4": {
+   "title": "Slope of the relation on LIBERO-PRO (object and environment perturbations): π0.5 and π0",
+   "question": "On LIBERO-PRO, harder than clean LIBERO (π0.5 ≈ 70%), is the slope steep like VLABench π0.5 or shallow like clean LIBERO / RoboCasa?",
+   "registered": "2026-12-08 06:10, before any L4 episode. Not blind for π0.5: success on these suites was known from the exploratory workstation runs (without banks); the π0 part is new.",
+   "criterion": "Each policy separately, both suites pooled (1,000 pairs). (V) valid if sample0 success within [20; 97]%. (S1) the VLABench slope (−47.3, nine tasks) is rejected if the upper end of the 95% CI of medoid − sample0 < 47.3 × ΔR. (S2) consistent with a shallow LIBERO slope if 11.9 × ΔR or 16.5 × ΔR lies inside the CI.",
+   "result": "π0.5: sample0 68.8%, medoid 68.3%, ΔR 0.200, difference −0.5 [−2.7; +1.6]; V met; S1 met; S2 not met (2.38 and 3.30 above the CI); implied slope +2.5 [−8.0; +13.5]. π0: sample0 56.0%, medoid 58.1%, ΔR 0.185, +2.1 [+0.1; +4.2]; V, S1, S2 met; implied slope −11.4 [−22.7; −0.5]."
+  },
+  "X2": {
+   "title": "Third policy family: GR00T N1.7 (LeRobot) on clean LIBERO-10 (validity) and LIBERO-PRO",
+   "question": "Does the risk-success relation hold for a flow-matching family other than π0/π0.5? Does the medoid help, and is the slope steep or shallow?",
+   "registered": "2026-12-08 06:10, before any GR00T episode (including the validity run).",
+   "criterion": "(V0) integration valid if sample0 with its full chunk succeeds in ≥ 83% of clean LIBERO-10 episodes (model card ≈ 93%); otherwise stop. (V) step 2 informative if pooled sample0 success within [20; 97]%. (S1), (S2) as L4 with GR00T's ΔR. (G) medoid better than sample0 if the CI > 0 (descriptive). GR00T's gripper is binary.",
+   "result": "V0 met (89.0%, 178/200). Pooled PRO suites, 1,000 pairs: sample0 60.2%, medoid 60.4%, ΔR 0.206, +0.2 [−2.3; +2.7]; S1 met; S2 met but uninformative (the CI also contains 0); G not met. Implied slope −1.0 [−13.1; +11.2]. With all three families the medoid centres the chunk as on VLABench (ΔR ≈ 0.2) but gains little or nothing on LIBERO."
+  },
+  "S5": {
+   "title": "Post hoc data, rule registered before the first run: estimating the slope from the bank of ONE single-sample arm",
+   "question": "Can a policy-environment pair's slope be estimated from the sample0 arm's bank alone, without running selection arms?",
+   "registered": "2026-12-09, before the script's first run (the data already existed, hence post hoc).",
+   "criterion": "Regress episode success on the episode's mean R_rel with task fixed effects, corrected for split-half reliability. P1: VLABench π0.5 has the most negative slope of six pairs. P2: the across-arm slope lies inside the 95% CI in ≥ 5/6 pairs. Useful if P1 and P2; uninformative if every CI contains 0 and is wider than 40 points; otherwise fails.",
+   "result": "Fails (P1 met, P2 4/6). VLABench π0.5 −69.2 [−90.5; −48.8] against −47; the five LIBERO pairs have intervals 80–160 points wide. One arm can flag a steep pair but cannot calibrate a shallow one."
+  },
+  "S6": {
+   "title": "Post hoc: offline check of the motion-shrinkage proposition",
+   "question": "Does the Jensen gap of path length rank the benchmarks by how much the medoid shortens motion?",
+   "criterion": "Descriptive.",
+   "result": "Relative path (mean / squared-distance medoid / paper's medoid): LIBERO 0.996 / 0.997 / 0.998; VLABench 0.901 / 0.932 / 0.928; RoboCasa h = 50 0.807 / 0.854 / 0.799; h = 25 0.807 / 0.827 / 0.721. The bound holds in 100% of decisions; the proposition explains direction and ranking, not the whole size."
+  },
+  "S7": {
+   "title": "Post hoc data, rule registered before computing: failure decomposition — does the slope follow the rate of 'execution' failures?",
+   "question": "If consensus repairs only execution errors around the right mode, is the medoid's gain proportional to the rate F_A of such failures (gain ≈ c · F_A · ΔR with c shared across pairs)?",
+   "registered": "2026-12-09, before F_A was computed for any LIBERO pair; not blind (VLABench F_A, all gains and ΔR known).",
+   "criterion": "Calibrate c on VLABench π0.5; predict five LIBERO pairs. D1: prediction inside the observed CI in ≥ 4/5 pairs. D2: normalised squared error smaller than two alternative models (all failures; multiplicative). Supported if D1 and D2; rejected if D1 ≤ 3/5; otherwise partial.",
+   "result": "Rejected (D1 2/5; D2 met). The multiplicative model with a shared hazard predicts ~50 points on LIBERO. Correction 2026-12-11: a goal predicate already true at step 0 had been counted as progress; after the fix D1 is 3/5, verdict unchanged (rejected)."
+  },
+  "Q1": {
+   "title": "Branched rollouts from C0 states (VLABench π0.5): is any candidate better than the medoid, and does consensus track Q?",
+   "question": "At one decision, how much does the success probability of the medoid policy differ between the 20 stored candidates? (1) Headroom: how much does the cross-fitted best candidate beat the medoid? (2) Is the consensus distance negatively correlated with Q?",
+   "registered": "2026-12-09, before any rollout; the list of states was fixed in advance. Amendments registered while the rollouts ran, before any outcome was read (2026-12-11): tie handling of the oracle (mean instead of random draw), counting errors as failures as a sensitivity analysis, a split of the states by dispersion.",
+   "criterion": "Validity: median end-effector deviation after restoring ≤ 2 mm, and the medoid branch within 5 pp of the original episodes with a CI containing 0. Main: HEADROOM if the lower end of the CI of H > 0 and H ≥ 3 pp; NO_HEADROOM if the upper end < 3; otherwise inconclusive. Secondary: CONSENSUS_TRACKS if the upper end of the CI of the within-state Spearman correlation < 0; REVERSED if the lower end > 0; otherwise no relation.",
+   "result": "Valid (deviation 3e-8 m; medoid branch 37.5% vs 38.0%, −0.5 [−2.8; +1.8]). 579 of 598 states analysed (18 with simulator errors, 1 hung). HEADROOM: H = +4.0 [+2.0; +6.2] (the lower end is below 3, so ≥ 3 holds only for the point estimate); first-registered tie rule +5.0 [+2.5; +7.6], same verdict. CONSENSUS_TRACKS: ρ = −0.055 [−0.086; −0.024], weak. Dispersed half +6.3 vs concentrated +1.8; difference adjusted for decision index and task +5.5 [+1.1; +10.4]. Robust to counting errors as failures."
+  },
+  "Q1b": {
+   "title": "Addendum to Q1 (registered while Q1 ran, blind): does the within-decision slope match the across-arm −43.4?",
+   "question": "Within each Q1 state, how much higher is the success of a candidate with lower R_rel, and does scaling by the number of decisions give −43.4?",
+   "registered": "2026-12-10, while Q1 ran (15/598 states done), before any Q1 outcome was read. Amendment B1 (2026-12-11, still blind): divide by an inflation factor λ = 1.165 calibrated on the independent D3 probe instead of the split-half reliability.",
+   "criterion": "B1: CONSISTENT if −43.4 lies in the 95% CI of M = T · β / λ and 0 does not; CONSISTENT_WEAK if both lie in it; STEEPER / SHALLOWER otherwise. B2: NONLINEAR if the CI of an added quadratic term excludes 0. B3 descriptive.",
+   "result": "B1 CONSISTENT: M = −66.1 [−97.1; −36.4]. First-registered correction (reliability 0.914): −84.2 [−123.7; −46.4], STEEPER; the two verdicts differ and both are reported. B2: quadratic term +0.11 [−0.74; +0.99], linearity not rejected."
+  },
+  "S8": {
+   "title": "Offline screen of 'safe' decoders (keep consensus, remove motion shrinkage and minority gripper picks) before any closed loop",
+   "question": "Does any decoder that returns a real sample (a) not shorten paths on RoboCasa and LIBERO, (b) keep held-out risk near the medoid's on VLABench and LIBERO, (c) avoid minority gripper picks on RoboCasa?",
+   "registered": "2026-12-10, before the first run on real banks.",
+   "criterion": "P1 path ratio in [0.97; 1.05] on RoboCasa h50 and h25; P2 VLABench R_rel ≤ medoid + 0.03; P3 the same on LIBERO plus path ratio; P4 off-majority ≤ 0.25 on RoboCasa. Winner: lowest VLABench R_rel among decoders passing P1–P4; fallback rule if none passes.",
+   "result": "No decoder passes P4. Fallback: RCM (rescaled centre medoid) wins among those passing P1–P3; it does not fix the gripper. No closed-loop run followed for Paper 1."
+  },
+  "S9": {
+   "title": "Post hoc: do selectors outside the medoid family lie on the risk-success relation? (KeyStone, amplitude-preserving medoid on VLABench)",
+   "question": "The eight prospectively tested arms lie inside the fitted risk range and in the medoid/temperature family. Do two selectors with other mechanisms follow slope × ΔR_rel?",
+   "registered": "2026-12-14, after one trial computation of the same quantity: not blind; all success rates known.",
+   "criterion": "Descriptive: prediction, observed difference and CI.",
+   "result": "Reported in the paper (Appendix on the estimator): reconstructed KeyStone R_rel 0.787–0.792, predicted −2.4 to −2.6, observed −5.5 [−7.6; −3.3]; amplitude-preserving medoid predicted −1.4, observed +0.2 [−1.8; +2.1]."
+  },
+  "S10": {
+   "title": "Post hoc: random_h against DUAC/AAC, paired confidence intervals",
+   "question": "With no registered equivalence margin, how far does the paired CI of random_h − DUAC bound the advantage of DUAC's signal over its own distribution of horizons?",
+   "registered": "2026-12-14, after one trial computation (not blind).",
+   "criterion": "Report the CI only.",
+   "result": "Reported in the paper (Section 4.1): random_h − DUAC +0.9 [−1.2; +2.9] on VLABench, +1.1 [−1.3; +3.5] on perturbed LIBERO."
+  },
+  "S11": {
+   "title": "Post hoc: secant slopes between operating points, and KeyStone against medoid_5 at equal risk (VLABench π0.5, nine tasks)",
+   "question": "(a) Does the sensitivity of success to R decrease significantly from the fitted range to rank-based selectors at high risk? (b) Do two configurations with equal R have equal success?",
+   "registered": "2026-12-15, after M3-A and after a reviewer suggested it; not blind (all success rates known; one trial computation before the script).",
+   "criterion": "Descriptive. (a) 'flattening detected' if the CI of (last − first slope) excludes 0; a comparison between mechanisms, not a test of convexity. (b) report ΔR, ΔS and CIs.",
+   "result": "(a) medoid → sample0 −43.4 [−52.9; −34.6]; sample0 → rank17 −25.0 [−32.7; −17.8]; rank17 → rank18 −18.4 [−27.2; −9.6]; last − first +25.1 [+12.8; +37.6]. (b) At the K1 probe: KeyStone R_rel 0.8012, medoid_5 0.8058, ΔR −0.0046 [−0.0120; +0.0024]; success 30.45 vs 33.44%, ΔS −2.99 [−5.20; −0.77]."
+  },
+  "K1": {
+   "title": "Registered KeyStone on the cluster: does keystone_h8 (π0.5, all tasks) lie on the risk-success relation?",
+   "question": "The exploratory KeyStone run was 5.5 pp below the medoid while the relation predicted −2.4 to −2.6 from a reconstructed risk. Measured again with risk computed directly in the policy's normalised action space at the same probe states: does KeyStone follow the relation or lie below it?",
+   "registered": "2026-12-14 23:38, before the K1 probe ran and before any closed-loop episode of keystone_h8. Not blind: the exploratory result and S9 were known. The prediction rule was fixed; its number was written on 2026-12-15 09:54, after the probe and before any keystone_h8 episode was synced.",
+   "prediction": "Predicted difference keystone_h8 − medoid_h8 (nine tasks) = −43.36 × ΔR (K1 probe). Probe valid (medoid R_rel 0.7363 vs 0.7317 at D3, tolerance 0.015). ΔR = 0.0649 [0.059; 0.0706], prediction −2.81.",
+   "criterion": "Nine tasks, 2,210 pairs with medoid_h8 (36.38%). FOLLOWS if the prediction lies in the 95% CI of the observed difference; BELOW if the upper end < prediction; ABOVE if the lower end > prediction. Secondary: |difference − prediction| ≤ 3.0 pp. select_toy descriptive.",
+   "result": "BELOW. keystone_h8 30.45% vs 36.38%, −5.93 [−7.92; −3.85], p ≈ 1e−7; upper end −3.85 < −2.81. Secondary: |−5.93 − (−2.81)| = 3.1 > 3, outside the band (narrowly). Replicates the exploratory result on other hardware with directly measured risk. select_toy: −19.2 [−26.0; −12.0]. Simulator-error episodes (counted as failures): KeyStone 31, medoid 18 of 2,460."
+  },
+  "M2": {
+   "title": "Extrapolating the relation beyond the fitted R_rel range: rank17_h8 (sample ranked 17 of 20 by consensus, π0.5, all tasks)",
+   "question": "Every prospectively tested arm has R_rel in 0.69–0.90, inside or near the fitted range (0.72–1.02). Does linearity hold far beyond it (R_rel 1.31), or does success flatten (log-linear, floor) or fall faster?",
+   "registered": "2026-12-14 23:38, before any closed-loop episode of rank17_h8. Rank 17 was chosen after looking at R_rel by rank at the D3 probe; no success of any rank ≠ 0 was known.",
+   "prediction": "R_rel 1.306 [1.293; 1.320]. Linear: 12.62%; log-linear (ln S = 4.6329 − 1.3729 R, fitted on the same 7 arms): 17.12%.",
+   "criterion": "Nine tasks: LINEAR if |success − 12.62| ≤ 3.0; FLATTENS if success > 15.62 (includes the log-linear prediction); STEEPER if < 9.62. Implemented as a range on the paired difference with medoid_h8.",
+   "result": "FLATTENS: 17.78% vs linear 12.62 (error +5.2) and log-linear 17.12 (+0.7). Difference with medoid −18.6 [−20.7; −16.5]; with sample0 −7.5 [−9.7; −5.3]. select_toy −34.0. Simulator-error episodes 68 of 2,460."
+  },
+  "K3": {
+   "title": "Separating KeyStone's distance from its clustering: nmedoid_h8 (global medoid in the normalised action space, no clustering; π0.5, all tasks)",
+   "question": "K1: KeyStone lies 3.1 pp below the relation. Offline, all of its ΔR comes from the distance (global medoid under its distance: ΔR 0.066; KeyStone 0.065), and clustering does not change R although it changes 34% of picks. Is the closed-loop residual due to the distance (nmedoid as low as KeyStone) or to the clustering (nmedoid back on the relation)?",
+   "registered": "2026-12-15 10:30, before any closed-loop episode of nmedoid_h8. Not blind to K1 or to the offline decomposition.",
+   "prediction": "R_rel at the K1 probe: medoid 0.7363, nmedoid 0.8023, KeyStone 0.8012. ΔR(nmedoid) 0.066 [0.0584; 0.0743]; predicted difference −2.86 (success 33.52%). H1 (distance): nmedoid ≈ KeyStone ≈ 30.5%. H2 (clustering): nmedoid ≈ 33.5%.",
+   "criterion": "Nine tasks, 2,210 pairs. D_metric = nmedoid − medoid; D_cluster = KeyStone − nmedoid. Verdict as K1 (FOLLOWS / BELOW / ABOVE against −2.86). Hypothesis: H1 if BELOW and the CI of D_cluster contains 0; H2 if FOLLOWS and the upper end of the CI of D_cluster < 0; H3 (mixed) otherwise. Secondary: |D_metric + 2.86| ≤ 3. Report three uncertainty intervals of the residual (parametric; + structural scatter 0.6; conservative 1.18). No claim about roll specifically.",
+   "result": "BELOW, H1 (the distance, not the clustering). nmedoid 31.04% vs medoid 36.38%, D_metric −5.34 [−7.42; −3.35] (p < 1e−4); D_cluster −0.59 [−2.62; +1.49] (p = 0.62). Secondary: 2.48 ≤ 3, inside the band. Residual −2.48: [−4.59; −0.37] (P(residual ≥ 0) = 0.011); [−4.90; −0.06]; [−5.61; +0.65]. The job was pre-empted twice and resumed per episode; integrity checked (2,460 episodes, no duplicates, all runs at the registered commit, clean tree). Interim numbers on four tracks were inspected before completion (D_metric −5.51); nothing was changed. select_toy −19.2 [−26.0; −12.8]."
+  },
+  "M3": {
+   "title": "Functional form and mechanism at high risk: rank18_h8 (M3-A) and hotter sampling matched to the risk of rank 17 (M3-B) (π0.5, all tasks)",
+   "question": "(A) At R 1.53, which form predicts correctly (linear 2.8; logistic 10.6; exponential 12.5; power 15.9)? (B) Is M2's excess a curvature shared by mechanisms, or a residual of the anti-consensus selector? — tested with one sample drawn at noise scale τ > 1, matched in risk to rank 17.",
+   "registered": "2026-12-15 10:30, before any closed-loop episode of rank18_h8 and of the hot arm, and before the hot probe. M2 is development data: not used to fit or select a form; the four forms are fitted on the seven original arms only.",
+   "prediction": "rank18 R_rel 1.5333 (D3). Predictions with 95% prediction intervals (parametric bootstrap of the arms' binomial successes): linear 2.75 [−2.47; 7.76]; exponential 12.47 [10.37; 14.96]; logistic 10.64 [8.28; 13.26]; power 15.91 [13.75; 18.26]; in-sample RMSE 0.94–1.00.",
+   "criterion": "M3-A: per form, CONSISTENT if |observed − predicted| ≤ 3 (primary) and its 95% PI overlaps the observed binomial 95% CI (secondary); linear rejected if observed > 5.75; no form declared 'the law' if several are consistent. M3-B: FORM / SELECTOR / MIXED from the paired difference hot − rank17 and the linear prediction at the hot risk. Stopping rule for Paper 1: no closed-loop experiment after K3 and M3; conclusions written from the results whatever they are.",
+   "result": "M3-A: linear rejected; exponential, logistic and power consistent by both registered criteria. rank18 13.57% [12.15; 15.00]. Errors: linear +10.82, exponential +1.10, logistic +2.93, power −2.34. Descriptive (not registered): only the exponential PI contains the observed point. rank18 − rank17 −4.21 [−6.11; −2.35]. Simulator-error episodes: rank18 68, rank17 68, sample0 56, medoid 18 (nine tasks); verdicts unchanged on pairs where neither arm had an error. The analysis script was corrected after registration only to write booleans to JSON (no number changed). M3-B: withdrawn for good (decision of 2026-12-16, after M3-A, K1 and K3 were known); the hot probe was cancelled before τ* existed and the hot arm was never submitted, so no M3-B data exist."
+  },
+  "S12": {
+   "title": "Post hoc: leave-one-selector-family-out refits of the risk–success law (VLABench π0.5, nine tasks)",
+   "question": "Leave-one-arm-out (S1) drops one of seven closely related arms; an external reviewer (18/12) asked whether the law only interpolates within one selector family. How well does Eq. 4, refitted without a whole family, predict that family (and the prospective M1/W1 arms)?",
+   "registered": "2026-12-18, after the script had run; not blind (all success rates and risks known).",
+   "criterion": "Descriptive: slope, observed − predicted errors, MAE and maximum error. Holding out the warm family leaves two points and is uninformative.",
+   "result": "Pose-medoid family held out (fit on sample0, rejrand, cold50 only): slope −44.9; errors −1.54, −1.28, −1.73, +1.29 (max 1.73). Single-draw family held out: slope −45.1; +0.71, +0.66. rejrand held out: slope −43.9; +0.43. Warm-only fit predicting the cooled family: slope −38.4; cold50 +1.31, cold50medoid +3.01, cold25medoid +1.18, cold75medoid +2.40, cold75 −0.79 (MAE 1.74, max 3.01); every cooled medoid lies above the warm line, so noise scale carries a small effect beyond R_rel. Warm family held out (two points): slope −65.0, errors up to 4.76 (uninformative). Full seven-arm fit on the six prospective arms: MAE 0.71, max 1.31."
+  },
+  "S13": {
+   "title": "Post hoc: Proposition 3's sufficient condition for path-length contraction on the 20-sample banks",
+   "question": "An external reviewer (18/12) showed that a medoid need not contract (1-D example 0, 1, 1.1) and proposed the sufficient condition C > 2√h‖x_m − x̄‖_F (C = mean L(x_j) − L(x̄)) obtained from (ii) and (iii). How often does it hold, and how often does the medoid actually contract?",
+   "registered": "2026-12-18, after the script had run; descriptive, no prediction.",
+   "criterion": "Descriptive.",
+   "result": "The sufficient condition holds in 0% of decisions in all four groups, for both medoids (VLABench 44,514, LIBERO-10 17,184, RoboCasa365 h = 25 16,978, h = 50 16,413 decisions); median C / right-hand side 0.009–0.056, so (iii) is a loose stability bound, not a certificate. The Eq. 1 medoid is actually shorter than the average sample in 63.7% (VLABench), 54.5% (LIBERO-10), 86.4% (RoboCasa365 h = 25) and 82.5% (h = 50) of decisions (squared-distance medoid: 66.6, 56.5, 81.8, 80.0%), in the same order as the S6 shrinkage: medoid contraction is an empirical finding, not a theorem."
+  },
+  "S14": {
+   "title": "Post hoc (18/12): directionality index ρ and medoid path contraction on the 20-sample banks",
+   "question": "The new Proposition 3 (isotropic spread) predicts that the medoid contracts the path when the drift of the mean trajectory is small relative to the spread. Is the directionality index ρ = Σ_t‖μ_t − o‖ / ((1/N) Σ_i Σ_t‖p_t(a_i) − o‖) ∈ [0, 1] lower on RoboCasa365 (long delta chunks, wide fans) than on VLABench and LIBERO-10, and within each group, do low-ρ decisions contract more?",
+   "registered": "2026-12-18, BEFORE the script ran; the bank data already existed (used for S6 and S13). It could not be committed at registration time (the user had not yet allowed commits), so its precedence rests on this registry text, as for D2/D3 in tab:audit.",
+   "criterion": "P1: median ρ is lower in both RoboCasa365 groups than in VLABench and LIBERO-10. P2: in every group, Spearman(ρ, L(x_m)/L̄) > 0 (lower 95% CI bound > 0). Reported whatever the outcome.",
+   "result": "P2 holds in all four groups: Spearman(ρ, path ratio) = 0.467 [0.453; 0.480] (VLABench), 0.182 [0.159; 0.205] (LIBERO-10), 0.687 [0.666; 0.704] (RoboCasa365 h = 25), 0.663 [0.648; 0.678] (h = 50): the less directional the decision, the more the medoid contracts. P1 does NOT hold: median ρ is 0.874 (VLABench), 0.999 (LIBERO-10), 0.851 (RoboCasa365 h = 25), 0.884 (h = 50); RoboCasa365 h = 50 is not lower than VLABench, so median ρ does not explain the contraction order across benchmarks (the different origins, start point for delta benchmarks and step 1 for VLABench, also limit cross-benchmark comparison). Decision counts and contraction rates match S13 (44,514 / 17,184 / 16,978 / 16,413; 63.7 / 54.5 / 86.4 / 82.5%). The first run was killed by another process's OOM (3/4 groups, identical results); it was rerun in its own systemd unit, 13 min, peak RAM 127 MB."
+  },
+  "S15": {
+   "title": "Post hoc: KeyStone against the 5-sample medoid per task, on the same K1 probe",
+   "question": "KeyStone and medoid_5 have nearly the same mean R_rel, yet KeyStone succeeds about 3 pp less often. A pre-submission review (19/12) asked for the paired risk difference and whether the equal mean hides differences between tasks.",
+   "registered": "2026-12-21, after the script had run and its results were committed (2026-12-19, commit 2997fe42); not blind (all success rates and risks known).",
+   "criterion": "Descriptive.",
+   "result": "Nine tasks: R_rel 0.801 (KeyStone) against 0.806 (medoid_5), difference −0.005 [−0.011; +0.003]; success −3.0 [−5.3; −0.9] pp, where the slope predicts +0.2. Per-task risk differences run from −0.025 to +0.024: no task has a CI above 0, two have a CI below 0 (select_book, select_mahjong); correlation with the per-task success difference r = −0.10. Per decision, the 10th–90th percentiles of the risk difference are −0.15 to +0.14, and KeyStone is riskier in 41% of decisions. NMedoid − medoid_5: ΔR_rel −0.004 [−0.013; +0.006], success −2.4 [−4.5; −0.2] pp."
+  },
+  "S16": {
+   "title": "Post hoc: both branched-rollout panels (Q1, Q1b) on the same set of states",
+   "question": "The within-state slope uses 519 states of nine tasks, the headroom 579 states of ten tasks. A pre-submission review (19/12) asked whether both results hold on one set.",
+   "registered": "2026-12-21, after the script had run and its results were committed (2026-12-19, commit 2997fe42); not blind (all success rates and risks known).",
+   "criterion": "Descriptive.",
+   "result": "Nine tasks (519): headroom H 4.3 [2.2; 6.5], medoid minus random candidate G 1.3 [−0.3; 2.9], H difference between dispersion halves 4.7 [0.4; 9.0], slope per decision −3.3 [−4.8; −1.8]. Ten tasks (579): H 4.0 [2.0; 6.2], G 1.3 [−0.2; 2.9], difference 4.4 [0.2; 8.6], slope −3.5 [−5.0; −2.1]. The conclusions do not depend on the set of states."
+  },
+  "S17": {
+   "title": "Post hoc: prediction baselines and error uncertainty for the six prospective arms (VLABench π0.5, nine tasks)",
+   "question": "A pre-submission review (19/12) asked whether risk adds predictive value over simple baselines, and how uncertain the prediction errors of the six prospective arms are.",
+   "registered": "2026-12-21, after the script had run and its results were committed (2026-12-19, commit e9f5f7b1); not blind (all success rates and risks known). From 19 to 21 December the script and its output carried the label S13, which this registry had already given to another analysis; only the label changed, no number did.",
+   "criterion": "Descriptive: MAE, maximum error, share of replicates with all six errors within ±3 pp, and the MAE difference from Eq. 4.",
+   "result": "MAE: Eq. 4 0.74 [0.51; 1.57]; two-point line 1.23; three-point line 1.28; flat medoid level 2.73; lookup without risk 1.59. MAE of Eq. 4 minus the baseline: flat −1.99 [−2.34; −1.26], no risk −0.84 [−1.38; −0.14]; two-point −0.49 [−1.36; +0.22] and three-point −0.53 [−1.27; +0.24], whose CIs contain 0. All six errors lie within ±3 pp in 90% of replicates with locked coefficients and 92% with refitting."
+  },
+  "S18": {
+   "title": "Post hoc: task dependence of the prospective test (VLABench π0.5)",
+   "question": "A pre-submission review (19/12) asked whether the prospective result rests on a single task, on leaving out select_toy, or on episode weighting.",
+   "registered": "2026-12-21, after the script had run and its results were committed (2026-12-19, commit 2997fe42); not blind (all success rates and risks known). From 19 to 21 December the script and its output carried the label S14, which this registry had already given to another analysis; only the label changed, no number did.",
+   "criterion": "Descriptive: slope, MAE and maximum error.",
+   "result": "Task-weighted: slope −42.8, MAE 0.75, max 1.32 (episode-weighted: −43.4; 0.74; 1.27). Leaving out each task: slope −45.5 to −39.9, MAE 0.71–0.97, max 1.77. All ten tasks: slope −47.3, MAE 1.04, max 1.77. select_toy alone, scored by the nine-task line: MAE 7.16, max 14.39; the line does NOT predict select_toy."
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "tasks": "LoadDishwasher",
+  "trials": 50,
+  "seed": 0,
+  "max_steps": null,
+  "obj_registries": "objaverse,lightwheel,aigen",
+  "host": "127.0.0.1",
+  "port": 10840,
+  "alpha": 3.0,
+  "tau": 0.9,
+  "num_probes": 40,
+  "fixed_horizon": 25,
+  "random_horizon_from": null,
+  "select": null,
+  "aac_selector": null,
+  "noise_scale": null,
+  "state_bank": true,
+  "save_videos": false,
+  "video_trials": 2,
+  "synthetic_dry_run": false,
+  "arm": "fixed_25"
+}

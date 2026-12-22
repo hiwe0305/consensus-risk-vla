@@ -1,0 +1,116 @@
+{
+ "note": "S12, post hoc: leave-one-selector-family-out refits of Eq. 4; unit = arm",
+ "full_fit_on_prospective": {
+  "train": [
+   "cold50",
+   "cold50medoid",
+   "medoid_10",
+   "medoid_20",
+   "medoid_5",
+   "rejrand",
+   "sample0"
+  ],
+  "slope": -43.4,
+  "intercept": 69.2,
+  "errors_obs_minus_pred": {
+   "cold25medoid": 0.09,
+   "cold75medoid": 1.31,
+   "cold75": -1.21,
+   "w1_lambda0": -1.17,
+   "w1_lambda0.01": -0.14,
+   "w1_lambda0.20": 0.36
+  },
+  "max_abs_error": 1.31,
+  "mae": 0.71
+ },
+ "holdout": {
+  "mechanism:single_draw": {
+   "train": [
+    "cold50medoid",
+    "medoid_10",
+    "medoid_20",
+    "medoid_5",
+    "rejrand"
+   ],
+   "slope": -45.1,
+   "intercept": 70.5,
+   "errors_obs_minus_pred": {
+    "sample0": 0.71,
+    "cold50": 0.66
+   },
+   "max_abs_error": 0.71,
+   "mae": 0.69
+  },
+  "mechanism:rejection": {
+   "train": [
+    "cold50",
+    "cold50medoid",
+    "medoid_10",
+    "medoid_20",
+    "medoid_5",
+    "sample0"
+   ],
+   "slope": -43.9,
+   "intercept": 69.6,
+   "errors_obs_minus_pred": {
+    "rejrand": 0.43
+   },
+   "max_abs_error": 0.43,
+   "mae": 0.43
+  },
+  "mechanism:pose_medoid": {
+   "train": [
+    "cold50",
+    "rejrand",
+    "sample0"
+   ],
+   "slope": -44.9,
+   "intercept": 71.0,
+   "errors_obs_minus_pred": {
+    "medoid_5": -1.54,
+    "medoid_10": -1.28,
+    "medoid_20": -1.73,
+    "cold50medoid": 1.29
+   },
+   "max_abs_error": 1.73,
+   "mae": 1.46
+  },
+  "noise:warm": {
+   "train": [
+    "cold50",
+    "cold50medoid"
+   ],
+   "slope": -65.0,
+   "intercept": 86.6,
+   "errors_obs_minus_pred": {
+    "sample0": 4.76,
+    "rejrand": 2.29,
+    "medoid_5": -1.11,
+    "medoid_10": -1.78,
+    "medoid_20": -2.69
+   },
+   "max_abs_error": 4.76,
+   "mae": 2.53
+  },
+  "noise:cooled": {
+   "train": [
+    "medoid_10",
+    "medoid_20",
+    "medoid_5",
+    "rejrand",
+    "sample0"
+   ],
+   "slope": -38.4,
+   "intercept": 64.6,
+   "errors_obs_minus_pred": {
+    "cold50": 1.31,
+    "cold50medoid": 3.01,
+    "cold25medoid": 1.18,
+    "cold75medoid": 2.4,
+    "cold75": -0.79
+   },
+   "max_abs_error": 3.01,
+   "mae": 1.74
+  }
+ }
+}

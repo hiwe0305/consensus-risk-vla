@@ -1,0 +1,32 @@
+{
+  "server": {
+    "duac": {
+      "tau": 0.9,
+      "num_probes": 40,
+      "min_horizon": 2,
+      "valid_action_dim": 7,
+      "num_denoising_steps": 10,
+      "seed": 0,
+      "seed_per_step": false
+    },
+    "benchmark": "vlabench",
+    "mode": "duac",
+    "checkpoint": "/path/to/storage/checkpoints/vlabench/pi05-primitive-10task",
+    "seed": 0,
+    "action_horizon": 10,
+    "action_dim": 7,
+    "tau": 0.9,
+    "num_probes": 40
+  },
+  "software": {
+    "python": "3.10.12",
+    "host": "storage-host",
+    "numpy": "1.25.0",
+    "mujoco": "3.2.2",
+    "scipy": "1.14.0",
+    "vlabench_commit": "cf588fe60c0c7282174fe979f5913170cfe69017",
+    "repo_commit": "53066ba60d43bd8e0ca828ce5986bb05dffdb34e",
+    "aac_libero_commit": "ff8c8e421f7805b5845a72d07fbd8f1171df74bf"
+  },
+  "started": "2026-11-18 23:08:27"
+}

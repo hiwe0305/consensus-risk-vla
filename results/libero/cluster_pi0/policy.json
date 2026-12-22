@@ -1,0 +1,1 @@
+{"config": "pi0_libero", "checkpoint_dir": "$CKPTS/openpi/openpi-assets/checkpoints/pi0_libero", "note": "reconstructed 08/12 from the server log of job 422731 ([serve_pi05_multisample] pi0_libero N=20 seed=0); written by schedule_track_a.record_policy for later runs"}

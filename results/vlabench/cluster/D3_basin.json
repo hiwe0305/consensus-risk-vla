@@ -1,0 +1,163 @@
+{
+ "decisions": 2500,
+ "median_pos_dev_m": 2.964976536512509e-08,
+ "valid": true,
+ "per_task": {
+  "add_condiment": {
+   "D3": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "rho0_mean": 0.5549366898650339,
+   "O50": 0.004,
+   "decisions": 250
+  },
+  "insert_flower": {
+   "D3": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "rho0_mean": 0.5646985139144511,
+   "O50": 0.012,
+   "decisions": 250
+  },
+  "select_book": {
+   "D3": 0.008,
+   "ci": [
+    0.0,
+    0.02
+   ],
+   "rho0_mean": 0.5360427773767614,
+   "O50": 0.004,
+   "decisions": 250
+  },
+  "select_chemistry_tube": {
+   "D3": 0.008,
+   "ci": [
+    0.0,
+    0.02
+   ],
+   "rho0_mean": 0.5422250082837703,
+   "O50": 0.024,
+   "decisions": 250
+  },
+  "select_drink": {
+   "D3": 0.004,
+   "ci": [
+    0.0,
+    0.012
+   ],
+   "rho0_mean": 0.530084890479029,
+   "O50": 0.004,
+   "decisions": 250
+  },
+  "select_fruit": {
+   "D3": 0.004,
+   "ci": [
+    0.0,
+    0.012
+   ],
+   "rho0_mean": 0.5293381190860638,
+   "O50": 0.004,
+   "decisions": 250
+  },
+  "select_mahjong": {
+   "D3": 0.004,
+   "ci": [
+    0.0,
+    0.012
+   ],
+   "rho0_mean": 0.48997385510551816,
+   "O50": 0.012,
+   "decisions": 250
+  },
+  "select_painting": {
+   "D3": 0.024,
+   "ci": [
+    0.004,
+    0.048
+   ],
+   "rho0_mean": 0.6406943155035094,
+   "O50": 0.02,
+   "decisions": 250
+  },
+  "select_poker": {
+   "D3": 0.012,
+   "ci": [
+    0.0,
+    0.028
+   ],
+   "rho0_mean": 0.6703856715945828,
+   "O50": 0.02,
+   "decisions": 250
+  },
+  "select_toy": {
+   "D3": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "rho0_mean": 0.5181192577180409,
+   "O50": 0.008,
+   "decisions": 250
+  }
+ },
+ "per_cell": {
+  "T1/add_condiment": 0.0,
+  "T1/insert_flower": 0.0,
+  "T1/select_book": 0.0,
+  "T1/select_chemistry_tube": 0.04,
+  "T1/select_drink": 0.0,
+  "T1/select_fruit": 0.0,
+  "T1/select_mahjong": 0.0,
+  "T1/select_painting": 0.02,
+  "T1/select_poker": 0.0,
+  "T1/select_toy": 0.0,
+  "T2/add_condiment": 0.0,
+  "T2/insert_flower": 0.0,
+  "T2/select_book": 0.02,
+  "T2/select_chemistry_tube": 0.0,
+  "T2/select_drink": 0.0,
+  "T2/select_fruit": 0.0,
+  "T2/select_mahjong": 0.0,
+  "T2/select_painting": 0.02,
+  "T2/select_poker": 0.0,
+  "T2/select_toy": 0.0,
+  "T3/add_condiment": 0.0,
+  "T3/insert_flower": 0.0,
+  "T3/select_book": 0.02,
+  "T3/select_chemistry_tube": 0.0,
+  "T3/select_drink": 0.0,
+  "T3/select_fruit": 0.02,
+  "T3/select_mahjong": 0.0,
+  "T3/select_painting": 0.0,
+  "T3/select_poker": 0.02,
+  "T3/select_toy": 0.0,
+  "T4/add_condiment": 0.0,
+  "T4/insert_flower": 0.0,
+  "T4/select_book": 0.0,
+  "T4/select_chemistry_tube": 0.0,
+  "T4/select_drink": 0.02,
+  "T4/select_fruit": 0.0,
+  "T4/select_mahjong": 0.02,
+  "T4/select_painting": 0.0,
+  "T4/select_poker": 0.02,
+  "T4/select_toy": 0.0,
+  "T6/add_condiment": 0.0,
+  "T6/insert_flower": 0.0,
+  "T6/select_book": 0.0,
+  "T6/select_chemistry_tube": 0.0,
+  "T6/select_drink": 0.0,
+  "T6/select_fruit": 0.0,
+  "T6/select_mahjong": 0.0,
+  "T6/select_painting": 0.08,
+  "T6/select_poker": 0.02,
+  "T6/select_toy": 0.0
+ },
+ "median_D3_other9": 0.004,
+ "P1": false,
+ "P2": false,
+ "verdict": "SAI d\u1ef1 \u0111o\u00e1n"
+}

@@ -1,0 +1,10 @@
+{
+  "arm": "ampmedoid_h50",
+  "episodes": 100,
+  "success_rate": 0.59,
+  "mean_h": 50.0,
+  "tasks": {
+    "StackBowlsCabinet": 0.59
+  },
+  "synthetic_dry_run": false
+}

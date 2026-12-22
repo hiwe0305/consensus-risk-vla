@@ -1,0 +1,45 @@
+{
+ "episodes": 450,
+ "decisions": 2250,
+ "R_rel_medoid": 0.7317,
+ "keystone": {
+  "unwrap": {
+   "R_rel": 0.7867,
+   "delta_R": 0.055,
+   "delta_R_ci": [
+    0.0498,
+    0.0602
+   ],
+   "same_pick_as_medoid": 0.299,
+   "predicted_diff": -2.39
+  },
+  "raw": {
+   "R_rel": 0.7916,
+   "delta_R": 0.0599,
+   "delta_R_ci": [
+    0.0541,
+    0.0662
+   ],
+   "same_pick_as_medoid": 0.286,
+   "predicted_diff": -2.6
+  }
+ },
+ "keystone_observed_nine_tasks": {
+  "diff": -5.48,
+  "lo": -7.65,
+  "hi": -3.3,
+  "ra": 31.31,
+  "rb": 36.79,
+  "n": 2210
+ },
+ "ampmedoid": {
+  "delta_R_bank": 0.029,
+  "predicted_diff": -1.36,
+  "observed_nine_tasks": {
+   "diff": 0.18,
+   "lo": -1.81,
+   "hi": 2.13,
+   "n": 2210
+  }
+ }
+}

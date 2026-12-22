@@ -1,0 +1,10 @@
+{
+  "arm": "medoid_h25",
+  "episodes": 50,
+  "success_rate": 0.04,
+  "mean_h": 25.0,
+  "tasks": {
+    "KettleBoiling": 0.04
+  },
+  "synthetic_dry_run": false
+}

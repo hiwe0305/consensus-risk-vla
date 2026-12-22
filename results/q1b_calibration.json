@@ -1,0 +1,12 @@
+{
+ "note": "computed without any Q1 outcome; B1 divides by slope_inflation",
+ "episodes": 450,
+ "pools": 4500,
+ "slope_inflation": 1.164945194877299,
+ "ci": [
+  1.142939251039568,
+  1.1875565189930297
+ ],
+ "held_on_obs_linear": 0.9529961665466701,
+ "held_on_obs_quadratic": 0.10593022699266115
+}

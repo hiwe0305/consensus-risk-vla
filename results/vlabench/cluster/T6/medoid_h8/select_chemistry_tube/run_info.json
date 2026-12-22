@@ -1,0 +1,35 @@
+{
+  "server": {
+    "n_samples": 20,
+    "seed": 0,
+    "seed_per_step": false,
+    "benchmark": "vlabench",
+    "mode": "aac",
+    "checkpoint": "/path/to/scratch/aac-duac/checkpoints/vlabench/pi05-primitive-10task",
+    "action_horizon": 10,
+    "action_dim": 7,
+    "device": "NVIDIA L40S",
+    "noise_scale": 1.0
+  },
+  "software": {
+    "python": "3.10.22",
+    "host": "node-a",
+    "numpy": "1.25.0",
+    "mujoco": "3.2.2",
+    "scipy": "1.14.0",
+    "vlabench_commit": "cf588fe60c0c7282174fe979f5913170cfe69017",
+    "aac_libero_commit": "ff8c8e421f7805b5845a72d07fbd8f1171df74bf",
+    "provenance": {
+      "commit": "c84593cd8e20f1db771b861812eb34553234c5db",
+      "dirty": true,
+      "uncommitted_sha1": "5e14d9e55e6c76ac",
+      "pushed_at": "2026-12-04 09:52:39",
+      "pushed_from": "anonymous"
+    },
+    "slurm_job_id": "407666",
+    "slurm_job_nodelist": "node-a",
+    "cuda_visible_devices": "0",
+    "gpu": "NVIDIA L40S, 590.48.01"
+  },
+  "started": "2026-12-04 13:20:43"
+}

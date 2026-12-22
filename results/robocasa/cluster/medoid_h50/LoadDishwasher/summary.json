@@ -1,0 +1,10 @@
+{
+  "arm": "medoid_h50",
+  "episodes": 100,
+  "success_rate": 0.22,
+  "mean_h": 50.0,
+  "tasks": {
+    "LoadDishwasher": 0.22
+  },
+  "synthetic_dry_run": false
+}

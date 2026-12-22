@@ -1,0 +1,10 @@
+{
+  "arm": "fixed_50",
+  "episodes": 100,
+  "success_rate": 0.39,
+  "mean_h": 50.0,
+  "tasks": {
+    "ScrubCuttingBoard": 0.39
+  },
+  "synthetic_dry_run": false
+}

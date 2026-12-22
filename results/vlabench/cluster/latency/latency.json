@@ -1,0 +1,42 @@
+{
+  "device": "NVIDIA L40S",
+  "task": "add_condiment",
+  "reps": 200,
+  "model_ms_median": {
+    "vanilla": 50.7,
+    "N=1": 67.96,
+    "N=5": 75.8,
+    "N=20": 89.71,
+    "cold N=1 s=0.5": 68.34
+  },
+  "call_ms_median": {
+    "vanilla": 71.29,
+    "N=1": 71.35,
+    "N=5": 79.25,
+    "N=20": 93.42,
+    "cold N=1 s=0.5": 71.72
+  },
+  "details": {
+    "vanilla": {
+      "model_p95": 50.82,
+      "call_p95": 71.63
+    },
+    "N=1": {
+      "model_p95": 68.24,
+      "call_p95": 71.68
+    },
+    "N=5": {
+      "model_p95": 76.16,
+      "call_p95": 79.72
+    },
+    "N=20": {
+      "model_p95": 89.97,
+      "call_p95": 93.77
+    },
+    "cold N=1 s=0.5": {
+      "model_p95": 68.52,
+      "call_p95": 71.97
+    }
+  },
+  "peak_gpu_mb": 7051.9
+}

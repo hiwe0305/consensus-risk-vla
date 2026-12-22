@@ -1,0 +1,51 @@
+track,task,episode,seed,arm,success,progress_score,intention_score,end_step,max_steps,n_decisions,mean_h,std_h,min_h,max_h,infer_ms_total,server_ms_total,roundtrip_ms_total,render_ms_total,select_ms_total,env_ms_total,wall_s,peak_gpu_mb,error,instruction
+track_1_in_distribution,select_mahjong,0,0,cold50_h8,1,1.0,1.0,70,200,9,8.0,0.0,8,8,1449.3,1525.8,1657.4,94.4,653.5,4103.2,18.2,6823.9,,Pick up the mahjong of 6 sou
+track_1_in_distribution,select_mahjong,1,1,cold50_h8,1,1.0,1.0,116,200,15,8.0,0.0,8,8,2432.1,2557.7,4420.4,192.4,1158.0,6924.7,20.9,6823.9,,Pick up the mahjong of 1 pin
+track_1_in_distribution,select_mahjong,2,2,cold50_h8,1,1.0,1.0,98,200,13,8.0,0.0,8,8,2139.1,2248.3,2687.4,129.7,954.4,5891.4,17.9,6823.9,,Pick up the mahjong of 1 pin
+track_1_in_distribution,select_mahjong,3,3,cold50_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4045.8,4246.4,5128.2,275.5,2017.4,13484.6,28.9,6823.9,,Pick up the mahjong of 6 sou
+track_1_in_distribution,select_mahjong,4,4,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4023.6,4227.1,5349.8,277.9,1880.4,11830.1,28.4,6823.9,,Pick up the mahjong of 1 pin
+track_1_in_distribution,select_mahjong,5,5,cold50_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4019.7,4221.8,6218.2,288.7,1841.2,12076.3,28.7,6823.9,,Pick up the mahjong of 1 pin
+track_1_in_distribution,select_mahjong,6,6,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4008.1,4215.1,4361.3,253.0,1833.3,12714.5,27.3,6823.9,,Pick up the mahjong of 5 man
+track_1_in_distribution,select_mahjong,7,7,cold50_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4147.5,4355.0,5040.8,281.0,2032.1,12796.9,28.5,6823.9,,Pick up the mahjong of 7 man
+track_1_in_distribution,select_mahjong,8,8,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4125.6,4325.7,6096.0,302.2,1779.6,11118.7,27.4,6823.9,,Pick up the mahjong of 8 sou
+track_1_in_distribution,select_mahjong,9,9,cold50_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4152.8,4368.3,5412.4,291.0,1908.6,12005.3,27.9,6823.9,,Pick up the mahjong of 9 man
+track_1_in_distribution,select_mahjong,10,10,cold50_h8,0,0.0,0.0,105,200,13,8.0,0.0,8,8,2148.3,2250.2,2777.0,130.1,973.5,6418.8,18.8,6823.9,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Pick up the mahjong of 9 pin
+track_1_in_distribution,select_mahjong,11,11,cold50_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4088.9,4298.1,6118.5,295.2,1817.7,12090.6,28.5,6823.9,,Pick up the mahjong of 8 sou
+track_1_in_distribution,select_mahjong,12,12,cold50_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4036.2,4244.3,6326.8,316.2,1811.6,13759.1,30.3,6823.9,,Pick up the mahjong of 5 man
+track_1_in_distribution,select_mahjong,13,13,cold50_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4120.1,4322.1,5077.8,310.3,2098.9,14091.8,29.5,6823.9,,Pick up the mahjong of 2 sou
+track_1_in_distribution,select_mahjong,14,14,cold50_h8,0,0.0,0.0,165,200,20,8.0,0.0,8,8,3299.1,3456.6,5161.9,228.8,1407.9,8879.2,24.2,6823.9,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Pick up the mahjong of 3 pin
+track_1_in_distribution,select_mahjong,15,15,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4055.4,4256.0,5011.3,306.9,2028.9,13508.1,29.4,6823.9,,Pick up the mahjong of 3 pin
+track_1_in_distribution,select_mahjong,16,16,cold50_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4021.2,4228.8,5718.1,299.4,1993.7,12316.0,28.5,6823.9,,Pick up the mahjong of 1 man
+track_1_in_distribution,select_mahjong,17,17,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4029.7,4236.7,5671.9,266.4,1870.3,12038.8,28.5,6823.9,,Pick up the mahjong of 5 pin
+track_1_in_distribution,select_mahjong,18,18,cold50_h8,0,0.0,0.0,168,200,21,8.0,0.0,8,8,3419.1,3592.5,4789.0,247.6,1519.0,10892.4,26.7,6823.9,PhysicsError: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC,Pick up the mahjong of 3 pin
+track_1_in_distribution,select_mahjong,19,19,cold50_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4034.7,4234.4,6166.4,315.1,1838.3,12076.0,28.7,6823.9,,Pick up the mahjong of 5 man
+track_1_in_distribution,select_mahjong,20,20,cold50_h8,1,1.0,1.0,94,200,12,8.0,0.0,8,8,1988.0,2089.3,2925.3,137.3,890.4,5444.4,17.6,6823.9,,Pick up the mahjong of 5 man
+track_1_in_distribution,select_mahjong,21,21,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4184.1,4387.5,5229.2,304.5,1995.2,12394.8,28.3,6823.9,,Pick up the mahjong of 9 pin
+track_1_in_distribution,select_mahjong,22,22,cold50_h8,1,1.0,1.0,86,200,11,8.0,0.0,8,8,1777.1,1871.4,2166.1,119.8,784.9,4949.2,16.1,6823.9,,Pick up the mahjong of 9 man
+track_1_in_distribution,select_mahjong,23,23,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4129.7,4334.6,4684.6,260.3,1797.2,12166.8,27.3,6823.9,,Pick up the mahjong of 2 sou
+track_1_in_distribution,select_mahjong,24,24,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4116.1,4316.5,4817.9,245.3,1883.5,12719.6,27.4,6823.9,,Pick up the mahjong of 2 sou
+track_1_in_distribution,select_mahjong,25,25,cold50_h8,1,1.0,1.0,89,200,12,8.0,0.0,8,8,1933.7,2036.0,2920.1,132.8,862.3,5051.8,16.8,6823.9,,Pick up the mahjong of 4 sou
+track_1_in_distribution,select_mahjong,26,26,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4012.6,4226.5,4680.1,250.9,1862.6,12474.5,27.0,6823.9,,Pick up the mahjong of 3 pin
+track_1_in_distribution,select_mahjong,27,27,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4306.6,4505.4,5704.2,293.8,1981.4,11838.3,28.0,6823.9,,Pick up the mahjong of 9 man
+track_1_in_distribution,select_mahjong,28,28,cold50_h8,1,1.0,1.0,103,200,13,8.0,0.0,8,8,2148.0,2261.8,2708.0,152.9,1055.5,6277.9,18.3,6823.9,,Pick up the mahjong of 9 pin
+track_1_in_distribution,select_mahjong,29,29,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4078.6,4291.3,5629.8,271.5,1930.9,11318.3,27.6,6823.9,,Pick up the mahjong of 3 man
+track_1_in_distribution,select_mahjong,30,30,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4185.7,4411.0,4972.9,294.4,1865.9,12501.1,28.5,6823.9,,Pick up the mahjong of 1 man
+track_1_in_distribution,select_mahjong,31,31,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4171.8,4382.2,5308.1,282.8,1971.1,12517.8,28.6,6823.9,,Pick up the mahjong of 5 man
+track_1_in_distribution,select_mahjong,32,32,cold50_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,4104.3,4312.5,5463.1,338.9,1986.2,12061.1,27.9,6823.9,,Pick up the mahjong of 8 sou
+track_1_in_distribution,select_mahjong,33,33,cold50_h8,1,1.0,1.0,143,200,18,8.0,0.0,8,8,3000.6,3153.4,4389.4,264.5,1362.2,9055.9,22.9,6823.9,,Pick up the mahjong of 9 pin
+track_1_in_distribution,select_mahjong,34,34,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4054.7,4259.6,5838.5,303.7,2010.6,12246.7,28.5,6823.9,,Pick up the mahjong of 5 pin
+track_1_in_distribution,select_mahjong,35,35,cold50_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4035.9,4247.7,6342.1,305.4,1955.6,12084.4,28.7,6823.9,,Pick up the mahjong of 8 sou
+track_1_in_distribution,select_mahjong,36,36,cold50_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4116.7,4329.9,5085.7,299.1,1967.8,11378.8,26.9,6823.9,,Pick up the mahjong of 1 pin
+track_1_in_distribution,select_mahjong,37,37,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4105.0,4320.0,4973.6,299.9,1978.9,12084.7,27.8,6823.9,,Pick up the mahjong of 5 man
+track_1_in_distribution,select_mahjong,38,38,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4080.8,4292.2,5741.3,338.1,1937.2,13216.6,29.7,6823.9,,Pick up the mahjong of 7 pin
+track_1_in_distribution,select_mahjong,39,39,cold50_h8,1,1.0,1.0,76,200,10,8.0,0.0,8,8,1636.4,1719.4,2156.1,107.7,784.0,4587.7,15.8,6823.9,,Pick up the mahjong of 9 pin
+track_1_in_distribution,select_mahjong,40,40,cold50_h8,1,1.0,1.0,106,200,14,8.0,0.0,8,8,2286.5,2398.6,3281.8,160.8,1009.2,5901.3,18.0,6823.9,,Pick up the mahjong of 3 man
+track_1_in_distribution,select_mahjong,41,41,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4129.1,4329.8,5845.0,312.1,1771.5,11656.3,28.1,6823.9,,Pick up the mahjong of 7 pin
+track_1_in_distribution,select_mahjong,42,42,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4135.2,4342.1,6334.3,346.4,1877.0,12885.1,29.6,6823.9,,Pick up the mahjong of 3 man
+track_1_in_distribution,select_mahjong,43,43,cold50_h8,0,0.0,0.0,200,200,25,8.0,0.0,8,8,4068.4,4269.7,5994.4,277.8,1812.5,12048.5,27.9,6823.9,,Pick up the mahjong of 6 sou
+track_1_in_distribution,select_mahjong,44,44,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3959.7,4158.3,4609.4,259.7,1718.5,11061.0,25.4,6823.9,,Pick up the mahjong of 3 man
+track_1_in_distribution,select_mahjong,45,45,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3960.2,4161.1,4936.3,281.1,1767.7,11733.3,26.2,6823.9,,Pick up the mahjong of 1 pin
+track_1_in_distribution,select_mahjong,46,46,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,4005.3,4201.3,5081.7,272.2,1752.1,12122.6,26.9,6823.9,,Pick up the mahjong of 3 pin
+track_1_in_distribution,select_mahjong,47,47,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3943.5,4136.7,5103.2,278.9,1843.4,11844.9,26.8,6823.9,,Pick up the mahjong of 5 man
+track_1_in_distribution,select_mahjong,48,48,cold50_h8,0,0.5,1.0,200,200,25,8.0,0.0,8,8,3937.0,4125.1,5063.4,268.3,1673.9,11644.1,26.5,6823.9,,Pick up the mahjong of 1 man
+track_1_in_distribution,select_mahjong,49,49,cold50_h8,0,0.0,1.0,200,200,25,8.0,0.0,8,8,3921.0,4114.2,4301.7,247.4,1694.6,10414.9,23.7,6823.9,,Pick up the mahjong of 9 pin
